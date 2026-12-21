@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Baca & Murojaah</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #0f172a; color: #e2e8f0; padding: 16px; }
+  h1 { font-size: 20px; margin-bottom: 12px; color: #38bdf8; }
+  .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: #94a3b8; margin: 8px 0 4px; }
+  input, textarea, select {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; color: #e2e8f0; font-size: 14px;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  button {
+    width: 100%; padding: 12px; margin-top: 12px; border: none; border-radius: 8px;
+    background: #38bdf8; color: #0f172a; font-weight: bold; font-size: 15px;
+  }
+  button:active { background: #0ea5e9; }
+  .item {
+    background: #1e293b; border-left: 4px solid #38bdf8;
+    border-radius: 8px; padding: 12px; margin-bottom: 10px;
+  }
+  .item.done { opacity: 0.6; border-left-color: #22c55e; }
+  .item h3 { font-size: 15px; margin-bottom: 4px; }
+  .item p { font-size: 13px; color: #cbd5e1; margin: 3px 0; }
+  .item .tag { font-size: 12px; color: #38bdf8; font-weight: bold; }
+  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .actions button {
+    flex: 1; margin: 0; padding: 8px; font-size: 13px;
+    background: #334155; color: #e2e8f0;
+  }
+  .actions .del { background: #7f1d1d; color: #fecaca; }
+  .empty { text-align: center; color: #64748b; font-size: 14px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<h1>📚 Jurnal Baca & Murojaah</h1>
+
+<div class="card">
+  <label>Jenis Kegiatan</label>
+  <select id="jenis">
+    <option value="Baca Buku">📖 Baca Buku</option>
+    <option value="Murojaah">🕌 Murojaah</option>
+  </select>
+
+  <label id="labelJudul">Judul Buku / Halaman</label>
+  <input id="judul" placeholder="Contoh: Buku Atomic Habits hal. 10-20">
+
+  <label>Hal yang Ditemukan / Insight</label>
+  <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan..."></textarea>
+
+  <label>Tanggal</label>
+  <input type="date" id="tanggal">
+
+  <button onclick="tambah()">+ Simpan Catatan</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+  const jenisEl = document.getElementById('jenis');
+  const labelJudul = document.getElementById('labelJudul');
+  const judulEl = document.getElementById('judul');
+  const temuanEl = document.getElementById('temuan');
+  const tanggalEl = document.getElementById('tanggal');
+  const listEl = document.getElementById('list');
+
+  // Set tanggal hari ini
+  tanggalEl.value = new Date().toISOString().split('T')[0];
+
+  // Ubah label & placeholder sesuai jenis
+  jenisEl.addEventListener('change', () => {
+    if (jenisEl.value === 'Murojaah') {
+      labelJudul.textContent = 'Surah / Halaman Murojaah';
+      judulEl.placeholder = 'Contoh: Al-Baqarah 1-10 / Juz 1';
+      temuanEl.placeholder = 'Catatan murojaah / ayat yang diulang...';
+    } else {
+      labelJudul.textContent = 'Judul Buku / Halaman';
+      judulEl.placeholder = 'Contoh: Buku Atomic Habits hal. 10-20';
+      temuanEl.placeholder = 'Tulis ilmu atau hal menarik yang ditemukan...';
+    }
+  });
+
+  function getData() {
+    return JSON.parse(localStorage.getItem('jurnal_harian') || '[]');
+  }
+  function setData(data) {
+    localStorage.setItem('jurnal_harian', JSON.stringify(data));
+  }
+
+  function tambah() {
+    const jenis = jenisEl.value;
+    const judul = judulEl.value.trim();
+    const temuan = temuanEl.value.trim();
+    const tanggal = tanggalEl.value;
+
+    if (!judul) { alert('Isi judul / halaman dulu ya!'); return; }
+
+    const data = getData();
+    data.unshift({ id: Date.now(), jenis, judul, temuan, tanggal, done: false });
+    setData(data);
+
+    judulEl.value = '';
+    temuanEl.value = '';
+    render();
+  }
+
+  function toggle(id) {
+    const data = getData();
+    const item = data.find(x => x.id === id);
+    if (item) item.done = !item.done;
+    setData(data);
+    render();
+  }
+
+  function hapus(id) {
+    if (!confirm('Hapus catatan ini?')) return;
+    const data = getData().filter(x => x.id !== id);
+    setData(data);
+    render();
+  }
+
+  function render() {
+    const data = getData();
+    if (data.length === 0) {
+      listEl.innerHTML = '<div class="empty">Belum ada catatan. Yuk mulai baca & murojaah!</div>';
+      return;
+    }
+    listEl.innerHTML = data.map(x => `
+      <div class="item ${x.done ? 'done' : ''}">
+        <span class="tag">${x.jenis} • ${x.tanggal}</span>
+        <h3>${x.judul}</h3>
+        ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
+        <div class="actions">
+          <button onclick="toggle(${x.id})">${x.done ? '↩️ Batal Selesai' : '✅ Selesai'}</button>
+          <button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  render();
+</script>
+</body>
+</html>
