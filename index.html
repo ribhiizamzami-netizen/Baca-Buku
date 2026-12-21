@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Diary, Baca & Library, Murojaah, Mushaf</title>
+<title>Zami — Perpustakaan & Jurnal</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 50px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 40px;overflow-x:hidden}
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1e1b4b 0%,#0f172a 55%,#020617 100%);padding:24px;text-align:center;animation:splashOut .6s ease 2.4s forwards;cursor:pointer}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 #splash:active{animation:splashOut .3s ease forwards}
@@ -15,12 +15,13 @@ body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f
 .logo svg{width:52px;height:52px}
 .title{font-size:34px;font-weight:900;letter-spacing:6px;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:11px;letter-spacing:2px;color:#94a3b8;margin-top:4px;text-transform:uppercase}
+.quote{margin-top:20px;max-width:300px;font-size:13px;color:#cbd5e1;background:rgba(30,41,59,.6);border:1px solid rgba(148,163,184,.2);padding:12px;border-radius:14px}
 .hint{position:absolute;bottom:26px;font-size:11px;color:#64748b}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-io{padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;font-weight:800;font-size:12px;cursor:pointer}
 .tabs{display:flex;gap:4px;background:rgba(30,41,59,.65);padding:5px;border-radius:14px;margin-bottom:12px}
-.tab{flex:1;text-align:center;padding:9px 2px;border-radius:10px;font-size:11px;font-weight:700;color:#94a3b8;cursor:pointer}
+.tab{flex:1;text-align:center;padding:9px 2px;border-radius:10px;font-size:11.5px;font-weight:700;color:#94a3b8;cursor:pointer}
 .tab.active{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
 .tab.diary.active{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .tab.muro.active{background:linear-gradient(135deg,#c084fc,#f472b6)}
@@ -39,6 +40,7 @@ textarea{min-height:70px;resize:vertical}
 .btn-main.green{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .btn-main.purple{background:linear-gradient(135deg,#c084fc,#f472b6)}
 .btn-main.gold{background:linear-gradient(135deg,#facc15,#38bdf8)}
+.btn-main.red{background:linear-gradient(135deg,#f87171,#fb923c);color:#0b1120}
 .item{position:relative;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:13px;margin-bottom:10px}
 .item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#38bdf8,#6366f1);border-radius:16px 0 0 16px}
 .item.diary::before{background:linear-gradient(#4ade80,#38bdf8)}
@@ -65,15 +67,6 @@ textarea{min-height:70px;resize:vertical}
 .info{margin-top:8px;padding:10px;border-radius:10px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);font-size:12px;color:#d8b4fe;text-align:center;font-weight:600}
 .embed{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:#000;min-height:260px}
 .embed iframe{width:100%;border:0;display:block}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.book{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
-.book:active{transform:scale(.97)}
-.book-cover{width:100%;height:130px;object-fit:cover;background:#1e293b;display:block}
-.book-info{padding:10px}
-.book-title{font-size:13px;font-weight:700;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.book-prog{font-size:11px;color:#94a3b8}
-.prog-bar{height:4px;background:#334155;border-radius:99px;overflow:hidden;margin-top:5px}
-.prog-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7)}
 .modal{position:fixed;inset:0;background:rgba(2,6,23,.8);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal.hidden{display:none!important}
 .mbox{width:100%;max-width:360px;background:#0f172a;border:1px solid rgba(148,163,184,.25);border-radius:18px;padding:16px}
@@ -81,22 +74,46 @@ textarea{min-height:70px;resize:vertical}
 .mbox button{width:100%;padding:11px;margin-top:8px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
 .mbox textarea{min-height:100px;font-size:11px;margin-top:6px}
 .minfo{font-size:12px;color:#94a3b8;margin-bottom:8px;line-height:1.5}
-#viewer{position:fixed;inset:0;z-index:10001;background:#000;display:flex;flex-direction:column}
-.vbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(15,23,42,.95);border-bottom:1px solid #334155}
-.vbar button{padding:7px 11px;border:none;border-radius:8px;background:#334155;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer}
-.vtitle{flex:1;font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pdfWrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px;background:#0f172a}
-#pdfWrap canvas{max-width:100%;height:auto;box-shadow:0 4px 24px rgba(0,0,0,.6);border-radius:4px}
-.vfoot{display:flex;justify-content:center;gap:14px;padding:10px;background:rgba(15,23,42,.95);border-top:1px solid #334155;font-size:13px;color:#cbd5e1}
-.vfoot button{padding:8px 16px;border:none;border-radius:8px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120;font-weight:800;cursor:pointer}
+
+/* ===== KINDLE LIBRARY ===== */
+.lib-actions{display:flex;gap:8px;margin-bottom:12px}
+.lib-actions button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
+.lib-drive{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
+.lib-upload{background:linear-gradient(135deg,#facc15,#4ade80);color:#0b1120}
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.book-card{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden;transition:.2s;cursor:pointer}
+.book-card:active{transform:scale(.97)}
+.book-cover{width:100%;height:150px;object-fit:cover;background:linear-gradient(135deg,#1e293b,#334155);display:flex;align-items:center;justify-content:center;font-size:40px}
+.book-info{padding:10px}
+.book-info h4{font-size:12.5px;font-weight:700;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book-info .src{font-size:10px;color:#94a3b8}
+.progress-bar{height:4px;background:rgba(148,163,184,.2);border-radius:99px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:99px}
+.book-progress-text{font-size:10px;color:#7dd3fc;margin-top:3px}
+.lib-status{text-align:center;padding:18px;font-size:13px;color:#94a3b8}
+/* READER MODAL */
+#readerModal{position:fixed;inset:0;z-index:10001;background:#0b1120;display:flex;flex-direction:column}
+#readerModal.hidden{display:none!important}
+.reader-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2)}
+.reader-top h3{font-size:13px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px}
+.reader-close{padding:8px 14px;border:none;border-radius:9px;background:rgba(127,29,29,.8);color:#fecaca;font-weight:800;font-size:13px;cursor:pointer}
+.reader-body{flex:1;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+.reader-body iframe{width:100%;height:100%;border:0}
+.reader-nav{display:flex;gap:8px;padding:10px 14px;background:rgba(15,23,42,.95);border-top:1px solid rgba(148,163,184,.2);align-items:center}
+.reader-nav button{flex:1;padding:10px;border:none;border-radius:9px;background:rgba(51,65,85,.9);color:#e2e8f0;font-weight:700;font-size:13px;cursor:pointer}
+.reader-nav .jump{display:flex;align-items:center;gap:6px}
+.reader-nav input{width:70px;text-align:center;padding:8px;font-size:13px}
 </style>
 </head>
 <body>
 
 <div id="splash">
-  <div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="logo">
+    <svg viewBox="0 0 100 100" fill="none"><path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
   <div class="title">ZAMI</div>
-  <div class="sub">Diary • Baca & Library • Murojaah • Mushaf</div>
+  <div class="sub">Perpustakaan • Diary • Murojaah • Mushaf</div>
+  <div class="quote"><span id="quoteText">"Membaca adalah perjalanan, murojaah adalah penjaganya."</span></div>
   <div class="hint">Ketuk layar untuk lanjut</div>
 </div>
 
@@ -106,38 +123,53 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <div class="tabs">
-  <div class="tab diary active" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
-  <div class="tab" id="tabBaca" onclick="switchTab('Baca')">📖 Baca & Library</div>
+  <div class="tab" id="tabLib" onclick="switchTab('Library')">📚 Library</div>
+  <div class="tab diary" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
   <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
-  <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">🎧 Mushaf</div>
+  <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">📖 Mushaf</div>
 </div>
 
-<div id="rekapDiary">
+<!-- LIBRARY -->
+<div id="viewLibrary">
+  <div class="lib-actions">
+    <button class="lib-drive" onclick="muatDrive()">☁️ Muat Drive</button>
+    <button class="lib-upload" onclick="document.getElementById('uploadPdf').click()">📤 Unggah HP</button>
+    <input type="file" id="uploadPdf" accept="application/pdf" class="hidden" onchange="uploadPdf(event)">
+  </div>
+  <div id="driveStatus" class="lib-status">Tekan "Muat Drive" atau "Unggah HP" untuk melihat koleksi buku 📚</div>
+  <div id="driveGrid" class="book-grid"></div>
+  <div id="localSection" class="hidden">
+    <div class="sec">📱 Buku di HP Ini</div>
+    <div id="localGrid" class="book-grid"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="sec" style="margin-top:0">📖 Catatan Baca</div>
+    <label>Judul Buku</label>
+    <input id="judulBaca" placeholder="Atomic Habits">
+    <div class="row">
+      <div><label>Hal. Awal</label><input id="halAwal" type="number" placeholder="10"></div>
+      <div><label>Hal. Akhir</label><input id="halAkhir" type="number" placeholder="25"></div>
+    </div>
+    <label>Hal yang Ditemukan / Insight</label>
+    <textarea id="temuanBaca" placeholder="Tulis ilmu atau hal menarik..."></textarea>
+    <label>Foto (Opsional)</label>
+    <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
+    <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
+    <div class="fp" id="fotoPreview"><img id="previewImg" src=""></div>
+    <label>Tanggal</label>
+    <input type="date" id="tanggalBaca">
+    <button class="btn-main" onclick="tambahBaca()">+ Simpan Catatan Baca</button>
+  </div>
+</div>
+
+<!-- DIARY -->
+<div id="viewDiary" class="hidden">
   <div class="stats">
     <div class="stat"><div class="num green" id="statDiary">0</div><div class="lbl">📝 Tulisan</div></div>
     <div class="stat"><div class="num green" id="statHari">0</div><div class="lbl">📅 Hari</div></div>
     <div class="stat"><div class="num pink" id="statStreak">0</div><div class="lbl">🔥 Streak</div></div>
   </div>
-</div>
-
-<div id="rekapBaca" class="hidden">
-  <div class="stats">
-    <div class="stat"><div class="num" id="statBaca">0</div><div class="lbl">📖 Hal. Dibaca</div></div>
-    <div class="stat"><div class="num green" id="statSesiBaca">0</div><div class="lbl">🗂️ Sesi</div></div>
-    <div class="stat"><div class="num pink" id="statBuku">0</div><div class="lbl">📚 Buku</div></div>
-  </div>
-</div>
-
-<div id="rekapMuro" class="hidden">
-  <div class="stats">
-    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Ayat</div></div>
-    <div class="stat"><div class="num pink" id="statMuroHal">0</div><div class="lbl">📄 Hal. Mushaf</div></div>
-    <div class="stat"><div class="num green" id="statSesiMuro">0</div><div class="lbl">🗂️ Sesi</div></div>
-  </div>
-</div>
-
-<div class="card" id="mainCard">
-  <div id="formDiary">
+  <div class="card">
     <label>Judul</label>
     <input id="diaryJudul" placeholder="Hari yang menyenangkan">
     <label>Isi Diary</label>
@@ -147,32 +179,20 @@ textarea{min-height:70px;resize:vertical}
       <option>😊 Senang</option><option>😌 Tenang</option><option>😔 Sedih</option>
       <option>😤 Kesal</option><option>🥱 Lelah</option><option>🤩 Semangat</option><option>😐 Biasa</option>
     </select>
+    <label>Tanggal</label>
+    <input type="date" id="tanggalDiary">
+    <button class="btn-main green" onclick="tambahDiary()">+ Simpan Diary</button>
   </div>
+</div>
 
-  <div id="formBaca" class="hidden">
-    <div class="row">
-      <div><button class="btn-main" style="margin-top:0" onclick="refreshDrive()">🔄 Muat Drive</button></div>
-      <div><button class="btn-main gold" style="margin-top:0" onclick="document.getElementById('fileHP').click()">📤 Unggah HP</button></div>
-    </div>
-    <input type="file" id="fileHP" accept="application/pdf" class="hidden" onchange="uploadHP(event)">
-    <div class="sec">📕 Koleksi Google Drive</div>
-    <div id="driveInfo" class="empty">Ketuk "Muat Drive" untuk memuat buku.</div>
-    <div class="grid" id="bookGrid"></div>
-    <div class="sec">📱 Buku di HP Ini</div>
-    <div class="grid" id="localGrid"></div>
-
-    <div class="sec">✍️ Catatan Baca</div>
-    <label>Judul Buku</label>
-    <input id="judulBaca" placeholder="Atomic Habits">
-    <div class="row">
-      <div><label>Hal. Awal</label><input id="halAwal" type="number" placeholder="10"></div>
-      <div><label>Hal. Akhir</label><input id="halAkhir" type="number" placeholder="25"></div>
-    </div>
-    <label>Hal yang Ditemukan / Insight</label>
-    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik..."></textarea>
+<!-- MUROJAAH -->
+<div id="viewMuro" class="hidden">
+  <div class="stats">
+    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Ayat</div></div>
+    <div class="stat"><div class="num pink" id="statMuroHal">0</div><div class="lbl">📄 Hal. Mushaf</div></div>
+    <div class="stat"><div class="num green" id="statSesiMuro">0</div><div class="lbl">🗂️ Sesi</div></div>
   </div>
-
-  <div id="formMuro" class="hidden">
+  <div class="card">
     <label>Mode Surah</label>
     <div class="mode">
       <button id="mSatu" class="active" onclick="setMode('satu')">Satu Surah</button>
@@ -197,11 +217,17 @@ textarea{min-height:70px;resize:vertical}
         </select>
       </div>
     </div>
-    <label>Insight / Catatan</label>
+    <label>Catatan / Insight</label>
     <textarea id="temuanMuro" placeholder="Tulis catatan murojaah..."></textarea>
+    <label>Tanggal</label>
+    <input type="date" id="tanggalMuro">
+    <button class="btn-main purple" onclick="tambahMuro()">+ Simpan Murojaah</button>
   </div>
+</div>
 
-  <div id="formMushaf" class="hidden">
+<!-- MUSHAF -->
+<div id="viewMushaf" class="hidden">
+  <div class="card">
     <label>Pilih Surah</label>
     <select id="mushafSurah"></select>
     <label>Nomor Ayat (misal 255 atau 1-5)</label>
@@ -214,26 +240,17 @@ textarea{min-height:70px;resize:vertical}
     </div>
     <div class="embed" id="embedBox"><div class="empty">Pilih surah & ayat, lalu tekan tombol di atas 👆</div></div>
   </div>
-
-  <div id="wrapFoto">
-    <label>Foto (Opsional)</label>
-    <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
-    <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
-    <div class="fp" id="fotoPreview"><img id="previewImg" src=""></div>
-    <label>Tanggal</label>
-    <input type="date" id="tanggal">
-    <button class="btn-main green" id="btnSimpan" onclick="tambah()">+ Simpan Diary</button>
-  </div>
 </div>
 
+<!-- RIWAYAT -->
 <div id="wrapCari">
-  <div class="sec">🔍 Cari Diary</div>
-  <input id="cari" placeholder="Cari judul atau isi..." oninput="render()">
+  <div class="sec">🔍 Cari</div>
+  <input id="cari" placeholder="Cari judul atau isi..." oninput="renderRiwayat()">
 </div>
-
 <div class="sec">📋 Riwayat</div>
 <div id="list"></div>
 
+<!-- MODAL BACKUP -->
 <div id="modalBackup" class="modal hidden">
   <div class="mbox">
     <h2>💾 Backup & Restore</h2>
@@ -241,6 +258,7 @@ textarea{min-height:70px;resize:vertical}
     <button style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120" onclick="backupDownload()">⬇️ Download Backup (.json)</button>
     <button style="background:linear-gradient(135deg,#4ade80,#38bdf8);color:#0b1120" onclick="backupSalin()">📋 Salin JSON</button>
     <hr style="border-color:rgba(148,163,184,.2);margin:12px 0">
+    <div class="minfo">Restore: tempel JSON di bawah.</div>
     <textarea id="restoreText" placeholder="Tempel JSON backup di sini..."></textarea>
     <button style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120" onclick="restoreData('gabung')">🔀 Restore (Gabung)</button>
     <button style="background:rgba(51,65,85,.9);color:#e2e8f0" onclick="restoreData('ganti')">⚠️ Restore (Ganti Semua)</button>
@@ -248,159 +266,485 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<div id="viewer" class="hidden">
-  <div class="vbar">
-    <button onclick="tutupViewer()">✕ Tutup</button>
-    <div class="vtitle" id="vTitle"></div>
+<!-- READER MODAL -->
+<div id="readerModal" class="hidden">
+  <div class="reader-top">
+    <h3 id="readerTitle">Buku</h3>
+    <button class="reader-close" onclick="closeReader()">✕ Tutup</button>
   </div>
-  <div id="pdfWrap"><canvas id="pdfCanvas"></canvas></div>
-  <div class="vfoot">
-    <button onclick="prevPage()">◀ Prev</button>
-    <span id="pageInfo">1 / 1</span>
-    <button onclick="nextPage()">Next ▶</button>
+  <div class="reader-body">
+    <iframe id="readerIframe" allow="clipboard-write"></iframe>
+  </div>
+  <div class="reader-nav">
+    <button onclick="prevPage()">◀ Sebelum</button>
+    <div class="jump">
+      <input id="jumpPage" type="number" min="1" value="1" onchange="jumpToPage()">
+      <span style="font-size:12px;color:#94a3b8">hal</span>
+    </div>
+    <button onclick="nextPage()">Sesudah ▶</button>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const SCRIPT_URL = "ISI_URL_EXEC_KAMU";
 
-const DRIVE_URL="https://script.google.com/macros/s/AKfycbzXbmwO-rvfGeUTtnSX4qgZMR0kNAXsRmKW-0AMMfnBk1NnM8Oetx-3ZCfI0eetJF_N/exec";
+const SURAH=[
+["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
+["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],
+["Hud",123],["Yusuf",111],["Ar-Ra'd",43],["Ibrahim",52],["Al-Hijr",99],
+["An-Nahl",128],["Al-Isra",111],["Al-Kahf",110],["Maryam",98],["Ta-Ha",135],
+["Al-Anbiya",112],["Al-Hajj",78],["Al-Mu'minun",118],["An-Nur",64],["Al-Furqan",77],
+["Asy-Syu'ara",227],["An-Naml",93],["Al-Qasas",88],["Al-'Ankabut",69],["Ar-Rum",60],
+["Luqman",34],["As-Sajdah",30],["Al-Ahzab",73],["Saba",54],["Fatir",45],
+["Ya-Sin",83],["As-Saffat",182],["Sad",88],["Az-Zumar",75],["Ghafir",85],
+["Fussilat",54],["Asy-Syura",53],["Az-Zukhruf",89],["Ad-Dukhan",59],["Al-Jasiyah",37],
+["Al-Ahqaf",35],["Muhammad",38],["Al-Fath",29],["Al-Hujurat",18],["Qaf",45],
+["Az-Zariyat",60],["At-Tur",49],["An-Najm",62],["Al-Qamar",55],["Ar-Rahman",78],
+["Al-Waqi'ah",96],["Al-Hadid",29],["Al-Mujadilah",22],["Al-Hasyr",24],["Al-Mumtahanah",13],
+["As-Saff",14],["Al-Jumu'ah",11],["Al-Munafiqun",11],["At-Tagabun",18],["At-Talaq",12],
+["At-Tahrim",12],["Al-Mulk",30],["Al-Qalam",52],["Al-Haqqah",52],["Al-Ma'arij",44],
+["Nuh",28],["Al-Jinn",28],["Al-Muzzammil",20],["Al-Muddassir",56],["Al-Qiyamah",40],
+["Al-Insan",31],["Al-Mursalat",50],["An-Naba",40],["An-Nazi'at",46],["'Abasa",42],
+["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],
+["At-Tariq",17],["Al-A'la",19],["Al-Gasyiyah",26],["Al-Fajr",30],["Al-Balad",20],
+["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],
+["Al-'Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-'Adiyat",11],
+["Al-Qari'ah",11],["At-Takasur",8],["Al-'Asr",3],["Al-Humazah",9],["Al-Fil",5],
+["Quraisy",4],["Al-Ma'un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],
+["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
+];
 
-const SURAH=[["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],["Hud",123],["Yusuf",111],["Ar-Ra'd",43],["Ibrahim",52],["Al-Hijr",99],["An-Nahl",128],["Al-Isra",111],["Al-Kahf",110],["Maryam",98],["Ta-Ha",135],["Al-Anbiya",112],["Al-Hajj",78],["Al-Mu'minun",118],["An-Nur",64],["Al-Furqan",77],["Asy-Syu'ara",227],["An-Naml",93],["Al-Qasas",88],["Al-'Ankabut",69],["Ar-Rum",60],["Luqman",34],["As-Sajdah",30],["Al-Ahzab",73],["Saba",54],["Fatir",45],["Ya-Sin",83],["As-Saffat",182],["Sad",88],["Az-Zumar",75],["Ghafir",85],["Fussilat",54],["Asy-Syura",53],["Az-Zukhruf",89],["Ad-Dukhan",59],["Al-Jasiyah",37],["Al-Ahqaf",35],["Muhammad",38],["Al-Fath",29],["Al-Hujurat",18],["Qaf",45],["Az-Zariyat",60],["At-Tur",49],["An-Najm",62],["Al-Qamar",55],["Ar-Rahman",78],["Al-Waqi'ah",96],["Al-Hadid",29],["Al-Mujadilah",22],["Al-Hasyr",24],["Al-Mumtahanah",13],["As-Saff",14],["Al-Jumu'ah",11],["Al-Munafiqun",11],["At-Tagabun",18],["At-Talaq",12],["At-Tahrim",12],["Al-Mulk",30],["Al-Qalam",52],["Al-Haqqah",52],["Al-Ma'arij",44],["Nuh",28],["Al-Jinn",28],["Al-Muzzammil",20],["Al-Muddassir",56],["Al-Qiyamah",40],["Al-Insan",31],["Al-Mursalat",50],["An-Naba",40],["An-Nazi'at",46],["'Abasa",42],["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],["At-Tariq",17],["Al-A'la",19],["Al-Gasyiyah",26],["Al-Fajr",30],["Al-Balad",20],["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],["Al-'Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-'Adiyat",11],["Al-Qari'ah",11],["At-Takasur",8],["Al-'Asr",3],["Al-Humazah",9],["Al-Fil",5],["Quraisy",4],["Al-Ma'un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]];
+let currentTab='Library', fotoData=null, modeMuro='satu';
+let currentReader={url:'',page:1,bookId:null,title:''};
+let driveBooks=[];
 
-let currentTab='Diary',fotoData=null,modeMuro='satu';
-let bukuDrive=[],pdfDoc=null,currentPage=1,currentBookId=null;
-const progKey='zami_progress';
-const getProg=()=>JSON.parse(localStorage.getItem(progKey)||'{}');
-const setProg=p=>localStorage.setItem(progKey,JSON.stringify(p));
-
-document.getElementById('tanggal').value=new Date().toISOString().split('T')[0];
+document.getElementById('tanggalBaca').value=new Date().toISOString().split('T')[0];
+document.getElementById('tanggalDiary').value=new Date().toISOString().split('T')[0];
+document.getElementById('tanggalMuro').value=new Date().toISOString().split('T')[0];
 
 function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
 function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
+function getProgress(){return JSON.parse(localStorage.getItem('zami_progress')||'{}');}
+function setProgress(p){localStorage.setItem('zami_progress',JSON.stringify(p));}
 
 function openBackup(){document.getElementById('modalBackup').classList.remove('hidden');}
 function closeBackup(){document.getElementById('modalBackup').classList.add('hidden');}
-function backupDownload(){const b=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='zami-backup-'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(u);}
-function backupSalin(){const j=JSON.stringify(getData());if(navigator.clipboard)navigator.clipboard.writeText(j).then(()=>alert('JSON disalin!'));else{document.getElementById('restoreText').value=j;alert('Ditempel di kotak restore');}}
-function restoreData(mode){const raw=document.getElementById('restoreText').value.trim();if(!raw)return alert('Tempel JSON dulu!');let arr;try{arr=JSON.parse(raw);if(!Array.isArray(arr))throw 0;}catch{return alert('JSON tidak valid!');}const cur=getData();let hasil;if(mode==='ganti'){if(!confirm('GANTI semua data?'))return;hasil=arr;}else{const ids=new Set(cur.map(x=>x.id));hasil=[...cur,...arr.filter(x=>!ids.has(x.id))];}setData(hasil);document.getElementById('restoreText').value='';closeBackup();render();alert('Restore berhasil! Total: '+hasil.length);}
-
-function isiDropdown(){const opt=SURAH.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s[0]+' ('+s[1]+' ayat)</option>').join('');document.getElementById('surahSatu').innerHTML=opt;document.getElementById('surahAwal').innerHTML=opt;document.getElementById('surahAkhir').innerHTML=opt;document.getElementById('surahAkhir').value=3;document.getElementById('mushafSurah').innerHTML=opt;hitungAyat();}
-
-function hitungAyat(){let total=0;if(modeMuro==='satu'){total=SURAH[parseInt(document.getElementById('surahSatu').value)||0][1];}else{const a=parseInt(document.getElementById('surahAwal').value)||0,b=parseInt(document.getElementById('surahAkhir').value)||0;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)total+=SURAH[i][1];}const hal=(total/6236*604).toFixed(1);document.getElementById('infoAyat').textContent='📖 '+total+' ayat ≈ '+hal+' hal mushaf';return{totalAyat:total,halaman:parseFloat(hal)};}
-
-function setMode(m){modeMuro=m;document.getElementById('muroSatu').classList.toggle('hidden',m!=='satu');document.getElementById('muroRentang').classList.toggle('hidden',m==='satu');document.getElementById('mSatu').classList.toggle('active',m==='satu');document.getElementById('mRentang').classList.toggle('active',m!=='satu');hitungAyat();}
-
-function switchTab(jenis){
-  currentTab=jenis;
-  const isD=jenis==='Diary',isB=jenis==='Baca',isM=jenis==='Murojaah',isMu=jenis==='Mushaf';
-  document.getElementById('tabDiary').classList.toggle('active',isD);
-  document.getElementById('tabBaca').classList.toggle('active',isB);
-  document.getElementById('tabMuro').classList.toggle('active',isM);
-  document.getElementById('tabMushaf').classList.toggle('active',isMu);
-  document.getElementById('rekapDiary').classList.toggle('hidden',!isD);
-  document.getElementById('rekapBaca').classList.toggle('hidden',!isB);
-  document.getElementById('rekapMuro').classList.toggle('hidden',!isM);
-  document.getElementById('formDiary').classList.toggle('hidden',!isD);
-  document.getElementById('formBaca').classList.toggle('hidden',!isB);
-  document.getElementById('formMuro').classList.toggle('hidden',!isM);
-  document.getElementById('formMushaf').classList.toggle('hidden',!isMu);
-  document.getElementById('wrapFoto').classList.toggle('hidden',isMu);
-  document.getElementById('wrapCari').classList.toggle('hidden',!isD);
-  const btn=document.getElementById('btnSimpan');
-  btn.classList.remove('green','purple');
-  if(isD){btn.classList.add('green');btn.textContent='+ Simpan Diary';}
-  else if(isB){btn.textContent='+ Simpan Catatan Baca';}
-  else if(isM){btn.classList.add('purple');btn.textContent='+ Simpan Catatan Murojaah';hitungAyat();}
-  render();
+function backupDownload(){
+ const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='zami-backup-'+new Date().toISOString().split('T')[0]+'.json';
+ a.click();URL.revokeObjectURL(url);
+}
+function backupSalin(){
+ const json=JSON.stringify(getData());
+ if(navigator.clipboard)navigator.clipboard.writeText(json).then(()=>alert('JSON disalin!'));
+ else{document.getElementById('restoreText').value=json;alert('JSON ditempel di kotak restore');}
+}
+function restoreData(mode){
+ const raw=document.getElementById('restoreText').value.trim();
+ if(!raw)return alert('Tempel JSON dulu!');
+ let arr;
+ try{arr=JSON.parse(raw);if(!Array.isArray(arr))throw 0;}catch{return alert('JSON tidak valid!');}
+ const cur=getData();let hasil;
+ if(mode==='ganti'){if(!confirm('GANTI semua data?'))return;hasil=arr;}
+ else{const ids=new Set(cur.map(x=>x.id));hasil=[...cur,...arr.filter(x=>!ids.has(x.id))];}
+ setData(hasil);document.getElementById('restoreText').value='';
+ closeBackup();renderAll();alert('Restore berhasil! Total: '+hasil.length);
 }
 
-function pilihFoto(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const MAX=700;let w=img.width,h=img.height;if(w>h&&w>MAX){h=h*MAX/w;w=MAX;}else if(h>MAX){w=w*MAX/h;h=MAX;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);fotoData=c.toDataURL('image/jpeg',0.7);document.getElementById('previewImg').src=fotoData;document.getElementById('fotoPreview').style.display='block';};img.src=e.target.result;};r.readAsDataURL(f);}
-
-function tambah(){
-  const tanggal=document.getElementById('tanggal').value;
-  if(currentTab==='Diary'){
-    const j=document.getElementById('diaryJudul').value.trim();
-    const i=document.getElementById('diaryIsi').value.trim();
-    const m=document.getElementById('diaryMood').value;
-    if(!j&&!i&&!fotoData)return alert('Isi judul atau isi diary!');
-    const d=getData();
-    d.unshift({id:Date.now(),jenis:'Diary',judul:j||'(Tanpa judul)',temuan:i,mood:m,tanggal,foto:fotoData});
-    setData(d);
-    document.getElementById('diaryJudul').value='';
-    document.getElementById('diaryIsi').value='';
-  }else if(currentTab==='Baca'){
-    const j=document.getElementById('judulBaca').value.trim();
-    const a=parseInt(document.getElementById('halAwal').value)||0;
-    const b=parseInt(document.getElementById('halAkhir').value)||0;
-    const t=document.getElementById('temuan').value.trim();
-    if(!j&&!fotoData)return alert('Isi judul buku atau foto!');
-    if(b<a)return alert('Halaman akhir harus lebih besar!');
-    const d=getData();
-    d.unshift({id:Date.now(),jenis:'Baca Buku',judul:j||'(Tanpa judul)',halaman:b>a?(b-a+1):0,detailHal:a&&b?a+'-'+b:'-',temuan:t,tanggal,foto:fotoData});
-    setData(d);
-    document.getElementById('judulBaca').value='';
-    document.getElementById('halAwal').value='';
-    document.getElementById('halAkhir').value='';
-    document.getElementById('temuan').value='';
-  }else{
-    const hasil=hitungAyat();
-    const t=document.getElementById('temuanMuro').value.trim();
-    let judul;
-    if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}
-    else{const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];}
-    const d=getData();
-    d.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,tanggal,foto:fotoData});
-    setData(d);
-    document.getElementById('ulang').value=3;
-    document.getElementById('temuanMuro').value='';
+// ===== DRIVE LIBRARY =====
+async function muatDrive(){
+ const statusEl=document.getElementById('driveStatus');
+ const gridEl=document.getElementById('driveGrid');
+ if(SCRIPT_URL==="ISI_URL_EXEC_KAMU"||!SCRIPT_URL){
+   statusEl.innerHTML='⚠️ URL Apps Script belum diisi. Ganti <b>SCRIPT_URL</b> di dalam kode!';
+   return;
+ }
+ statusEl.textContent='⏳ Memuat koleksi Drive...';
+ gridEl.innerHTML='';
+ try{
+  const res=await fetch(SCRIPT_URL);
+  const files=await res.json();
+  driveBooks=files;
+  if(!files.length){
+    statusEl.textContent='📭 Folder Drive kosong / belum ada PDF.';
+    return;
   }
-  fotoData=null;document.getElementById('fotoPreview').style.display='none';document.getElementById('inputFoto').value='';document.getElementById('tanggal').value=new Date().toISOString().split('T')[0];render();
+  statusEl.textContent='✅ '+files.length+' buku ditemukan di Drive';
+  renderDriveGrid();
+ }catch(e){
+  statusEl.innerHTML='❌ Gagal memuat. Cek koneksi / URL Apps Script / izin "Siapa saja".';
+ }
 }
 
-function hapus(id){if(!confirm('Hapus catatan ini?'))return;setData(getData().filter(x=>x.id!==id));render();}
-
-function hitungStreak(d){if(!d.length)return 0;const hari=[...new Set(d.map(x=>x.tanggal))].sort().reverse();let s=0,cur=new Date().toISOString().split('T')[0];for(const h of hari){if(h===cur){s++;const x=new Date(cur);x.setDate(x.getDate()-1);cur=x.toISOString().split('T')[0];}else if(h<cur)break;}return s;}
-
-function renderRekap(data){const d=data.filter(x=>x.jenis==='Diary'),b=data.filter(x=>x.jenis==='Baca Buku'),m=data.filter(x=>x.jenis==='Murojaah');document.getElementById('statDiary').textContent=d.length;document.getElementById('statHari').textContent=new Set(d.map(x=>x.tanggal)).size;document.getElementById('statStreak').textContent=hitungStreak(d);document.getElementById('statBaca').textContent=b.reduce((s,x)=>s+(x.halaman||0),0);document.getElementById('statSesiBaca').textContent=b.length;document.getElementById('statBuku').textContent=new Set(b.map(x=>x.judul)).size;document.getElementById('statAyat').textContent=m.reduce((s,x)=>s+(x.ayat||0),0);document.getElementById('statMuroHal').textContent=m.reduce((s,x)=>s+(x.halaman||0),0).toFixed(1);document.getElementById('statSesiMuro').textContent=m.length;}
-
-function render(){
-  const data=getData();renderRekap(data);
-  const listEl=document.getElementById('list');
-  if(currentTab==='Mushaf'){listEl.innerHTML='';return;}
-  const jenisFilter=currentTab==='Baca'?'Baca Buku':currentTab;
-  let f=data.filter(x=>x.jenis===jenisFilter);
-  if(currentTab==='Diary'){const k=(document.getElementById('cari').value||'').toLowerCase();if(k)f=f.filter(x=>x.judul.toLowerCase().includes(k)||(x.temuan||'').toLowerCase().includes(k));}
-  if(!f.length){listEl.innerHTML='<div class="empty">Belum ada catatan '+(currentTab==='Baca'?'baca':currentTab)+'. Yuk mulai! ✨</div>';return;}
-  listEl.innerHTML=f.map(x=>{
-    if(x.jenis==='Diary')return '<div class="item diary"><span class="tag">📔 DIARY • '+x.tanggal+' '+x.mood+'</span><h3>'+x.judul+'</h3>'+(x.temuan?'<p>'+x.temuan+'</p>':'')+(x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+'<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
-    if(x.jenis==='Baca Buku')return '<div class="item"><span class="tag">📖 BACA BUKU • '+x.tanggal+'</span><h3>'+x.judul+'</h3>'+(x.halaman?'<span class="badge blue">📄 '+x.detailHal+' ('+x.halaman+' hal)</span>':'')+(x.temuan?'<p>💡 '+x.temuan+'</p>':'')+(x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+'<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
-    return '<div class="item muro"><span class="tag">🕌 MUROJAAH • '+x.tanggal+'</span><h3>'+x.judul+'</h3>'+(x.ayat?'<span class="badge">📖 '+x.ayat+' ayat</span>':'')+(x.halaman?'<span class="badge">📄 '+x.halaman+' hal mushaf</span>':'')+(x.ulang?'<span class="badge">🔁 '+x.ulang+'x</span>':'')+(x.status?'<span class="badge">'+x.status+'</span>':'')+(x.temuan?'<p>💡 '+x.temuan+'</p>':'')+(x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+'<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
-  }).join('');
+function renderDriveGrid(){
+ const gridEl=document.getElementById('driveGrid');
+ const prog=getProgress();
+ gridEl.innerHTML=driveBooks.map(f=>{
+  const p=prog[f.id]||{page:1,total:null};
+  const pct=p.total?Math.min(100,Math.round(p.page/p.total*100)):null;
+  return `<div class="book-card" onclick="openReader('${f.id}','${f.url}','${f.judul.replace(/'/g,"\\'")}',${p.page})">
+    <div class="book-cover">${f.cover?`<img src="${f.cover}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='📕'">`:'📕'}</div>
+    <div class="book-info">
+      <h4>${f.judul}</h4>
+      <div class="src">☁️ Google Drive</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct||5}%"></div></div>
+      <div class="book-progress-text">Hal. ${p.page}${p.total?' / '+p.total:''}</div>
+    </div>
+  </div>`;
+ }).join('');
 }
 
-function getMP(){const s=parseInt(document.getElementById('mushafSurah').value)||0;const ay=document.getElementById('mushafAyah').value.trim()||'1';return{surah:s+1,ayah:ay};}
-function tampilQuranCom(){const{surah,ayah}=getMP();const v=encodeURIComponent(surah+':'+ayah);document.getElementById('embedBox').innerHTML='<iframe src="https://quran.com/embed/v1?verses='+v+'&mushaf=kfgqpc_v2" style="height:520px" allow="clipboard-write" frameborder="0"></iframe>';}
-function tampilTafsir(){const{surah,ayah}=getMP();document.getElementById('embedBox').innerHTML='<iframe src="https://quranpedia.net/embed?surah='+surah+'&ayah='+ayah+'&type=tafsir&theme=dark" style="height:600px" frameborder="0" loading="lazy"></iframe>';}
-function bukaQuranTab(){const{surah,ayah}=getMP();window.open('https://quran.com/'+surah+'/'+ayah,'_blank');}
-function bukaTafsirTab(){const{surah,ayah}=getMP();window.open('https://quranpedia.net/tafsir/'+surah+'/'+ayah,'_blank');}
+// ===== LOCAL UPLOAD =====
+function uploadPdf(ev){
+ const file=ev.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=async e=>{
+  const dataUrl=e.target.result;
+  const id='local_'+Date.now();
+  await saveLocalBook(id,file.name.replace(/\.pdf$/i,''),dataUrl);
+  renderLocalBooks();
+  alert('Buku tersimpan di HP ini! 📱');
+ };
+ reader.readAsDataURL(file);
+}
 
-async function refreshDrive(){document.getElementById('driveInfo').textContent='Memuat koleksi Drive... ⏳';document.getElementById('bookGrid').innerHTML='';try{const res=await fetch(DRIVE_URL);bukuDrive=await res.json();}catch(e){bukuDrive=[];}if(!bukuDrive.length){document.getElementById('driveInfo').textContent='Belum ada PDF di folder Drive.';return;}document.getElementById('driveInfo').textContent=bukuDrive.length+' buku ditemukan 📚';renderDrive();}
-function renderDrive(){const prog=getProg();document.getElementById('bookGrid').innerHTML=bukuDrive.map(b=>{const p=prog[b.id]||{page:1,total:0};const pct=p.total?Math.min(100,Math.round(p.page/p.total*100)):0;return '<div class="book" onclick="bukaDrive(\''+b.id+'\',\''+b.judul.replace(/'/g,"\\'")+'\')"><img class="book-cover" src="'+b.cover+'" onerror="this.style.display=\'none\'"><div class="book-info"><div class="book-title">'+b.judul+'</div><div class="book-prog">'+(p.page>1?'🔖 Hal. '+p.page:'Baru')+'</div><div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div></div></div>';}).join('');}
-async function bukaDrive(id,judul){currentBookId=id;const prog=getProg();const startPage=(prog[id]&&prog[id].page)||1;document.getElementById('viewer').classList.remove('hidden');document.getElementById('vTitle').textContent=judul;try{const fileUrl='https://drive.google.com/uc?export=download&id='+id;pdfDoc=await pdfjsLib.getDocument(fileUrl).promise;currentPage=Math.min(startPage,pdfDoc.numPages);await renderPage();}catch(e){alert('Gagal memuat PDF. Pastikan file di Drive di-share "Anyone with the link".');tutupViewer();}}
-async function renderPage(){if(!pdfDoc)return;const page=await pdfDoc.getPage(currentPage);const canvas=document.getElementById('pdfCanvas');const ctx=canvas.getContext('2d');const vp=page.getViewport({scale:1.5});canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:ctx,viewport:vp}).promise;document.getElementById('pageInfo').textContent=currentPage+' / '+pdfDoc.numPages;if(currentBookId){const prog=getProg();prog[currentBookId]={page:currentPage,total:pdfDoc.numPages};setProg(prog);}}
-function nextPage(){if(pdfDoc&&currentPage<pdfDoc.numPages){currentPage++;renderPage();}}
-function prevPage(){if(pdfDoc&&currentPage>1){currentPage--;renderPage();}}
-function tutupViewer(){document.getElementById('viewer').classList.add('hidden');pdfDoc=null;renderDrive();}
+function openLocalDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('zami_books',1);
+  req.onupgradeneeded=e=>{
+   const db=e.target.result;
+   if(!db.objectStoreNames.contains('books'))db.createObjectStore('books',{keyPath:'id'});
+  };
+  req.onsuccess=e=>resolve(e.target.result);
+  req.onerror=e=>reject(e);
+ });
+}
 
-function getLocalBooks(){return JSON.parse(localStorage.getItem('zami_local_books')||'[]');}
-function setLocalBooks(b){localStorage.setItem('zami_local_books',JSON.stringify(b));}
-function uploadHP(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const b=getLocalBooks();b.unshift({id:'local_'+Date.now(),judul:f.name.replace(/\.pdf$/i,''),data:e.target.result});setLocalBooks(b);renderLocal();};r.readAsDataURL(f);}
-function renderLocal(){const b=getLocalBooks(),el=document.getElementById('localGrid');if(!b.length){el.innerHTML='<div class="empty">Belum ada buku di HP ini.</div>';return;}el.innerHTML=b.map(x=>'<div class="book" onclick="bukaLocal(\''+x.id+'\')"><div class="book-cover" style="display:flex;align-items:center;justify-content:center;font-size:40px">📕</div><div class="book-info"><div class="book-title">'+x.judul+'</div><div class="book-prog">Tersimpan di HP</div></div></div>').join('');}
-async function bukaLocal(id){const b=getLocalBooks().find(x=>x.id===id);if(!b)return;currentBookId=id;document.getElementById('viewer').classList.remove('hidden');document.getElementById('vTitle').textContent=b.judul;try{pdfDoc=await pdfjsLib.getDocument(b.data).promise;currentPage=1;await renderPage();}catch(e){alert('Gagal buka PDF');tutupViewer();}}
+async function saveLocalBook(id,judul,dataUrl){
+ const db=await openLocalDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('books','readwrite');
+  tx.objectStore('books').put({id,judul,dataUrl});
+  tx.oncomplete=()=>resolve();
+  tx.onerror=e=>reject(e);
+ });
+}
 
-isiDropdown();render();renderLocal();
+async function getAllLocalBooks(){
+ const db=await openLocalDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('books','readonly');
+  const req=tx.objectStore('books').getAll();
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=e=>reject(e);
+ });
+}
+
+async function renderLocalBooks(){
+ const books=await getAllLocalBooks();
+ const sec=document.getElementById('localSection');
+ const grid=document.getElementById('localGrid');
+ if(books.length===0){sec.classList.add('hidden');return;}
+ sec.classList.remove('hidden');
+ const prog=getProgress();
+ grid.innerHTML=books.map(b=>{
+  const p=prog[b.id]||{page:1,total:null};
+  const pct=p.total?Math.min(100,Math.round(p.page/p.total*100)):null;
+  return `<div class="book-card" onclick="openLocalReader('${b.id}','${b.judul.replace(/'/g,"\\'")}',${p.page})">
+    <div class="book-cover">📱</div>
+    <div class="book-info">
+      <h4>${b.judul}</h4>
+      <div class="src">📱 Di HP Ini</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct||5}%"></div></div>
+      <div class="book-progress-text">Hal. ${p.page}${p.total?' / '+p.total:''}</div>
+    </div>
+  </div>`;
+ }).join('');
+}
+
+async function openLocalReader(id,judul,page){
+ const books=await getAllLocalBooks();
+ const book=books.find(b=>b.id===id);
+ if(!book)return alert('Buku tidak ditemukan');
+ currentReader={url:book.dataUrl,page:page||1,bookId:id,title:judul,isLocal:true};
+ openReaderModal();
+}
+
+// ===== READER =====
+function openReader(bookId,url,title,page){
+ currentReader={url,page:page||1,bookId,title,isLocal:false};
+ openReaderModal();
+}
+
+function openReaderModal(){
+ document.getElementById('readerTitle').textContent=currentReader.title;
+ document.getElementById('jumpPage').value=currentReader.page;
+ updateReaderIframe();
+ document.getElementById('readerModal').classList.remove('hidden');
+ document.body.style.overflow='hidden';
+}
+
+function updateReaderIframe(){
+ const iframe=document.getElementById('readerIframe');
+ if(currentReader.isLocal){
+  // PDF lokal: pakai object/embed via blob? dataUrl works di iframe #page
+  iframe.src=currentReader.url+'#page='+currentReader.page;
+ }else{
+  // Drive preview + #page
+  const id=currentReader.bookId;
+  iframe.src='https://drive.google.com/file/d/'+id+'/preview#page='+currentReader.page;
+ }
+}
+
+function closeReader(){
+ document.getElementById('readerModal').classList.add('hidden');
+ document.getElementById('readerIframe').src='';
+ document.body.style.overflow='';
+ // simpan progres
+ const prog=getProgress();
+ if(currentReader.bookId){
+  const p=prog[currentReader.bookId]||{page:currentReader.page,total:null};
+  p.page=currentReader.page;
+  prog[currentReader.bookId]=p;
+  setProgress(prog);
+ }
+ renderDriveGrid();renderLocalBooks();
+}
+
+function nextPage(){
+ currentReader.page++;
+ document.getElementById('jumpPage').value=currentReader.page;
+ updateReaderIframe();
+}
+
+function prevPage(){
+ if(currentReader.page>1)currentReader.page--;
+ document.getElementById('jumpPage').value=currentReader.page;
+ updateReaderIframe();
+}
+
+function jumpToPage(){
+ const v=parseInt(document.getElementById('jumpPage').value)||1;
+ currentReader.page=v;
+ updateReaderIframe();
+}
+
+// ===== TABS =====
+function switchTab(jenis){
+ currentTab=jenis;
+ const isL=jenis==='Library',isD=jenis==='Diary',isM=jenis==='Murojaah',isMu=jenis==='Mushaf';
+ document.getElementById('tabLib').classList.toggle('active',isL);
+ document.getElementById('tabDiary').classList.toggle('active',isD);
+ document.getElementById('tabMuro').classList.toggle('active',isM);
+ document.getElementById('tabMushaf').classList.toggle('active',isMu);
+ document.getElementById('viewLibrary').classList.toggle('hidden',!isL);
+ document.getElementById('viewDiary').classList.toggle('hidden',!isD);
+ document.getElementById('viewMuro').classList.toggle('hidden',!isM);
+ document.getElementById('viewMushaf').classList.toggle('hidden',!isMu);
+ renderRiwayat();
+}
+
+// ===== MUROJAAH LOGIC =====
+function isiDropdown(){
+ const opt=SURAH.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s[0]+' ('+s[1]+' ayat)</option>').join('');
+ document.getElementById('surahSatu').innerHTML=opt;
+ document.getElementById('surahAwal').innerHTML=opt;
+ document.getElementById('surahAkhir').innerHTML=opt;
+ document.getElementById('surahAkhir').value=3;
+ document.getElementById('mushafSurah').innerHTML=opt;
+ hitungAyat();
+}
+function hitungAyat(){
+ let total=0;
+ if(modeMuro==='satu'){total=SURAH[parseInt(document.getElementById('surahSatu').value)||0][1];}
+ else{const a=parseInt(document.getElementById('surahAwal').value)||0,b=parseInt(document.getElementById('surahAkhir').value)||0;
+  for(let i=Math.min(a,b);i<=Math.max(a,b);i++)total+=SURAH[i][1];}
+ const hal=(total/6236*604).toFixed(1);
+ document.getElementById('infoAyat').textContent='📖 '+total+' ayat ≈ '+hal+' hal mushaf';
+ return{totalAyat:total,halaman:parseFloat(hal)};
+}
+function setMode(m){
+ modeMuro=m;
+ document.getElementById('muroSatu').classList.toggle('hidden',m!=='satu');
+ document.getElementById('muroRentang').classList.toggle('hidden',m==='satu');
+ document.getElementById('mSatu').classList.toggle('active',m==='satu');
+ document.getElementById('mRentang').classList.toggle('active',m!=='satu');
+ hitungAyat();
+}
+
+// ===== FOTO =====
+function pilihFoto(ev){
+ const file=ev.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   const c=document.createElement('canvas');const MAX=700;
+   let w=img.width,h=img.height;
+   if(w>h&&w>MAX){h=h*MAX/w;w=MAX;}else if(h>MAX){w=w*MAX/h;h=MAX;}
+   c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+   fotoData=c.toDataURL('image/jpeg',0.7);
+   document.getElementById('previewImg').src=fotoData;
+   document.getElementById('fotoPreview').style.display='block';
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+// ===== TAMBAH DATA =====
+function tambahBaca(){
+ const j=document.getElementById('judulBaca').value.trim();
+ const a=parseInt(document.getElementById('halAwal').value)||0;
+ const b=parseInt(document.getElementById('halAkhir').value)||0;
+ const t=document.getElementById('temuanBaca').value.trim();
+ if(!j&&!fotoData)return alert('Isi judul buku atau foto!');
+ if(b<a)return alert('Halaman akhir harus lebih besar!');
+ const data=getData();
+ data.unshift({id:Date.now(),jenis:'Baca Buku',judul:j||'(Tanpa judul)',halaman:b>a?(b-a+1):0,
+  detailHal:a&&b?a+'-'+b:'-',temuan:t,tanggal:document.getElementById('tanggalBaca').value,foto:fotoData});
+ setData(data);
+ document.getElementById('judulBaca').value='';
+ document.getElementById('halAwal').value='';
+ document.getElementById('halAkhir').value='';
+ document.getElementById('temuanBaca').value='';
+ fotoData=null;
+ document.getElementById('fotoPreview').style.display='none';
+ document.getElementById('inputFoto').value='';
+ renderAll();
+}
+
+function tambahDiary(){
+ const j=document.getElementById('diaryJudul').value.trim();
+ const i=document.getElementById('diaryIsi').value.trim();
+ const m=document.getElementById('diaryMood').value;
+ if(!j&&!i)return alert('Isi judul atau isi diary!');
+ const data=getData();
+ data.unshift({id:Date.now(),jenis:'Diary',judul:j||'(Tanpa judul)',temuan:i,mood:m,
+  tanggal:document.getElementById('tanggalDiary').value});
+ setData(data);
+ document.getElementById('diaryJudul').value='';
+ document.getElementById('diaryIsi').value='';
+ renderAll();
+}
+
+function tambahMuro(){
+ const hasil=hitungAyat();
+ const t=document.getElementById('temuanMuro').value.trim();
+ let judul;
+ if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}
+ else{
+  const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);
+  judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];
+ }
+ const data=getData();
+ data.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,
+  ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,
+  tanggal:document.getElementById('tanggalMuro').value});
+ setData(data);
+ document.getElementById('temuanMuro').value='';
+ document.getElementById('ulang').value=3;
+ renderAll();
+}
+
+function hapus(id){
+ if(!confirm('Hapus catatan ini?'))return;
+ setData(getData().filter(x=>x.id!==id));
+ renderAll();
+}
+
+function hitungStreak(diary){
+ if(diary.length===0)return 0;
+ const hari=[...new Set(diary.map(x=>x.tanggal))].sort().reverse();
+ let streak=0,cur=new Date().toISOString().split('T')[0];
+ for(const h of hari){
+  if(h===cur){streak++;const d=new Date(cur);d.setDate(d.getDate()-1);cur=d.toISOString().split('T')[0];}
+  else if(h<cur)break;
+ }
+ return streak;
+}
+
+function renderStats(data){
+ const diary=data.filter(x=>x.jenis==='Diary');
+ const baca=data.filter(x=>x.jenis==='Baca Buku');
+ const muro=data.filter(x=>x.jenis==='Murojaah');
+ document.getElementById('statDiary').textContent=diary.length;
+ document.getElementById('statHari').textContent=new Set(diary.map(x=>x.tanggal)).size;
+ document.getElementById('statStreak').textContent=hitungStreak(diary);
+ document.getElementById('statAyat').textContent=muro.reduce((s,x)=>s+(x.ayat||0),0);
+ document.getElementById('statMuroHal').textContent=muro.reduce((s,x)=>s+(x.halaman||0),0).toFixed(1);
+ document.getElementById('statSesiMuro').textContent=muro.length;
+}
+
+function renderRiwayat(){
+ const data=getData();
+ renderStats(data);
+ const listEl=document.getElementById('list');
+ if(currentTab==='Mushaf'||currentTab==='Library'){
+  // library tidak pakai list riwayat utama, tapi tetap tampil catatan baca di bawah library
+  listEl.innerHTML=data.filter(x=>x.jenis==='Baca Buku').map(x=>`
+   <div class="item"><span class="tag">📖 BACA BUKU • ${x.tanggal}</span>
+    <h3>${x.judul}</h3>
+    ${x.halaman?`<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>`:''}
+    ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
+    ${x.foto?`<div class="fi"><img src="${x.foto}"></div>`:''}
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`).join('');
+  return;
+ }
+ let filtered=data.filter(x=>x.jenis===currentTab);
+ const kata=(document.getElementById('cari').value||'').toLowerCase();
+ if(kata)filtered=filtered.filter(x=>x.judul.toLowerCase().includes(kata)||(x.temuan||'').toLowerCase().includes(kata));
+ if(filtered.length===0){listEl.innerHTML='<div class="empty">Belum ada catatan '+currentTab+'.</div>';return;}
+ listEl.innerHTML=filtered.map(x=>{
+  if(x.jenis==='Diary'){
+   return `<div class="item diary"><span class="tag">📔 DIARY • ${x.tanggal} ${x.mood||''}</span><h3>${x.judul}</h3>
+    ${x.temuan?`<p>${x.temuan}</p>`:''}${x.foto?`<div class="fi"><img src="${x.foto}"></div>`:''}
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+  }
+  return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
+   ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
+   ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
+   ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
+   ${x.status?`<span class="badge">${x.status}</span>`:''}
+   ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
+   <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+ }).join('');
+}
+
+// ===== MUSHAF =====
+function getMushafParams(){
+ const s=parseInt(document.getElementById('mushafSurah').value)||0;
+ const ay=document.getElementById('mushafAyah').value.trim()||'1';
+ return {surah:s+1,ayah:ay};
+}
+function tampilQuranCom(){
+ const {surah,ayah}=getMushafParams();
+ const v=encodeURIComponent(surah+':'+ayah);
+ document.getElementById('embedBox').innerHTML='<iframe src="https://quran.com/embed/v1?verses='+v+'&mushaf=kfgqpc_v2" style="height:520px" allow="clipboard-write" frameborder="0"></iframe>';
+}
+function tampilTafsir(){
+ const {surah,ayah}=getMushafParams();
+ document.getElementById('embedBox').innerHTML='<iframe src="https://quranpedia.net/embed?surah='+surah+'&ayah='+ayah+'&type=tafsir&theme=dark" style="height:600px" frameborder="0" loading="lazy"></iframe>';
+}
+function bukaQuranTab(){
+ const {surah,ayah}=getMushafParams();
+ window.open('https://quran.com/'+surah+'/'+ayah,'_blank');
+}
+function bukaTafsirTab(){
+ const {surah,ayah}=getMushafParams();
+ window.open('https://quranpedia.net/tafsir/'+surah+'/'+ayah,'_blank');
+}
+
+// ===== INIT =====
+function renderAll(){
+ renderStats(getData());
+ renderRiwayat();
+ renderLocalBooks();
+}
+isiDropdown();
+switchTab('Library');
+renderAll();
 </script>
 </body>
 </html>
