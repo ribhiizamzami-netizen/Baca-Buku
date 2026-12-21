@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Diary, Baca, Murojaah, Mushaf, Library</title>
+<title>Zami — Diary, Baca & Library, Murojaah, Mushaf</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 50px}
@@ -25,7 +25,6 @@ h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855
 .tab.diary.active{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .tab.muro.active{background:linear-gradient(135deg,#c084fc,#f472b6)}
 .tab.mushaf.active{background:linear-gradient(135deg,#facc15,#38bdf8)}
-.tab.lib.active{background:linear-gradient(135deg,#facc15,#f472b6)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .stat{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:9px 6px;text-align:center}
 .num{font-size:18px;font-weight:800;color:#38bdf8}
@@ -69,7 +68,7 @@ textarea{min-height:70px;resize:vertical}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .book{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
 .book:active{transform:scale(.97)}
-.book-cover{width:100%;height:140px;object-fit:cover;background:#1e293b;display:block}
+.book-cover{width:100%;height:130px;object-fit:cover;background:#1e293b;display:block}
 .book-info{padding:10px}
 .book-title{font-size:13px;font-weight:700;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .book-prog{font-size:11px;color:#94a3b8}
@@ -97,7 +96,7 @@ textarea{min-height:70px;resize:vertical}
 <div id="splash">
   <div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="title">ZAMI</div>
-  <div class="sub">Diary • Baca • Murojaah • Mushaf • Library</div>
+  <div class="sub">Diary • Baca & Library • Murojaah • Mushaf</div>
   <div class="hint">Ketuk layar untuk lanjut</div>
 </div>
 
@@ -108,10 +107,9 @@ textarea{min-height:70px;resize:vertical}
 
 <div class="tabs">
   <div class="tab diary active" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
-  <div class="tab" id="tabBaca" onclick="switchTab('Baca Buku')">📖 Baca</div>
+  <div class="tab" id="tabBaca" onclick="switchTab('Baca')">📖 Baca & Library</div>
   <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
   <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">🎧 Mushaf</div>
-  <div class="tab lib" id="tabLib" onclick="switchTab('Library')">📚 Library</div>
 </div>
 
 <div id="rekapDiary">
@@ -152,12 +150,26 @@ textarea{min-height:70px;resize:vertical}
   </div>
 
   <div id="formBaca" class="hidden">
+    <div class="row">
+      <div><button class="btn-main" style="margin-top:0" onclick="refreshDrive()">🔄 Muat Drive</button></div>
+      <div><button class="btn-main gold" style="margin-top:0" onclick="document.getElementById('fileHP').click()">📤 Unggah HP</button></div>
+    </div>
+    <input type="file" id="fileHP" accept="application/pdf" class="hidden" onchange="uploadHP(event)">
+    <div class="sec">📕 Koleksi Google Drive</div>
+    <div id="driveInfo" class="empty">Ketuk "Muat Drive" untuk memuat buku.</div>
+    <div class="grid" id="bookGrid"></div>
+    <div class="sec">📱 Buku di HP Ini</div>
+    <div class="grid" id="localGrid"></div>
+
+    <div class="sec">✍️ Catatan Baca</div>
     <label>Judul Buku</label>
     <input id="judulBaca" placeholder="Atomic Habits">
     <div class="row">
       <div><label>Hal. Awal</label><input id="halAwal" type="number" placeholder="10"></div>
       <div><label>Hal. Akhir</label><input id="halAkhir" type="number" placeholder="25"></div>
     </div>
+    <label>Hal yang Ditemukan / Insight</label>
+    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik..."></textarea>
   </div>
 
   <div id="formMuro" class="hidden">
@@ -185,6 +197,8 @@ textarea{min-height:70px;resize:vertical}
         </select>
       </div>
     </div>
+    <label>Insight / Catatan</label>
+    <textarea id="temuanMuro" placeholder="Tulis catatan murojaah..."></textarea>
   </div>
 
   <div id="formMushaf" class="hidden">
@@ -199,24 +213,6 @@ textarea{min-height:70px;resize:vertical}
       <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:6px" onclick="bukaTafsirTab()">🌐 Tab Baru Tafsir</button></div>
     </div>
     <div class="embed" id="embedBox"><div class="empty">Pilih surah & ayat, lalu tekan tombol di atas 👆</div></div>
-  </div>
-
-  <div id="formLibrary" class="hidden">
-    <div class="row">
-      <div><button class="btn-main" style="margin-top:0" onclick="refreshDrive()">🔄 Muat Drive</button></div>
-      <div><button class="btn-main gold" style="margin-top:0" onclick="document.getElementById('fileHP').click()">📤 Unggah HP</button></div>
-    </div>
-    <input type="file" id="fileHP" accept="application/pdf" class="hidden" onchange="uploadHP(event)">
-    <div class="sec">📕 Koleksi Google Drive</div>
-    <div id="driveInfo" class="empty">Ketuk "Muat Drive" untuk memuat buku.</div>
-    <div class="grid" id="bookGrid"></div>
-    <div class="sec">📱 Buku di HP Ini</div>
-    <div class="grid" id="localGrid"></div>
-  </div>
-
-  <div id="wrapTemuan">
-    <label>Hal yang Ditemukan / Insight</label>
-    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik..."></textarea>
   </div>
 
   <div id="wrapFoto">
@@ -297,12 +293,11 @@ function setMode(m){modeMuro=m;document.getElementById('muroSatu').classList.tog
 
 function switchTab(jenis){
   currentTab=jenis;
-  const isD=jenis==='Diary',isB=jenis==='Baca Buku',isM=jenis==='Murojaah',isMu=jenis==='Mushaf',isL=jenis==='Library';
+  const isD=jenis==='Diary',isB=jenis==='Baca',isM=jenis==='Murojaah',isMu=jenis==='Mushaf';
   document.getElementById('tabDiary').classList.toggle('active',isD);
   document.getElementById('tabBaca').classList.toggle('active',isB);
   document.getElementById('tabMuro').classList.toggle('active',isM);
   document.getElementById('tabMushaf').classList.toggle('active',isMu);
-  document.getElementById('tabLib').classList.toggle('active',isL);
   document.getElementById('rekapDiary').classList.toggle('hidden',!isD);
   document.getElementById('rekapBaca').classList.toggle('hidden',!isB);
   document.getElementById('rekapMuro').classList.toggle('hidden',!isM);
@@ -310,9 +305,7 @@ function switchTab(jenis){
   document.getElementById('formBaca').classList.toggle('hidden',!isB);
   document.getElementById('formMuro').classList.toggle('hidden',!isM);
   document.getElementById('formMushaf').classList.toggle('hidden',!isMu);
-  document.getElementById('formLibrary').classList.toggle('hidden',!isL);
-  document.getElementById('wrapTemuan').classList.toggle('hidden',isD||isMu||isL);
-  document.getElementById('wrapFoto').classList.toggle('hidden',isMu||isL);
+  document.getElementById('wrapFoto').classList.toggle('hidden',isMu);
   document.getElementById('wrapCari').classList.toggle('hidden',!isD);
   const btn=document.getElementById('btnSimpan');
   btn.classList.remove('green','purple');
@@ -326,9 +319,42 @@ function pilihFoto(ev){const f=ev.target.files[0];if(!f)return;const r=new FileR
 
 function tambah(){
   const tanggal=document.getElementById('tanggal').value;
-  if(currentTab==='Diary'){const j=document.getElementById('diaryJudul').value.trim();const i=document.getElementById('diaryIsi').value.trim();const m=document.getElementById('diaryMood').value;if(!j&&!i&&!fotoData)return alert('Isi judul atau isi diary!');const d=getData();d.unshift({id:Date.now(),jenis:'Diary',judul:j||'(Tanpa judul)',temuan:i,mood:m,tanggal,foto:fotoData});setData(d);document.getElementById('diaryJudul').value='';document.getElementById('diaryIsi').value='';}
-  else if(currentTab==='Baca Buku'){const j=document.getElementById('judulBaca').value.trim();const a=parseInt(document.getElementById('halAwal').value)||0;const b=parseInt(document.getElementById('halAkhir').value)||0;const t=document.getElementById('temuan').value.trim();if(!j&&!fotoData)return alert('Isi judul buku atau foto!');if(b<a)return alert('Halaman akhir harus lebih besar!');const d=getData();d.unshift({id:Date.now(),jenis:'Baca Buku',judul:j||'(Tanpa judul)',halaman:b>a?(b-a+1):0,detailHal:a&&b?a+'-'+b:'-',temuan:t,tanggal,foto:fotoData});setData(d);document.getElementById('judulBaca').value='';document.getElementById('halAwal').value='';document.getElementById('halAkhir').value='';document.getElementById('temuan').value='';}
-  else{const hasil=hitungAyat();const t=document.getElementById('temuan').value.trim();let judul;if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}else{const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];}const d=getData();d.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,tanggal,foto:fotoData});setData(d);document.getElementById('ulang').value=3;document.getElementById('temuan').value='';}
+  if(currentTab==='Diary'){
+    const j=document.getElementById('diaryJudul').value.trim();
+    const i=document.getElementById('diaryIsi').value.trim();
+    const m=document.getElementById('diaryMood').value;
+    if(!j&&!i&&!fotoData)return alert('Isi judul atau isi diary!');
+    const d=getData();
+    d.unshift({id:Date.now(),jenis:'Diary',judul:j||'(Tanpa judul)',temuan:i,mood:m,tanggal,foto:fotoData});
+    setData(d);
+    document.getElementById('diaryJudul').value='';
+    document.getElementById('diaryIsi').value='';
+  }else if(currentTab==='Baca'){
+    const j=document.getElementById('judulBaca').value.trim();
+    const a=parseInt(document.getElementById('halAwal').value)||0;
+    const b=parseInt(document.getElementById('halAkhir').value)||0;
+    const t=document.getElementById('temuan').value.trim();
+    if(!j&&!fotoData)return alert('Isi judul buku atau foto!');
+    if(b<a)return alert('Halaman akhir harus lebih besar!');
+    const d=getData();
+    d.unshift({id:Date.now(),jenis:'Baca Buku',judul:j||'(Tanpa judul)',halaman:b>a?(b-a+1):0,detailHal:a&&b?a+'-'+b:'-',temuan:t,tanggal,foto:fotoData});
+    setData(d);
+    document.getElementById('judulBaca').value='';
+    document.getElementById('halAwal').value='';
+    document.getElementById('halAkhir').value='';
+    document.getElementById('temuan').value='';
+  }else{
+    const hasil=hitungAyat();
+    const t=document.getElementById('temuanMuro').value.trim();
+    let judul;
+    if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}
+    else{const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];}
+    const d=getData();
+    d.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,tanggal,foto:fotoData});
+    setData(d);
+    document.getElementById('ulang').value=3;
+    document.getElementById('temuanMuro').value='';
+  }
   fotoData=null;document.getElementById('fotoPreview').style.display='none';document.getElementById('inputFoto').value='';document.getElementById('tanggal').value=new Date().toISOString().split('T')[0];render();
 }
 
@@ -341,10 +367,11 @@ function renderRekap(data){const d=data.filter(x=>x.jenis==='Diary'),b=data.filt
 function render(){
   const data=getData();renderRekap(data);
   const listEl=document.getElementById('list');
-  if(currentTab==='Mushaf'||currentTab==='Library'){listEl.innerHTML='';return;}
-  let f=data.filter(x=>x.jenis===currentTab);
+  if(currentTab==='Mushaf'){listEl.innerHTML='';return;}
+  const jenisFilter=currentTab==='Baca'?'Baca Buku':currentTab;
+  let f=data.filter(x=>x.jenis===jenisFilter);
   if(currentTab==='Diary'){const k=(document.getElementById('cari').value||'').toLowerCase();if(k)f=f.filter(x=>x.judul.toLowerCase().includes(k)||(x.temuan||'').toLowerCase().includes(k));}
-  if(!f.length){listEl.innerHTML='<div class="empty">Belum ada catatan '+currentTab+'. Yuk mulai! ✨</div>';return;}
+  if(!f.length){listEl.innerHTML='<div class="empty">Belum ada catatan '+(currentTab==='Baca'?'baca':currentTab)+'. Yuk mulai! ✨</div>';return;}
   listEl.innerHTML=f.map(x=>{
     if(x.jenis==='Diary')return '<div class="item diary"><span class="tag">📔 DIARY • '+x.tanggal+' '+x.mood+'</span><h3>'+x.judul+'</h3>'+(x.temuan?'<p>'+x.temuan+'</p>':'')+(x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+'<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
     if(x.jenis==='Baca Buku')return '<div class="item"><span class="tag">📖 BACA BUKU • '+x.tanggal+'</span><h3>'+x.judul+'</h3>'+(x.halaman?'<span class="badge blue">📄 '+x.detailHal+' ('+x.halaman+' hal)</span>':'')+(x.temuan?'<p>💡 '+x.temuan+'</p>':'')+(x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+'<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
