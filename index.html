@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Diary, Baca & Murojaah</title>
+<title>Zami — Diary, Baca, Murojaah & Mushaf</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #0f172a 45%, #020617 100%); color: #e2e8f0; padding: 16px 14px 40px; overflow-x: hidden; }
@@ -26,24 +26,21 @@
   @keyframes blink { 50% { opacity: .35; } }
   .glow { position: fixed; top: -80px; right: -60px; width: 220px; height: 220px; background: #38bdf8; filter: blur(100px); opacity: .25; border-radius: 50%; pointer-events: none; }
   .glow2 { position: fixed; bottom: -80px; left: -60px; width: 220px; height: 220px; background: #a855f7; filter: blur(100px); opacity: .22; border-radius: 50%; pointer-events: none; }
-  h1 { font-size: 22px; margin-bottom: 12px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  /* TABS */
-  .tabs { display: flex; gap: 5px; background: rgba(30,41,59,.65); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(148,163,184,.15); }
-  .tab { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: all .2s ease; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  h1 { font-size: 21px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn-io { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(56,189,248,.4); background: rgba(56,189,248,.12); color: #7dd3fc; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .tabs { display: flex; gap: 4px; background: rgba(30,41,59,.65); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(148,163,184,.15); }
+  .tab { flex: 1; text-align: center; padding: 9px 2px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: all .2s ease; }
   .tab.active { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; box-shadow: 0 4px 18px rgba(56,189,248,.4); }
   .tab.diary.active { background: linear-gradient(135deg, #4ade80, #38bdf8); }
   .tab.muro.active { background: linear-gradient(135deg, #c084fc, #f472b6); }
-
-  /* REKAP */
+  .tab.mushaf.active { background: linear-gradient(135deg, #facc15, #38bdf8); }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
   .stats2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
   .stat { background: rgba(30,41,59,.65); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); border-radius: 13px; padding: 9px 6px; text-align: center; }
   .stat .num { font-size: 18px; font-weight: 800; color: #38bdf8; line-height: 1.1; }
   .stat .num.green { color: #4ade80; } .stat .num.purple { color: #c084fc; } .stat .num.pink { color: #f472b6; }
   .stat .lbl { font-size: 9.5px; color: #94a3b8; margin-top: 3px; }
-
-  /* FORM */
   .card { background: rgba(30,41,59,.7); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(14px); border-radius: 18px; padding: 15px; margin-bottom: 18px; }
   label { display: block; font-size: 12px; color: #94a3b8; margin: 10px 0 5px; font-weight: 600; }
   input, textarea, select { width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.85); color: #e2e8f0; font-size: 14px; outline: none; }
@@ -52,8 +49,7 @@
   .btn-main { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; font-weight: 800; font-size: 15px; cursor: pointer; }
   .btn-main.green { background: linear-gradient(135deg, #4ade80, #38bdf8); }
   .btn-main.purple { background: linear-gradient(135deg, #c084fc, #f472b6); }
-
-  /* LIST ITEM */
+  .btn-main.gold { background: linear-gradient(135deg, #facc15, #38bdf8); }
   .item { position: relative; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.16); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
   .item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#38bdf8, #6366f1); border-radius: 16px 0 0 16px; }
   .item.diary::before { background: linear-gradient(#4ade80, #38bdf8); }
@@ -65,7 +61,6 @@
   .item.muro .tag { color: #e879f9; }
   .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin: 2px 4px 2px 0; background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.35); }
   .badge.blue { background: rgba(56,189,248,.18); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
-  .badge.green { background: rgba(74,222,128,.18); color: #86efac; border-color: rgba(74,222,128,.35); }
   .actions { display: flex; gap: 8px; margin-top: 10px; }
   .actions button { flex: 1; padding: 9px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: rgba(51,65,85,.9); color: #e2e8f0; }
   .actions .del { background: rgba(127,29,29,.75); color: #fecaca; }
@@ -80,6 +75,22 @@
   .mode-pilih button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.8); color: #94a3b8; font-weight: 700; font-size: 12.5px; cursor: pointer; }
   .mode-pilih button.active { background: linear-gradient(135deg, #c084fc, #f472b6); color: #0b1120; border-color: transparent; }
   .info-ayat { margin-top: 8px; padding: 10px; border-radius: 10px; background: rgba(168,85,247,.12); border: 1px solid rgba(168,85,247,.3); font-size: 12.5px; color: #d8b4fe; text-align: center; font-weight: 600; }
+  .modal { position: fixed; inset: 0; background: rgba(2,6,23,.8); backdrop-filter: blur(6px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal.hidden { display: none !important; }
+  .modal-box { width: 100%; max-width: 380px; background: #0f172a; border: 1px solid rgba(148,163,184,.25); border-radius: 18px; padding: 16px; }
+  .modal-box h2 { font-size: 16px; margin-bottom: 10px; color: #7dd3fc; }
+  .modal-box button { width: 100%; padding: 11px; margin-top: 8px; border: none; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .m-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; }
+  .m-green { background: linear-gradient(135deg, #4ade80, #38bdf8); color: #0b1120; }
+  .m-secondary { background: rgba(51,65,85,.9); color: #e2e8f0; }
+  .m-close { background: rgba(127,29,29,.7); color: #fecaca; }
+  .modal-box textarea { min-height: 110px; font-size: 11.5px; margin-top: 6px; }
+  .backup-info { font-size: 12px; color: #94a3b8; margin-bottom: 8px; line-height: 1.5; }
+
+  /* MUSHAF */
+  .embed-box { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.25); background: #000; min-height: 300px; }
+  .embed-box iframe { width: 100%; border: 0; display: block; }
+  .mushaf-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -95,7 +106,7 @@
     </div>
   </div>
   <div class="splash-title">ZAMI</div>
-  <div class="splash-sub">Diary • Baca • Murojaah</div>
+  <div class="splash-sub">Diary • Baca • Murojaah • Mushaf</div>
   <div class="splash-quote">
     <span class="lbl">✨ KATA HARI INI</span>
     <span id="quoteText">"Setiap hari adalah cerita yang layak dicatat."</span>
@@ -106,13 +117,16 @@
 <div class="glow"></div>
 <div class="glow2"></div>
 
-<h1>📚 Zami — Jurnal Harian</h1>
+<div class="topbar">
+  <h1>📚 Zami</h1>
+  <button class="btn-io" onclick="bukaModalBackup()">💾 Backup</button>
+</div>
 
-<!-- TABS -->
 <div class="tabs">
   <div class="tab active diary" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
   <div class="tab" id="tabBaca" onclick="switchTab('Baca Buku')">📖 Baca</div>
   <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
+  <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">📖 Mushaf</div>
 </div>
 
 <!-- REKAP -->
@@ -140,30 +154,24 @@
 </div>
 
 <!-- FORM -->
-<div class="card">
-  <!-- FORM DIARY -->
+<div class="card" id="mainCard">
   <div id="formDiary">
     <label>Judul Tulisan</label>
     <input id="diaryJudul" placeholder="Contoh: Hari yang menyenangkan">
     <label>Isi Diary</label>
     <textarea id="diaryIsi" placeholder="Tulis apa yang terjadi hari ini, perasaanmu, hal yang disyukuri..."></textarea>
-    <div class="row">
-      <div>
-        <label>Mood</label>
-        <select id="diaryMood">
-          <option value="😊 Senang">😊 Senang</option>
-          <option value="😌 Tenang">😌 Tenang</option>
-          <option value="😔 Sedih">😔 Sedih</option>
-          <option value="😤 Kesal">😤 Kesal</option>
-          <option value="🥱 Lelah">🥱 Lelah</option>
-          <option value="🤩 Semangat">🤩 Semangat</option>
-          <option value="😐 Biasa">😐 Biasa</option>
-        </select>
-      </div>
-    </div>
+    <label>Mood</label>
+    <select id="diaryMood">
+      <option value="😊 Senang">😊 Senang</option>
+      <option value="😌 Tenang">😌 Tenang</option>
+      <option value="😔 Sedih">😔 Sedih</option>
+      <option value="😤 Kesal">😤 Kesal</option>
+      <option value="🥱 Lelah">🥱 Lelah</option>
+      <option value="🤩 Semangat">🤩 Semangat</option>
+      <option value="😐 Biasa">😐 Biasa</option>
+    </select>
   </div>
 
-  <!-- FORM BACA -->
   <div id="formBaca" class="hidden">
     <label>Judul Buku</label>
     <input id="judulBaca" placeholder="Contoh: Atomic Habits">
@@ -173,7 +181,6 @@
     </div>
   </div>
 
-  <!-- FORM MURO -->
   <div id="formMuro" class="hidden">
     <label>Mode Pilih Surah</label>
     <div class="mode-pilih">
@@ -204,21 +211,40 @@
     </div>
   </div>
 
-  <!-- INSIGHT / CATATAN (umum) -->
+  <div id="formMushaf" class="hidden">
+    <label>Pilih Surah</label>
+    <select id="mushafSurah" onchange="updateMushafInfo()"></select>
+    <label>Nomor Ayat (bisa rentang, misal 255 atau 1-5)</label>
+    <input id="mushafAyah" placeholder="Contoh: 255" value="1">
+    <div class="mushaf-btns">
+      <button class="btn-main" style="margin-top:0" onclick="tampilQuranCom()">📖 Baca Ayat + Audio (Quran.com)</button>
+      <button class="btn-main gold" style="margin-top:0" onclick="tampilTafsir()">📚 Lihat Tafsir (Quranpedia)</button>
+      <div class="row">
+        <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:0" onclick="bukaQuranComTab()">🌐 Tab Baru Quran.com</button></div>
+        <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:0" onclick="bukaTafsirTab()">🌐 Tab Baru Tafsir</button></div>
+      </div>
+    </div>
+    <div class="embed-box" id="embedBox">
+      <div class="empty">Pilih surah & ayat, lalu ketuk salah satu tombol di atas 👆</div>
+    </div>
+  </div>
+
   <div id="wrapTemuan">
-    <label id="labelTemuan">Hal yang Ditemukan / Insight</label>
+    <label>Hal yang Ditemukan / Insight</label>
     <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan..."></textarea>
   </div>
 
-  <label>Foto (Opsional)</label>
-  <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
-  <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
-  <div class="foto-preview" id="fotoPreview"><img id="previewImg" src="" alt="Preview"></div>
+  <div id="wrapFotoTanggal">
+    <label>Foto (Opsional)</label>
+    <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
+    <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
+    <div class="foto-preview" id="fotoPreview"><img id="previewImg" src="" alt="Preview"></div>
 
-  <label>Tanggal</label>
-  <input type="date" id="tanggal">
+    <label>Tanggal</label>
+    <input type="date" id="tanggal">
 
-  <button class="btn-main green" id="btnSimpan" onclick="tambah()">+ Simpan Diary</button>
+    <button class="btn-main green" id="btnSimpan" onclick="tambah()">+ Simpan Diary</button>
+  </div>
 </div>
 
 <div id="wrapCariDiary">
@@ -228,6 +254,22 @@
 
 <div class="section-title" id="judulRiwayat">📋 Riwayat</div>
 <div id="list"></div>
+
+<!-- MODAL BACKUP -->
+<div id="modalBackup" class="modal hidden">
+  <div class="modal-box">
+    <h2>💾 Backup & Restore</h2>
+    <div class="backup-info">Data tersimpan di HP ini. Backup rutin biar aman kalau ganti HP / bersihkan browser.</div>
+    <button class="m-primary" onclick="backupDownload()">⬇️ Download Backup (.json)</button>
+    <button class="m-green" onclick="backupSalin()">📋 Salin JSON ke Clipboard</button>
+    <hr style="border-color:rgba(148,163,184,.2);margin:12px 0">
+    <div class="backup-info">Restore: tempel JSON di bawah, lalu pilih mode.</div>
+    <textarea id="restoreText" placeholder="Tempel JSON backup di sini..."></textarea>
+    <button class="m-primary" onclick="restoreData('gabung')">🔀 Restore (Gabung)</button>
+    <button class="m-secondary" onclick="restoreData('ganti')">⚠️ Restore (Ganti Semua)</button>
+    <button class="m-close" onclick="tutupModalBackup()">Tutup</button>
+  </div>
+</div>
 
 <script>
   const SURAH = [
@@ -272,268 +314,27 @@
   function getData() { return JSON.parse(localStorage.getItem('zami_data') || '[]'); }
   function setData(d) { localStorage.setItem('zami_data', JSON.stringify(d)); }
 
-  function isiQuoteSplash() {
-    const data = getData();
-    const el = document.getElementById('quoteText');
-    const diary = data.filter(x => x.jenis === 'Diary' && x.temuan);
-    if (diary.length > 0 && diary[0].temuan) el.textContent = `"${diary[0].temuan}"`;
-    else if (data.length > 0) el.textContent = `"${data[0].judul}"`;
+  // ===== BACKUP =====
+  function bukaModalBackup() { document.getElementById('modalBackup').classList.remove('hidden'); }
+  function tutupModalBackup() { document.getElementById('modalBackup').classList.add('hidden'); }
+  function backupDownload() {
+    const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `zami-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click(); URL.revokeObjectURL(url);
   }
-
-  function isiDropdown() {
-    const opt = SURAH.map((s, i) => `<option value="${i}">${i + 1}. ${s[0]} (${s[1]} ayat)</option>`).join('');
-    document.getElementById('surahSatu').innerHTML = opt;
-    document.getElementById('surahAwal').innerHTML = opt;
-    document.getElementById('surahAkhir').innerHTML = opt;
-    document.getElementById('surahAkhir').value = 3;
-    hitungAyat();
+  function backupSalin() {
+    const json = JSON.stringify(getData());
+    if (navigator.clipboard) navigator.clipboard.writeText(json).then(() => alert('JSON disalin!'));
+    else { document.getElementById('restoreText').value = json; alert('Clipboard tak tersedia, JSON ditempel di kotak restore.'); }
   }
-
-  function hitungAyat() {
-    let total = 0;
-    if (modeMuro === 'satu') {
-      total = SURAH[parseInt(document.getElementById('surahSatu').value) || 0][1];
-    } else {
-      const a = parseInt(document.getElementById('surahAwal').value) || 0;
-      const b = parseInt(document.getElementById('surahAkhir').value) || 0;
-      for (let i = Math.min(a, b); i <= Math.max(a, b); i++) total += SURAH[i][1];
-    }
-    const hal = (total / TOTAL_AYAT_QURAN * TOTAL_HALAMAN_MUSHAF).toFixed(1);
-    document.getElementById('infoAyat').textContent = `📖 Total: ${total} ayat ≈ ${hal} halaman mushaf`;
-    return { totalAyat: total, halaman: parseFloat(hal) };
-  }
-
-  function setModeMuro(mode) {
-    modeMuro = mode;
-    document.getElementById('muroSatu').classList.toggle('hidden', mode !== 'satu');
-    document.getElementById('muroRentang').classList.toggle('hidden', mode === 'satu');
-    document.getElementById('modeSatu').classList.toggle('active', mode === 'satu');
-    document.getElementById('modeRentang').classList.toggle('active', mode !== 'satu');
-    hitungAyat();
-  }
-
-  function switchTab(jenis) {
-    currentTab = jenis;
-    const isDiary = jenis === 'Diary';
-    const isBaca = jenis === 'Baca Buku';
-    const isMuro = jenis === 'Murojaah';
-
-    document.getElementById('tabDiary').classList.toggle('active', isDiary);
-    document.getElementById('tabBaca').classList.toggle('active', isBaca);
-    document.getElementById('tabMuro').classList.toggle('active', isMuro);
-
-    document.getElementById('rekapDiary').classList.toggle('hidden', !isDiary);
-    document.getElementById('rekapBaca').classList.toggle('hidden', !isBaca);
-    document.getElementById('rekapMuro').classList.toggle('hidden', !isMuro);
-
-    document.getElementById('formDiary').classList.toggle('hidden', !isDiary);
-    document.getElementById('formBaca').classList.toggle('hidden', !isBaca);
-    document.getElementById('formMuro').classList.toggle('hidden', !isMuro);
-
-    document.getElementById('wrapTemuan').classList.toggle('hidden', isDiary);
-    document.getElementById('wrapCariDiary').classList.toggle('hidden', !isDiary);
-
-    const btn = document.getElementById('btnSimpan');
-    btn.classList.remove('green', 'purple');
-    if (isDiary) { btn.classList.add('green'); btn.textContent = '+ Simpan Diary'; }
-    else if (isBaca) { btn.textContent = '+ Simpan Catatan Baca'; }
-    else { btn.classList.add('purple'); btn.textContent = '+ Simpan Catatan Murojaah'; hitungAyat(); }
-
-    render();
-  }
-
-  function pilihFoto(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const MAX = 700;
-        let w = img.width, h = img.height;
-        if (w > h && w > MAX) { h = h * MAX / w; w = MAX; }
-        else if (h > MAX) { w = w * MAX / h; h = MAX; }
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        fotoData = canvas.toDataURL('image/jpeg', 0.7);
-        document.getElementById('previewImg').src = fotoData;
-        document.getElementById('fotoPreview').style.display = 'block';
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function tambah() {
-    const tanggal = tanggalEl.value;
-
-    if (currentTab === 'Diary') {
-      const judul = document.getElementById('diaryJudul').value.trim();
-      const isi = document.getElementById('diaryIsi').value.trim();
-      const mood = document.getElementById('diaryMood').value;
-      if (!judul && !isi && !fotoData) return alert('Isi judul atau isi diary dulu!');
-
-      const data = getData();
-      data.unshift({ id: Date.now(), jenis: 'Diary', judul: judul || '(Tanpa judul)', temuan: isi, mood, tanggal, foto: fotoData });
-      setData(data);
-
-      document.getElementById('diaryJudul').value = '';
-      document.getElementById('diaryIsi').value = '';
-      document.getElementById('diaryMood').value = '😊 Senang';
-    } else if (currentTab === 'Baca Buku') {
-      const judul = document.getElementById('judulBaca').value.trim();
-      const awal = parseInt(document.getElementById('halAwal').value) || 0;
-      const akhir = parseInt(document.getElementById('halAkhir').value) || 0;
-      const temuan = document.getElementById('temuan').value.trim();
-      if (!judul && !fotoData) return alert('Isi judul buku atau tambah foto!');
-      if (akhir < awal) return alert('Halaman akhir harus lebih besar!');
-
-      const data = getData();
-      data.unshift({
-        id: Date.now(), jenis: 'Baca Buku', judul: judul || '(Tanpa judul)',
-        halaman: akhir > awal ? (akhir - awal + 1) : 0,
-        detailHal: awal && akhir ? `${awal}-${akhir}` : '-',
-        temuan, tanggal, foto: fotoData
-      });
-      setData(data);
-
-      document.getElementById('judulBaca').value = '';
-      document.getElementById('halAwal').value = '';
-      document.getElementById('halAkhir').value = '';
-      document.getElementById('temuan').value = '';
-    } else {
-      const hasil = hitungAyat();
-      const temuan = document.getElementById('temuan').value.trim();
-      let judul;
-      if (modeMuro === 'satu') {
-        judul = SURAH[parseInt(document.getElementById('surahSatu').value)][0];
-      } else {
-        const a = parseInt(document.getElementById('surahAwal').value);
-        const b = parseInt(document.getElementById('surahAkhir').value);
-        judul = `${SURAH[Math.min(a,b)][0]} — ${SURAH[Math.max(a,b)][0]}`;
-      }
-
-      const data = getData();
-      data.unshift({
-        id: Date.now(), jenis: 'Murojaah', judul,
-        ayat: hasil.totalAyat, halaman: hasil.halaman,
-        ulang: document.getElementById('ulang').value,
-        status: document.getElementById('status').value,
-        temuan, tanggal, foto: fotoData
-      });
-      setData(data);
-
-      document.getElementById('ulang').value = 3;
-      document.getElementById('status').value = '✅ Lancar';
-      document.getElementById('temuan').value = '';
-    }
-
-    fotoData = null;
-    document.getElementById('fotoPreview').style.display = 'none';
-    document.getElementById('inputFoto').value = '';
-    tanggalEl.value = new Date().toISOString().split('T')[0];
-    render();
-    isiQuoteSplash();
-  }
-
-  function hapus(id) {
-    if (!confirm('Hapus catatan ini?')) return;
-    setData(getData().filter(x => x.id !== id));
-    render();
-  }
-
-  function hitungStreak(dataDiary) {
-    if (dataDiary.length === 0) return 0;
-    const hari = [...new Set(dataDiary.map(x => x.tanggal))].sort().reverse();
-    let streak = 0;
-    let cur = new Date().toISOString().split('T')[0];
-    for (const h of hari) {
-      if (h === cur) {
-        streak++;
-        const d = new Date(cur); d.setDate(d.getDate() - 1);
-        cur = d.toISOString().split('T')[0];
-      } else if (h < cur) break;
-    }
-    return streak;
-  }
-
-  function renderRekap(data) {
-    const diary = data.filter(x => x.jenis === 'Diary');
-    const baca = data.filter(x => x.jenis === 'Baca Buku');
-    const muro = data.filter(x => x.jenis === 'Murojaah');
-
-    document.getElementById('statDiary').textContent = diary.length;
-    document.getElementById('statHari').textContent = new Set(diary.map(x => x.tanggal)).size;
-    document.getElementById('statStreak').textContent = hitungStreak(diary);
-
-    document.getElementById('statBaca').textContent = baca.reduce((s, x) => s + (x.halaman || 0), 0);
-    document.getElementById('statSesiBaca').textContent = baca.length;
-    document.getElementById('statBuku').textContent = new Set(baca.map(x => x.judul)).size;
-
-    document.getElementById('statAyat').textContent = muro.reduce((s, x) => s + (x.ayat || 0), 0);
-    document.getElementById('statMuroHal').textContent = muro.reduce((s, x) => s + (x.halaman || 0), 0).toFixed(1);
-  }
-
-  function render() {
-    const data = getData();
-    renderRekap(data);
-
-    const listEl = document.getElementById('list');
-    let filtered = data.filter(x => x.jenis === currentTab);
-
-    if (currentTab === 'Diary') {
-      const kata = (document.getElementById('cari').value || '').toLowerCase();
-      if (kata) filtered = filtered.filter(x =>
-        x.judul.toLowerCase().includes(kata) || (x.temuan || '').toLowerCase().includes(kata)
-      );
-    }
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty">Belum ada catatan ${currentTab}. Yuk mulai! ✨</div>`;
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(x => {
-      if (x.jenis === 'Diary') {
-        return `
-          <div class="item diary">
-            <span class="tag">📔 DIARY • ${x.tanggal} ${x.mood || ''}</span>
-            <h3>${x.judul}</h3>
-            ${x.temuan ? `<p>${x.temuan}</p>` : ''}
-            ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
-            <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
-          </div>`;
-      }
-      if (x.jenis === 'Baca Buku') {
-        return `
-          <div class="item">
-            <span class="tag">📖 BACA BUKU • ${x.tanggal}</span>
-            <h3>${x.judul}</h3>
-            ${x.halaman ? `<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>` : ''}
-            ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
-            ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
-            <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
-          </div>`;
-      }
-      return `
-        <div class="item muro">
-          <span class="tag">🕌 MUROJAAH • ${x.tanggal}</span>
-          <h3>${x.judul}</h3>
-          ${x.ayat ? `<span class="badge">📖 ${x.ayat} ayat</span>` : ''}
-          ${x.halaman ? `<span class="badge">📄 ${x.halaman} hal mushaf</span>` : ''}
-          ${x.ulang ? `<span class="badge">🔁 ${x.ulang}x</span>` : ''}
-          ${x.status ? `<span class="badge">${x.status}</span>` : ''}
-          ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
-          ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
-          <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
-        </div>`;
-    }).join('');
-  }
-
-  isiDropdown();
-  isiQuoteSplash();
-  render();
-</script>
-</body>
-</html>
+  function restoreData(mode) {
+    const raw = document.getElementById('restoreText').value.trim();
+    if (!raw) return alert('Tempel JSON backup dulu!');
+    let arr;
+    try { arr = JSON.parse(raw); if (!Array.isArray(arr)) throw 0; } catch { return alert('JSON tidak valid!'); }
+    const current = getData();
+    let hasil;
+    if (mode === 'ganti') { if (!confirm('GANTI semua data dengan backup?')) return; hasil = arr; }
+    else { const ids = new Set(current.map(x => x.id
