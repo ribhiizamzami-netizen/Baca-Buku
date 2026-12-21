@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Diary Harian</title>
+<title>Zami — Diary, Baca & Murojaah</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #0f172a 45%, #020617 100%); color: #e2e8f0; padding: 16px 14px 40px; overflow-x: hidden; }
@@ -26,35 +26,60 @@
   @keyframes blink { 50% { opacity: .35; } }
   .glow { position: fixed; top: -80px; right: -60px; width: 220px; height: 220px; background: #38bdf8; filter: blur(100px); opacity: .25; border-radius: 50%; pointer-events: none; }
   .glow2 { position: fixed; bottom: -80px; left: -60px; width: 220px; height: 220px; background: #a855f7; filter: blur(100px); opacity: .22; border-radius: 50%; pointer-events: none; }
-  h1 { font-size: 22px; margin-bottom: 14px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  .stat { background: rgba(30,41,59,.65); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 8px; text-align: center; }
-  .stat .num { font-size: 20px; font-weight: 800; color: #38bdf8; }
-  .stat .num.green { color: #4ade80; }
-  .stat .num.pink { color: #f472b6; }
-  .stat .lbl { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
+  h1 { font-size: 22px; margin-bottom: 12px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 5px; background: rgba(30,41,59,.65); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(148,163,184,.15); }
+  .tab { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: all .2s ease; }
+  .tab.active { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; box-shadow: 0 4px 18px rgba(56,189,248,.4); }
+  .tab.diary.active { background: linear-gradient(135deg, #4ade80, #38bdf8); }
+  .tab.muro.active { background: linear-gradient(135deg, #c084fc, #f472b6); }
+
+  /* REKAP */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
+  .stats2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
+  .stat { background: rgba(30,41,59,.65); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); border-radius: 13px; padding: 9px 6px; text-align: center; }
+  .stat .num { font-size: 18px; font-weight: 800; color: #38bdf8; line-height: 1.1; }
+  .stat .num.green { color: #4ade80; } .stat .num.purple { color: #c084fc; } .stat .num.pink { color: #f472b6; }
+  .stat .lbl { font-size: 9.5px; color: #94a3b8; margin-top: 3px; }
+
+  /* FORM */
   .card { background: rgba(30,41,59,.7); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(14px); border-radius: 18px; padding: 15px; margin-bottom: 18px; }
   label { display: block; font-size: 12px; color: #94a3b8; margin: 10px 0 5px; font-weight: 600; }
   input, textarea, select { width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.85); color: #e2e8f0; font-size: 14px; outline: none; }
-  textarea { resize: vertical; min-height: 90px; }
+  textarea { resize: vertical; min-height: 75px; }
   .row { display: flex; gap: 10px; } .row > div { flex: 1; }
   .btn-main { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn-main.green { background: linear-gradient(135deg, #4ade80, #38bdf8); }
+  .btn-main.purple { background: linear-gradient(135deg, #c084fc, #f472b6); }
+
+  /* LIST ITEM */
   .item { position: relative; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.16); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
   .item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#38bdf8, #6366f1); border-radius: 16px 0 0 16px; }
+  .item.diary::before { background: linear-gradient(#4ade80, #38bdf8); }
+  .item.muro::before { background: linear-gradient(#c084fc, #f472b6); }
   .item h3 { font-size: 15px; margin: 5px 0; }
   .item p { font-size: 13px; color: #cbd5e1; margin: 4px 0; line-height: 1.5; white-space: pre-wrap; }
-  .item .meta { font-size: 11px; color: #94a3b8; font-weight: 700; }
-  .mood-badge { display: inline-block; font-size: 12px; margin-left: 6px; }
+  .item .tag { font-size: 11px; font-weight: 800; color: #38bdf8; }
+  .item.diary .tag { color: #4ade80; }
+  .item.muro .tag { color: #e879f9; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin: 2px 4px 2px 0; background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.35); }
+  .badge.blue { background: rgba(56,189,248,.18); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
+  .badge.green { background: rgba(74,222,128,.18); color: #86efac; border-color: rgba(74,222,128,.35); }
   .actions { display: flex; gap: 8px; margin-top: 10px; }
   .actions button { flex: 1; padding: 9px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: rgba(51,65,85,.9); color: #e2e8f0; }
   .actions .del { background: rgba(127,29,29,.75); color: #fecaca; }
   .empty { text-align: center; color: #64748b; font-size: 13.5px; padding: 24px 10px; }
-  .section-title { font-size: 13px; font-weight: 700; color: #94a3b8; margin: 18px 0 8px; text-transform: uppercase; }
+  .hidden { display: none !important; }
+  .section-title { font-size: 12px; font-weight: 700; color: #94a3b8; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
   .foto-preview { margin-top: 8px; border-radius: 12px; overflow: hidden; display: none; }
   .foto-preview img, .foto-item img { width: 100%; display: block; }
   .foto-item { margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,.2); }
   .btn-foto { margin-top: 10px; padding: 11px; width: 100%; border-radius: 11px; border: 1px dashed rgba(56,189,248,.5); background: rgba(56,189,248,.08); color: #7dd3fc; font-weight: 700; font-size: 13.5px; cursor: pointer; }
-  .search-box { margin-bottom: 12px; }
+  .mode-pilih { display: flex; gap: 6px; margin-bottom: 6px; }
+  .mode-pilih button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.8); color: #94a3b8; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .mode-pilih button.active { background: linear-gradient(135deg, #c084fc, #f472b6); color: #0b1120; border-color: transparent; }
+  .info-ayat { margin-top: 8px; padding: 10px; border-radius: 10px; background: rgba(168,85,247,.12); border: 1px solid rgba(168,85,247,.3); font-size: 12.5px; color: #d8b4fe; text-align: center; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -70,9 +95,9 @@
     </div>
   </div>
   <div class="splash-title">ZAMI</div>
-  <div class="splash-sub">Diary Harian</div>
+  <div class="splash-sub">Diary • Baca • Murojaah</div>
   <div class="splash-quote">
-    <span class="lbl">✨ HARI INI</span>
+    <span class="lbl">✨ KATA HARI INI</span>
     <span id="quoteText">"Setiap hari adalah cerita yang layak dicatat."</span>
   </div>
   <div class="skip-hint">Ketuk layar untuk lanjut</div>
@@ -81,38 +106,108 @@
 <div class="glow"></div>
 <div class="glow2"></div>
 
-<h1>📔 Diary Zami</h1>
+<h1>📚 Zami — Jurnal Harian</h1>
 
-<div class="stats">
-  <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">📝 Total Tulisan</div></div>
-  <div class="stat"><div class="num green" id="statHari">0</div><div class="lbl">📅 Hari Unik</div></div>
-  <div class="stat"><div class="num pink" id="statStreak">0</div><div class="lbl">🔥 Streak</div></div>
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active diary" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
+  <div class="tab" id="tabBaca" onclick="switchTab('Baca Buku')">📖 Baca</div>
+  <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
 </div>
 
+<!-- REKAP -->
+<div id="rekapDiary">
+  <div class="stats">
+    <div class="stat"><div class="num green" id="statDiary">0</div><div class="lbl">📝 Tulisan</div></div>
+    <div class="stat"><div class="num green" id="statHari">0</div><div class="lbl">📅 Hari Unik</div></div>
+    <div class="stat"><div class="num pink" id="statStreak">0</div><div class="lbl">🔥 Streak</div></div>
+  </div>
+</div>
+
+<div id="rekapBaca" class="hidden">
+  <div class="stats">
+    <div class="stat"><div class="num" id="statBaca">0</div><div class="lbl">📖 Hal. Dibaca</div></div>
+    <div class="stat"><div class="num green" id="statSesiBaca">0</div><div class="lbl">🗂️ Sesi Baca</div></div>
+    <div class="stat"><div class="num pink" id="statBuku">0</div><div class="lbl">📚 Buku Unik</div></div>
+  </div>
+</div>
+
+<div id="rekapMuro" class="hidden">
+  <div class="stats2">
+    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Total Ayat</div></div>
+    <div class="stat"><div class="num pink" id="statMuroHal">0</div><div class="lbl">📄 Hal. Mushaf</div></div>
+  </div>
+</div>
+
+<!-- FORM -->
 <div class="card">
-  <label>Judul Tulisan</label>
-  <input id="judul" placeholder="Contoh: Hari yang menyenangkan">
-
-  <label>Isi Diary</label>
-  <textarea id="isi" placeholder="Tulis apa yang terjadi hari ini, perasaanmu, dan hal yang kamu syukuri..."></textarea>
-
-  <div class="row">
-    <div>
-      <label>Mood</label>
-      <select id="mood">
-        <option value="😊 Senang">😊 Senang</option>
-        <option value="😌 Tenang">😌 Tenang</option>
-        <option value="😔 Sedih">😔 Sedih</option>
-        <option value="😤 Kesal">😤 Kesal</option>
-        <option value="🥱 Lelah">🥱 Lelah</option>
-        <option value="🤩 Semangat">🤩 Semangat</option>
-        <option value="😐 Biasa">😐 Biasa</option>
-      </select>
+  <!-- FORM DIARY -->
+  <div id="formDiary">
+    <label>Judul Tulisan</label>
+    <input id="diaryJudul" placeholder="Contoh: Hari yang menyenangkan">
+    <label>Isi Diary</label>
+    <textarea id="diaryIsi" placeholder="Tulis apa yang terjadi hari ini, perasaanmu, hal yang disyukuri..."></textarea>
+    <div class="row">
+      <div>
+        <label>Mood</label>
+        <select id="diaryMood">
+          <option value="😊 Senang">😊 Senang</option>
+          <option value="😌 Tenang">😌 Tenang</option>
+          <option value="😔 Sedih">😔 Sedih</option>
+          <option value="😤 Kesal">😤 Kesal</option>
+          <option value="🥱 Lelah">🥱 Lelah</option>
+          <option value="🤩 Semangat">🤩 Semangat</option>
+          <option value="😐 Biasa">😐 Biasa</option>
+        </select>
+      </div>
     </div>
-    <div>
-      <label>Tanggal</label>
-      <input type="date" id="tanggal">
+  </div>
+
+  <!-- FORM BACA -->
+  <div id="formBaca" class="hidden">
+    <label>Judul Buku</label>
+    <input id="judulBaca" placeholder="Contoh: Atomic Habits">
+    <div class="row">
+      <div><label>Halaman Awal</label><input id="halAwal" type="number" min="1" placeholder="10"></div>
+      <div><label>Halaman Akhir</label><input id="halAkhir" type="number" min="1" placeholder="25"></div>
     </div>
+  </div>
+
+  <!-- FORM MURO -->
+  <div id="formMuro" class="hidden">
+    <label>Mode Pilih Surah</label>
+    <div class="mode-pilih">
+      <button id="modeSatu" class="active" onclick="setModeMuro('satu')">Satu Surah</button>
+      <button id="modeRentang" onclick="setModeMuro('rentang')">Rentang Surah</button>
+    </div>
+    <div id="muroSatu">
+      <label>Pilih Surah</label>
+      <select id="surahSatu" onchange="hitungAyat()"></select>
+    </div>
+    <div id="muroRentang" class="hidden">
+      <div class="row">
+        <div><label>Dari Surah</label><select id="surahAwal" onchange="hitungAyat()"></select></div>
+        <div><label>Sampai Surah</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
+      </div>
+    </div>
+    <div class="info-ayat" id="infoAyat"></div>
+    <div class="row">
+      <div><label>Diulang (x)</label><input id="ulang" type="number" min="1" value="3"></div>
+      <div>
+        <label>Status Hafalan</label>
+        <select id="status">
+          <option value="✅ Lancar">✅ Lancar</option>
+          <option value="⚠️ Kurang Lancar">⚠️ Kurang Lancar</option>
+          <option value="🔁 Perlu Diulang">🔁 Perlu Diulang</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHT / CATATAN (umum) -->
+  <div id="wrapTemuan">
+    <label id="labelTemuan">Hal yang Ditemukan / Insight</label>
+    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan..."></textarea>
   </div>
 
   <label>Foto (Opsional)</label>
@@ -120,35 +215,132 @@
   <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
   <div class="foto-preview" id="fotoPreview"><img id="previewImg" src="" alt="Preview"></div>
 
-  <button class="btn-main" onclick="tambah()">+ Simpan Diary</button>
+  <label>Tanggal</label>
+  <input type="date" id="tanggal">
+
+  <button class="btn-main green" id="btnSimpan" onclick="tambah()">+ Simpan Diary</button>
 </div>
 
-<div class="section-title">🔍 Cari Diary</div>
-<div class="search-box">
-  <input id="cari" placeholder="Cari judul atau isi..." oninput="render()">
+<div id="wrapCariDiary">
+  <div class="section-title">🔍 Cari Diary</div>
+  <input id="cari" placeholder="Cari judul atau isi diary..." oninput="render()" style="margin-bottom:8px">
 </div>
 
-<div class="section-title">📋 Riwayat Diary</div>
+<div class="section-title" id="judulRiwayat">📋 Riwayat</div>
 <div id="list"></div>
 
 <script>
+  const SURAH = [
+    ["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
+    ["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],
+    ["Hud",123],["Yusuf",111],["Ar-Ra'd",43],["Ibrahim",52],["Al-Hijr",99],
+    ["An-Nahl",128],["Al-Isra",111],["Al-Kahf",110],["Maryam",98],["Ta-Ha",135],
+    ["Al-Anbiya",112],["Al-Hajj",78],["Al-Mu'minun",118],["An-Nur",64],["Al-Furqan",77],
+    ["Asy-Syu'ara",227],["An-Naml",93],["Al-Qasas",88],["Al-'Ankabut",69],["Ar-Rum",60],
+    ["Luqman",34],["As-Sajdah",30],["Al-Ahzab",73],["Saba",54],["Fatir",45],
+    ["Ya-Sin",83],["As-Saffat",182],["Sad",88],["Az-Zumar",75],["Ghafir",85],
+    ["Fussilat",54],["Asy-Syura",53],["Az-Zukhruf",89],["Ad-Dukhan",59],["Al-Jasiyah",37],
+    ["Al-Ahqaf",35],["Muhammad",38],["Al-Fath",29],["Al-Hujurat",18],["Qaf",45],
+    ["Az-Zariyat",60],["At-Tur",49],["An-Najm",62],["Al-Qamar",55],["Ar-Rahman",78],
+    ["Al-Waqi'ah",96],["Al-Hadid",29],["Al-Mujadilah",22],["Al-Hasyr",24],["Al-Mumtahanah",13],
+    ["As-Saff",14],["Al-Jumu'ah",11],["Al-Munafiqun",11],["At-Tagabun",18],["At-Talaq",12],
+    ["At-Tahrim",12],["Al-Mulk",30],["Al-Qalam",52],["Al-Haqqah",52],["Al-Ma'arij",44],
+    ["Nuh",28],["Al-Jinn",28],["Al-Muzzammil",20],["Al-Muddassir",56],["Al-Qiyamah",40],
+    ["Al-Insan",31],["Al-Mursalat",50],["An-Naba",40],["An-Nazi'at",46],["'Abasa",42],
+    ["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],
+    ["At-Tariq",17],["Al-A'la",19],["Al-Gasyiyah",26],["Al-Fajr",30],["Al-Balad",20],
+    ["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],
+    ["Al-'Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-'Adiyat",11],
+    ["Al-Qari'ah",11],["At-Takasur",8],["Al-'Asr",3],["Al-Humazah",9],["Al-Fil",5],
+    ["Quraisy",4],["Al-Ma'un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],
+    ["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
+  ];
+
+  const TOTAL_AYAT_QURAN = 6236;
+  const TOTAL_HALAMAN_MUSHAF = 604;
+
+  let currentTab = 'Diary';
   let fotoData = null;
+  let modeMuro = 'satu';
+
   const tanggalEl = document.getElementById('tanggal');
   tanggalEl.value = new Date().toISOString().split('T')[0];
 
   function skipSplash() { const s = document.getElementById('splash'); if (s) s.classList.add('hide'); }
   setTimeout(skipSplash, 3200);
 
+  function getData() { return JSON.parse(localStorage.getItem('zami_data') || '[]'); }
+  function setData(d) { localStorage.setItem('zami_data', JSON.stringify(d)); }
+
   function isiQuoteSplash() {
     const data = getData();
     const el = document.getElementById('quoteText');
-    if (data.length > 0) {
-      el.textContent = `"${data[0].judul}"`;
-    }
+    const diary = data.filter(x => x.jenis === 'Diary' && x.temuan);
+    if (diary.length > 0 && diary[0].temuan) el.textContent = `"${diary[0].temuan}"`;
+    else if (data.length > 0) el.textContent = `"${data[0].judul}"`;
   }
 
-  function getData() { return JSON.parse(localStorage.getItem('zami_diary') || '[]'); }
-  function setData(d) { localStorage.setItem('zami_diary', JSON.stringify(d)); }
+  function isiDropdown() {
+    const opt = SURAH.map((s, i) => `<option value="${i}">${i + 1}. ${s[0]} (${s[1]} ayat)</option>`).join('');
+    document.getElementById('surahSatu').innerHTML = opt;
+    document.getElementById('surahAwal').innerHTML = opt;
+    document.getElementById('surahAkhir').innerHTML = opt;
+    document.getElementById('surahAkhir').value = 3;
+    hitungAyat();
+  }
+
+  function hitungAyat() {
+    let total = 0;
+    if (modeMuro === 'satu') {
+      total = SURAH[parseInt(document.getElementById('surahSatu').value) || 0][1];
+    } else {
+      const a = parseInt(document.getElementById('surahAwal').value) || 0;
+      const b = parseInt(document.getElementById('surahAkhir').value) || 0;
+      for (let i = Math.min(a, b); i <= Math.max(a, b); i++) total += SURAH[i][1];
+    }
+    const hal = (total / TOTAL_AYAT_QURAN * TOTAL_HALAMAN_MUSHAF).toFixed(1);
+    document.getElementById('infoAyat').textContent = `📖 Total: ${total} ayat ≈ ${hal} halaman mushaf`;
+    return { totalAyat: total, halaman: parseFloat(hal) };
+  }
+
+  function setModeMuro(mode) {
+    modeMuro = mode;
+    document.getElementById('muroSatu').classList.toggle('hidden', mode !== 'satu');
+    document.getElementById('muroRentang').classList.toggle('hidden', mode === 'satu');
+    document.getElementById('modeSatu').classList.toggle('active', mode === 'satu');
+    document.getElementById('modeRentang').classList.toggle('active', mode !== 'satu');
+    hitungAyat();
+  }
+
+  function switchTab(jenis) {
+    currentTab = jenis;
+    const isDiary = jenis === 'Diary';
+    const isBaca = jenis === 'Baca Buku';
+    const isMuro = jenis === 'Murojaah';
+
+    document.getElementById('tabDiary').classList.toggle('active', isDiary);
+    document.getElementById('tabBaca').classList.toggle('active', isBaca);
+    document.getElementById('tabMuro').classList.toggle('active', isMuro);
+
+    document.getElementById('rekapDiary').classList.toggle('hidden', !isDiary);
+    document.getElementById('rekapBaca').classList.toggle('hidden', !isBaca);
+    document.getElementById('rekapMuro').classList.toggle('hidden', !isMuro);
+
+    document.getElementById('formDiary').classList.toggle('hidden', !isDiary);
+    document.getElementById('formBaca').classList.toggle('hidden', !isBaca);
+    document.getElementById('formMuro').classList.toggle('hidden', !isMuro);
+
+    document.getElementById('wrapTemuan').classList.toggle('hidden', isDiary);
+    document.getElementById('wrapCariDiary').classList.toggle('hidden', !isDiary);
+
+    const btn = document.getElementById('btnSimpan');
+    btn.classList.remove('green', 'purple');
+    if (isDiary) { btn.classList.add('green'); btn.textContent = '+ Simpan Diary'; }
+    else if (isBaca) { btn.textContent = '+ Simpan Catatan Baca'; }
+    else { btn.classList.add('purple'); btn.textContent = '+ Simpan Catatan Murojaah'; hitungAyat(); }
+
+    render();
+  }
 
   function pilihFoto(event) {
     const file = event.target.files[0];
@@ -174,43 +366,86 @@
   }
 
   function tambah() {
-    const judul = document.getElementById('judul').value.trim();
-    const isi = document.getElementById('isi').value.trim();
-    const mood = document.getElementById('mood').value;
     const tanggal = tanggalEl.value;
-    if (!judul && !isi && !fotoData) return alert('Isi judul atau isi diary dulu!');
 
-    const data = getData();
-    data.unshift({
-      id: Date.now(),
-      judul: judul || '(Tanpa judul)',
-      isi,
-      mood,
-      tanggal,
-      foto: fotoData
-    });
-    setData(data);
+    if (currentTab === 'Diary') {
+      const judul = document.getElementById('diaryJudul').value.trim();
+      const isi = document.getElementById('diaryIsi').value.trim();
+      const mood = document.getElementById('diaryMood').value;
+      if (!judul && !isi && !fotoData) return alert('Isi judul atau isi diary dulu!');
 
-    document.getElementById('judul').value = '';
-    document.getElementById('isi').value = '';
-    document.getElementById('mood').value = '😊 Senang';
-    tanggalEl.value = new Date().toISOString().split('T')[0];
+      const data = getData();
+      data.unshift({ id: Date.now(), jenis: 'Diary', judul: judul || '(Tanpa judul)', temuan: isi, mood, tanggal, foto: fotoData });
+      setData(data);
+
+      document.getElementById('diaryJudul').value = '';
+      document.getElementById('diaryIsi').value = '';
+      document.getElementById('diaryMood').value = '😊 Senang';
+    } else if (currentTab === 'Baca Buku') {
+      const judul = document.getElementById('judulBaca').value.trim();
+      const awal = parseInt(document.getElementById('halAwal').value) || 0;
+      const akhir = parseInt(document.getElementById('halAkhir').value) || 0;
+      const temuan = document.getElementById('temuan').value.trim();
+      if (!judul && !fotoData) return alert('Isi judul buku atau tambah foto!');
+      if (akhir < awal) return alert('Halaman akhir harus lebih besar!');
+
+      const data = getData();
+      data.unshift({
+        id: Date.now(), jenis: 'Baca Buku', judul: judul || '(Tanpa judul)',
+        halaman: akhir > awal ? (akhir - awal + 1) : 0,
+        detailHal: awal && akhir ? `${awal}-${akhir}` : '-',
+        temuan, tanggal, foto: fotoData
+      });
+      setData(data);
+
+      document.getElementById('judulBaca').value = '';
+      document.getElementById('halAwal').value = '';
+      document.getElementById('halAkhir').value = '';
+      document.getElementById('temuan').value = '';
+    } else {
+      const hasil = hitungAyat();
+      const temuan = document.getElementById('temuan').value.trim();
+      let judul;
+      if (modeMuro === 'satu') {
+        judul = SURAH[parseInt(document.getElementById('surahSatu').value)][0];
+      } else {
+        const a = parseInt(document.getElementById('surahAwal').value);
+        const b = parseInt(document.getElementById('surahAkhir').value);
+        judul = `${SURAH[Math.min(a,b)][0]} — ${SURAH[Math.max(a,b)][0]}`;
+      }
+
+      const data = getData();
+      data.unshift({
+        id: Date.now(), jenis: 'Murojaah', judul,
+        ayat: hasil.totalAyat, halaman: hasil.halaman,
+        ulang: document.getElementById('ulang').value,
+        status: document.getElementById('status').value,
+        temuan, tanggal, foto: fotoData
+      });
+      setData(data);
+
+      document.getElementById('ulang').value = 3;
+      document.getElementById('status').value = '✅ Lancar';
+      document.getElementById('temuan').value = '';
+    }
+
     fotoData = null;
     document.getElementById('fotoPreview').style.display = 'none';
     document.getElementById('inputFoto').value = '';
+    tanggalEl.value = new Date().toISOString().split('T')[0];
     render();
     isiQuoteSplash();
   }
 
   function hapus(id) {
-    if (!confirm('Hapus diary ini?')) return;
+    if (!confirm('Hapus catatan ini?')) return;
     setData(getData().filter(x => x.id !== id));
     render();
   }
 
-  function hitungStreak(data) {
-    if (data.length === 0) return 0;
-    const hari = [...new Set(data.map(x => x.tanggal))].sort().reverse();
+  function hitungStreak(dataDiary) {
+    if (dataDiary.length === 0) return 0;
+    const hari = [...new Set(dataDiary.map(x => x.tanggal))].sort().reverse();
     let streak = 0;
     let cur = new Date().toISOString().split('T')[0];
     for (const h of hari) {
@@ -218,44 +453,85 @@
         streak++;
         const d = new Date(cur); d.setDate(d.getDate() - 1);
         cur = d.toISOString().split('T')[0];
-      } else if (h < cur) {
-        break;
-      }
+      } else if (h < cur) break;
     }
     return streak;
   }
 
+  function renderRekap(data) {
+    const diary = data.filter(x => x.jenis === 'Diary');
+    const baca = data.filter(x => x.jenis === 'Baca Buku');
+    const muro = data.filter(x => x.jenis === 'Murojaah');
+
+    document.getElementById('statDiary').textContent = diary.length;
+    document.getElementById('statHari').textContent = new Set(diary.map(x => x.tanggal)).size;
+    document.getElementById('statStreak').textContent = hitungStreak(diary);
+
+    document.getElementById('statBaca').textContent = baca.reduce((s, x) => s + (x.halaman || 0), 0);
+    document.getElementById('statSesiBaca').textContent = baca.length;
+    document.getElementById('statBuku').textContent = new Set(baca.map(x => x.judul)).size;
+
+    document.getElementById('statAyat').textContent = muro.reduce((s, x) => s + (x.ayat || 0), 0);
+    document.getElementById('statMuroHal').textContent = muro.reduce((s, x) => s + (x.halaman || 0), 0).toFixed(1);
+  }
+
   function render() {
     const data = getData();
-    const kata = (document.getElementById('cari').value || '').toLowerCase();
-
-    document.getElementById('statTotal').textContent = data.length;
-    document.getElementById('statHari').textContent = new Set(data.map(x => x.tanggal)).size;
-    document.getElementById('statStreak').textContent = hitungStreak(data);
-
-    const filtered = data.filter(x =>
-      !kata || x.judul.toLowerCase().includes(kata) || (x.isi || '').toLowerCase().includes(kata)
-    );
+    renderRekap(data);
 
     const listEl = document.getElementById('list');
+    let filtered = data.filter(x => x.jenis === currentTab);
+
+    if (currentTab === 'Diary') {
+      const kata = (document.getElementById('cari').value || '').toLowerCase();
+      if (kata) filtered = filtered.filter(x =>
+        x.judul.toLowerCase().includes(kata) || (x.temuan || '').toLowerCase().includes(kata)
+      );
+    }
+
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty">Belum ada diary${kata ? ' yang cocok' : ''}. Yuk tulis hari ini! ✨</div>`;
+      listEl.innerHTML = `<div class="empty">Belum ada catatan ${currentTab}. Yuk mulai! ✨</div>`;
       return;
     }
 
-    listEl.innerHTML = filtered.map(x => `
-      <div class="item">
-        <span class="meta">📅 ${x.tanggal} <span class="mood-badge">${x.mood}</span></span>
-        <h3>${x.judul}</h3>
-        ${x.isi ? `<p>${x.isi}</p>` : ''}
-        ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
-        <div class="actions">
-          <button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button>
-        </div>
-      </div>
-    `).join('');
+    listEl.innerHTML = filtered.map(x => {
+      if (x.jenis === 'Diary') {
+        return `
+          <div class="item diary">
+            <span class="tag">📔 DIARY • ${x.tanggal} ${x.mood || ''}</span>
+            <h3>${x.judul}</h3>
+            ${x.temuan ? `<p>${x.temuan}</p>` : ''}
+            ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
+            <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
+          </div>`;
+      }
+      if (x.jenis === 'Baca Buku') {
+        return `
+          <div class="item">
+            <span class="tag">📖 BACA BUKU • ${x.tanggal}</span>
+            <h3>${x.judul}</h3>
+            ${x.halaman ? `<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>` : ''}
+            ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
+            ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
+            <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
+          </div>`;
+      }
+      return `
+        <div class="item muro">
+          <span class="tag">🕌 MUROJAAH • ${x.tanggal}</span>
+          <h3>${x.judul}</h3>
+          ${x.ayat ? `<span class="badge">📖 ${x.ayat} ayat</span>` : ''}
+          ${x.halaman ? `<span class="badge">📄 ${x.halaman} hal mushaf</span>` : ''}
+          ${x.ulang ? `<span class="badge">🔁 ${x.ulang}x</span>` : ''}
+          ${x.status ? `<span class="badge">${x.status}</span>` : ''}
+          ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
+          ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
+          <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
+        </div>`;
+    }).join('');
   }
 
+  isiDropdown();
   isiQuoteSplash();
   render();
 </script>
