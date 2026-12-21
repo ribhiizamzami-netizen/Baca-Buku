@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jurnal Baca & Murojaah</title>
+<title>Zami — Jurnal Baca & Murojaah</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body {
@@ -11,7 +11,84 @@
     background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #0f172a 45%, #020617 100%);
     color: #e2e8f0;
     padding: 16px 14px 40px;
+    overflow-x: hidden;
   }
+
+  /* ===== SPLASH / OPENING ===== */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+    transition: opacity .7s ease, visibility .7s ease;
+    padding: 24px;
+    text-align: center;
+  }
+  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .logo-wrap {
+    position: relative; width: 130px; height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .logo-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #38bdf8; border-right-color: #a855f7;
+    animation: spin 2.6s linear infinite;
+  }
+  .logo-ring2 {
+    position: absolute; inset: 12px; border-radius: 50%;
+    border: 2px solid transparent;
+    border-bottom-color: #f472b6; border-left-color: #38bdf8;
+    animation: spinReverse 2s linear infinite;
+  }
+  .logo-core {
+    width: 86px; height: 86px; border-radius: 24px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(56,189,248,.65), 0 0 80px rgba(168,85,247,.45);
+    animation: pulseLogo 1.8s ease-in-out infinite;
+  }
+  .logo-core svg { width: 52px; height: 52px; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spinReverse { to { transform: rotate(-360deg); } }
+  @keyframes pulseLogo {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(56,189,248,.55), 0 0 70px rgba(168,85,247,.4); }
+    50% { transform: scale(1.07); box-shadow: 0 0 50px rgba(56,189,248,.85), 0 0 100px rgba(168,85,247,.65); }
+  }
+
+  .splash-title {
+    font-size: 34px; font-weight: 900; letter-spacing: 6px;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fadeUp .9s ease .3s both;
+  }
+  .splash-sub {
+    font-size: 12px; letter-spacing: 2px; color: #94a3b8; margin-top: 4px;
+    text-transform: uppercase;
+    animation: fadeUp .9s ease .55s both;
+  }
+  .splash-quote {
+    margin-top: 22px; max-width: 320px;
+    font-size: 13.5px; line-height: 1.55; color: #cbd5e1;
+    background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.2);
+    padding: 12px 16px; border-radius: 14px;
+    backdrop-filter: blur(8px);
+    animation: fadeUp .9s ease .8s both;
+  }
+  .splash-quote .lbl { font-size: 10px; color: #7dd3fc; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+  .skip-hint {
+    position: absolute; bottom: 26px; font-size: 11px; color: #64748b;
+    animation: blink 1.6s infinite;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  /* ===== APLIKASI UTAMA ===== */
   .glow { position: fixed; top: -80px; right: -60px; width: 220px; height: 220px; background: #38bdf8; filter: blur(100px); opacity: .25; border-radius: 50%; pointer-events: none; }
   .glow2 { position: fixed; bottom: -80px; left: -60px; width: 220px; height: 220px; background: #a855f7; filter: blur(100px); opacity: .22; border-radius: 50%; pointer-events: none; }
   h1 {
@@ -70,6 +147,31 @@
 </style>
 </head>
 <body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash" onclick="skipSplash()">
+  <div class="logo-wrap">
+    <div class="logo-ring"></div>
+    <div class="logo-ring2"></div>
+    <div class="logo-core">
+      <!-- LOGO Z FUTURISTIK -->
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="75" cy="25" r="5" fill="#0b1120"/>
+        <circle cx="25" cy="75" r="5" fill="#0b1120"/>
+      </svg>
+    </div>
+  </div>
+  <div class="splash-title">ZAMI</div>
+  <div class="splash-sub">Jurnal Baca & Murojaah</div>
+  <div class="splash-quote" id="splashQuote">
+    <span class="lbl">✨ KATA HARI INI</span>
+    <span id="quoteText">"Membaca adalah perjalanan, murojaah adalah penjaganya."</span>
+  </div>
+  <div class="skip-hint">Ketuk layar untuk lanjut</div>
+</div>
+
+<!-- ===== APLIKASI UTAMA ===== -->
 <div class="glow"></div>
 <div class="glow2"></div>
 
@@ -105,27 +207,17 @@
       <button id="modeSatu" class="active" onclick="setModeMuro('satu')">Satu Surah</button>
       <button id="modeRentang" onclick="setModeMuro('rentang')">Rentang Surah</button>
     </div>
-
     <div id="muroSatu">
       <label>Pilih Surah</label>
       <select id="surahSatu" onchange="hitungAyat()"></select>
     </div>
-
     <div id="muroRentang" class="hidden">
       <div class="row">
-        <div>
-          <label>Dari Surah</label>
-          <select id="surahAwal" onchange="hitungAyat()"></select>
-        </div>
-        <div>
-          <label>Sampai Surah</label>
-          <select id="surahAkhir" onchange="hitungAyat()"></select>
-        </div>
+        <div><label>Dari Surah</label><select id="surahAwal" onchange="hitungAyat()"></select></div>
+        <div><label>Sampai Surah</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
       </div>
     </div>
-
     <div class="info-ayat" id="infoAyat">Total: 7 ayat ≈ 0.7 hal mushaf</div>
-
     <div class="row">
       <div><label>Diulang (x)</label><input id="ulang" type="number" min="1" value="3"></div>
       <div>
@@ -159,7 +251,6 @@
 <div id="list"></div>
 
 <script>
-  // Database 114 surah + jumlah ayat
   const SURAH = [
     ["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
     ["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],
@@ -186,7 +277,6 @@
     ["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
   ];
 
-  // Total ayat Al-Qur'an = 6236, total halaman mushaf standar = 604
   const TOTAL_AYAT_QURAN = 6236;
   const TOTAL_HALAMAN_MUSHAF = 604;
 
@@ -197,12 +287,34 @@
   const tanggalEl = document.getElementById('tanggal');
   tanggalEl.value = new Date().toISOString().split('T')[0];
 
+  // ===== SPLASH LOGIC =====
+  function skipSplash() {
+    document.getElementById('splash').classList.add('hide');
+  }
+  window.addEventListener('load', () => {
+    setTimeout(skipSplash, 3200);
+  });
+
+  function isiQuoteSplash() {
+    const data = JSON.parse(localStorage.getItem('jurnal_harian') || '[]');
+    const catatanDenganTemuan = data.filter(x => x.temuan && x.temuan.trim().length > 0);
+    const quoteEl = document.getElementById('quoteText');
+    if (catatanDenganTemuan.length > 0) {
+      const terbaru = catatanDenganTemuan[0];
+      quoteEl.textContent = `"${terbaru.temuan}"`;
+    } else {
+      quoteEl.textContent = `"Membaca adalah perjalanan, murojaah adalah penjaganya."`;
+    }
+  }
+  isiQuoteSplash();
+
+  // ===== FUNGSI APLIKASI =====
   function isiDropdown() {
     const options = SURAH.map((s, i) => `<option value="${i}">${i + 1}. ${s[0]} (${s[1]} ayat)</option>`).join('');
     document.getElementById('surahSatu').innerHTML = options;
     document.getElementById('surahAwal').innerHTML = options;
     document.getElementById('surahAkhir').innerHTML = options;
-    document.getElementById('surahAkhir').value = 3; // default An-Nisa
+    document.getElementById('surahAkhir').value = 3;
     hitungAyat();
   }
 
@@ -229,7 +341,6 @@
     const mRentang = document.getElementById('muroRentang');
     const bSatu = document.getElementById('modeSatu');
     const bRentang = document.getElementById('modeRentang');
-
     if (mode === 'satu') {
       mSatu.classList.remove('hidden'); mRentang.classList.add('hidden');
       bSatu.classList.add('active'); bRentang.classList.remove('active');
@@ -247,7 +358,6 @@
     const formBaca = document.getElementById('formBaca');
     const formMuro = document.getElementById('formMuro');
     const btn = document.getElementById('btnSimpan');
-
     if (jenis === 'Baca Buku') {
       tabBaca.classList.add('active'); tabMuro.classList.remove('active');
       formBaca.classList.remove('hidden'); formMuro.classList.add('hidden');
@@ -309,7 +419,6 @@
       const ulang = document.getElementById('ulang').value;
       const status = document.getElementById('status').value;
       const hasil = hitungAyat();
-
       if (modeMuro === 'satu') {
         const idx = parseInt(document.getElementById('surahSatu').value) || 0;
         item.judul = SURAH[idx][0];
@@ -320,12 +429,10 @@
         const max = Math.max(awal, akhir);
         item.judul = `${SURAH[min][0]} — ${SURAH[max][0]}`;
       }
-
       item.ayat = hasil.totalAyat;
       item.halaman = hasil.halaman;
       item.ulang = ulang;
       item.status = status;
-
       document.getElementById('ulang').value = 3;
       document.getElementById('status').value = '✅ Lancar';
     }
@@ -333,12 +440,12 @@
     const data = getData();
     data.unshift(item);
     setData(data);
-
     document.getElementById('temuan').value = '';
     fotoData = null;
     document.getElementById('fotoPreview').style.display = 'none';
     document.getElementById('inputFoto').value = '';
     render();
+    isiQuoteSplash();
   }
 
   function toggle(id) {
@@ -359,48 +466,7 @@
     const totalBaca = data.filter(x => x.jenis === 'Baca Buku').reduce((s, x) => s + (x.halaman || 0), 0);
     const totalAyat = data.filter(x => x.jenis === 'Murojaah').reduce((s, x) => s + (x.ayat || 0), 0);
     const totalMuroHal = data.filter(x => x.jenis === 'Murojaah').reduce((s, x) => s + (x.halaman || 0), 0);
-
     document.getElementById('statBaca').textContent = totalBaca;
     document.getElementById('statAyat').textContent = totalAyat;
     document.getElementById('statMuro').textContent = totalMuroHal.toFixed(1);
     document.getElementById('statSesi').textContent = data.length;
-  }
-
-  function render() {
-    const data = getData();
-    renderStats(data);
-    const filtered = data.filter(x => x.jenis === currentTab);
-    const listEl = document.getElementById('list');
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty">Belum ada catatan ${currentTab}. Yuk mulai sekarang! ✨</div>`;
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(x => `
-      <div class="item ${x.jenis === 'Murojaah' ? 'muro' : ''} ${x.done ? 'done' : ''}">
-        <span class="tag">${x.jenis === 'Murojaah' ? '🕌 MUROJAAH' : '📖 BACA BUKU'} • ${x.tanggal}</span>
-        <h3>${x.judul}</h3>
-        ${x.jenis === 'Baca Buku' ? `
-          ${x.halaman ? `<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>` : ''}
-        ` : `
-          ${x.ayat ? `<span class="badge">📖 ${x.ayat} ayat</span>` : ''}
-          ${x.halaman ? `<span class="badge">📄 ${x.halaman} hal mushaf</span>` : ''}
-          ${x.ulang ? `<span class="badge">🔁 ${x.ulang}x</span>` : ''}
-          ${x.status ? `<span class="badge">${x.status}</span>` : ''}
-        `}
-        ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
-        ${x.foto ? `<div class="foto-item"><img src="${x.foto}" alt="Foto"></div>` : ''}
-        <div class="actions">
-          <button onclick="toggle(${x.id})">${x.done ? '↩️ Batal' : '✅ Selesai'}</button>
-          <button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  isiDropdown();
-  render();
-</script>
-</body>
-</html>
