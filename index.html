@@ -13,120 +13,57 @@
     padding: 16px 14px 40px;
     overflow-x: hidden;
   }
-
-  /* ===== SPLASH / OPENING ===== */
   #splash {
     position: fixed; inset: 0; z-index: 9999;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
-    transition: opacity .7s ease, visibility .7s ease;
-    padding: 24px;
-    text-align: center;
+    transition: opacity .6s ease, visibility .6s ease;
+    padding: 24px; text-align: center; cursor: pointer;
   }
   #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  .logo-wrap {
-    position: relative; width: 130px; height: 130px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-  }
-  .logo-ring {
-    position: absolute; inset: 0; border-radius: 50%;
-    border: 2px solid transparent;
-    border-top-color: #38bdf8; border-right-color: #a855f7;
-    animation: spin 2.6s linear infinite;
-  }
-  .logo-ring2 {
-    position: absolute; inset: 12px; border-radius: 50%;
-    border: 2px solid transparent;
-    border-bottom-color: #f472b6; border-left-color: #38bdf8;
-    animation: spinReverse 2s linear infinite;
-  }
-  .logo-core {
-    width: 86px; height: 86px; border-radius: 24px;
-    background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 40px rgba(56,189,248,.65), 0 0 80px rgba(168,85,247,.45);
-    animation: pulseLogo 1.8s ease-in-out infinite;
-  }
+  .logo-wrap { position: relative; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .logo-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: #38bdf8; border-right-color: #a855f7; animation: spin 2.6s linear infinite; }
+  .logo-ring2 { position: absolute; inset: 12px; border-radius: 50%; border: 2px solid transparent; border-bottom-color: #f472b6; border-left-color: #38bdf8; animation: spinReverse 2s linear infinite; }
+  .logo-core { width: 86px; height: 86px; border-radius: 24px; background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(56,189,248,.65), 0 0 80px rgba(168,85,247,.45); animation: pulseLogo 1.8s ease-in-out infinite; }
   .logo-core svg { width: 52px; height: 52px; }
-
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes spinReverse { to { transform: rotate(-360deg); } }
-  @keyframes pulseLogo {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(56,189,248,.55), 0 0 70px rgba(168,85,247,.4); }
-    50% { transform: scale(1.07); box-shadow: 0 0 50px rgba(56,189,248,.85), 0 0 100px rgba(168,85,247,.65); }
-  }
-
-  .splash-title {
-    font-size: 34px; font-weight: 900; letter-spacing: 6px;
-    background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: fadeUp .9s ease .3s both;
-  }
-  .splash-sub {
-    font-size: 12px; letter-spacing: 2px; color: #94a3b8; margin-top: 4px;
-    text-transform: uppercase;
-    animation: fadeUp .9s ease .55s both;
-  }
-  .splash-quote {
-    margin-top: 22px; max-width: 320px;
-    font-size: 13.5px; line-height: 1.55; color: #cbd5e1;
-    background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.2);
-    padding: 12px 16px; border-radius: 14px;
-    backdrop-filter: blur(8px);
-    animation: fadeUp .9s ease .8s both;
-  }
+  @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .splash-title { font-size: 34px; font-weight: 900; letter-spacing: 6px; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; animation: fadeUp .9s ease .3s both; }
+  .splash-sub { font-size: 12px; letter-spacing: 2px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; animation: fadeUp .9s ease .55s both; }
+  .splash-quote { margin-top: 22px; max-width: 320px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.2); padding: 12px 16px; border-radius: 14px; backdrop-filter: blur(8px); animation: fadeUp .9s ease .8s both; }
   .splash-quote .lbl { font-size: 10px; color: #7dd3fc; letter-spacing: 1px; display: block; margin-bottom: 5px; }
-  .skip-hint {
-    position: absolute; bottom: 26px; font-size: 11px; color: #64748b;
-    animation: blink 1.6s infinite;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .skip-hint { position: absolute; bottom: 26px; font-size: 11px; color: #64748b; animation: blink 1.6s infinite; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes blink { 50% { opacity: .35; } }
-
-  /* ===== APLIKASI UTAMA ===== */
   .glow { position: fixed; top: -80px; right: -60px; width: 220px; height: 220px; background: #38bdf8; filter: blur(100px); opacity: .25; border-radius: 50%; pointer-events: none; }
   .glow2 { position: fixed; bottom: -80px; left: -60px; width: 220px; height: 220px; background: #a855f7; filter: blur(100px); opacity: .22; border-radius: 50%; pointer-events: none; }
-  h1 {
-    font-size: 22px; margin-bottom: 14px; font-weight: 800; letter-spacing: -.3px;
-    background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 8px; }
-  .stats2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-  .stat { background: rgba(30, 41, 59, .65); border: 1px solid rgba(148, 163, 184, .18); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 8px; text-align: center; }
-  .stat .num { font-size: 20px; font-weight: 800; color: #38bdf8; line-height: 1.1; }
-  .stat .num.purple { color: #c084fc; }
-  .stat .num.green { color: #4ade80; }
-  .stat .num.pink { color: #f472b6; }
+  h1 { font-size: 22px; margin-bottom: 14px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stats, .stats2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stats { margin-bottom: 8px; } .stats2 { margin-bottom: 14px; }
+  .stat { background: rgba(30,41,59,.65); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .stat .num { font-size: 20px; font-weight: 800; color: #38bdf8; }
+  .stat .num.purple { color: #c084fc; } .stat .num.green { color: #4ade80; } .stat .num.pink { color: #f472b6; }
   .stat .lbl { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
   .tabs { display: flex; gap: 6px; background: rgba(30,41,59,.65); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(148,163,184,.15); }
-  .tab { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: all .2s ease; }
-  .tab.active { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; box-shadow: 0 4px 18px rgba(56,189,248,.4); }
-  .tab.muro.active { background: linear-gradient(135deg, #c084fc, #f472b6); box-shadow: 0 4px 18px rgba(192,132,252,.4); }
-  .card { background: rgba(30, 41, 59, .7); border: 1px solid rgba(148, 163, 184, .18); backdrop-filter: blur(14px); border-radius: 18px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.35); margin-bottom: 18px; }
+  .tab { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #94a3b8; cursor: pointer; }
+  .tab.active { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; }
+  .tab.muro.active { background: linear-gradient(135deg, #c084fc, #f472b6); }
+  .card { background: rgba(30,41,59,.7); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(14px); border-radius: 18px; padding: 15px; margin-bottom: 18px; }
   label { display: block; font-size: 12px; color: #94a3b8; margin: 10px 0 5px; font-weight: 600; }
   input, textarea, select { width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.85); color: #e2e8f0; font-size: 14px; outline: none; }
-  input:focus, textarea:focus, select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.18); }
   textarea { resize: vertical; min-height: 62px; }
-  .row { display: flex; gap: 10px; }
-  .row > div { flex: 1; }
-  .btn-main { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; font-weight: 800; font-size: 15px; box-shadow: 0 6px 20px rgba(56,189,248,.35); cursor: pointer; }
-  .btn-main.purple { background: linear-gradient(135deg, #c084fc, #f472b6); box-shadow: 0 6px 20px rgba(192,132,252,.35); }
-  .btn-main:active { transform: scale(.98); }
-  .item { position: relative; overflow: hidden; background: rgba(30, 41, 59, .75); border: 1px solid rgba(148,163,184,.16); border-radius: 16px; padding: 13px; margin-bottom: 11px; transition: .2s; }
-  .item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#38bdf8, #6366f1); }
+  .row { display: flex; gap: 10px; } .row > div { flex: 1; }
+  .btn-main { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn-main.purple { background: linear-gradient(135deg, #c084fc, #f472b6); }
+  .item { position: relative; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.16); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
+  .item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#38bdf8, #6366f1); border-radius: 16px 0 0 16px; }
   .item.muro::before { background: linear-gradient(#c084fc, #f472b6); }
   .item.done { opacity: .55; }
-  .item.done::before { background: #22c55e; }
-  .item .tag { font-size: 11px; font-weight: 800; letter-spacing: .3px; color: #38bdf8; }
+  .item .tag { font-size: 11px; font-weight: 800; color: #38bdf8; }
   .item.muro .tag { color: #e879f9; }
-  .item h3 { font-size: 15px; margin: 5px 0 5px; font-weight: 700; }
-  .item p { font-size: 13px; color: #cbd5e1; margin: 4px 0; line-height: 1.45; }
+  .item h3 { font-size: 15px; margin: 5px 0; }
+  .item p { font-size: 13px; color: #cbd5e1; margin: 4px 0; }
   .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin: 2px 4px 2px 0; background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.35); }
   .badge.blue { background: rgba(56,189,248,.18); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
   .actions { display: flex; gap: 8px; margin-top: 10px; }
@@ -134,11 +71,10 @@
   .actions .del { background: rgba(127,29,29,.75); color: #fecaca; }
   .empty { text-align: center; color: #64748b; font-size: 13.5px; padding: 24px 10px; }
   .hidden { display: none !important; }
-  .section-title { font-size: 13px; font-weight: 700; color: #94a3b8; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .section-title { font-size: 13px; font-weight: 700; color: #94a3b8; margin: 18px 0 8px; text-transform: uppercase; }
   .foto-preview { margin-top: 8px; border-radius: 12px; overflow: hidden; display: none; }
-  .foto-preview img { width: 100%; display: block; }
+  .foto-preview img, .foto-item img { width: 100%; display: block; }
   .foto-item { margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,.2); }
-  .foto-item img { width: 100%; display: block; }
   .btn-foto { margin-top: 10px; padding: 11px; width: 100%; border-radius: 11px; border: 1px dashed rgba(56,189,248,.5); background: rgba(56,189,248,.08); color: #7dd3fc; font-weight: 700; font-size: 13.5px; cursor: pointer; }
   .mode-pilih { display: flex; gap: 6px; margin-bottom: 6px; }
   .mode-pilih button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.8); color: #94a3b8; font-weight: 700; font-size: 12.5px; cursor: pointer; }
@@ -148,30 +84,25 @@
 </head>
 <body>
 
-<!-- ===== SPLASH SCREEN ===== -->
 <div id="splash" onclick="skipSplash()">
   <div class="logo-wrap">
     <div class="logo-ring"></div>
     <div class="logo-ring2"></div>
     <div class="logo-core">
-      <!-- LOGO Z FUTURISTIK -->
       <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="75" cy="25" r="5" fill="#0b1120"/>
-        <circle cx="25" cy="75" r="5" fill="#0b1120"/>
       </svg>
     </div>
   </div>
   <div class="splash-title">ZAMI</div>
   <div class="splash-sub">Jurnal Baca & Murojaah</div>
-  <div class="splash-quote" id="splashQuote">
+  <div class="splash-quote">
     <span class="lbl">✨ KATA HARI INI</span>
     <span id="quoteText">"Membaca adalah perjalanan, murojaah adalah penjaganya."</span>
   </div>
   <div class="skip-hint">Ketuk layar untuk lanjut</div>
 </div>
 
-<!-- ===== APLIKASI UTAMA ===== -->
 <div class="glow"></div>
 <div class="glow2"></div>
 
@@ -200,7 +131,6 @@
       <div><label>Halaman Akhir</label><input id="halAkhir" type="number" min="1" placeholder="25"></div>
     </div>
   </div>
-
   <div id="formMuro" class="hidden">
     <label>Mode Pilih Surah</label>
     <div class="mode-pilih">
@@ -217,7 +147,7 @@
         <div><label>Sampai Surah</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
       </div>
     </div>
-    <div class="info-ayat" id="infoAyat">Total: 7 ayat ≈ 0.7 hal mushaf</div>
+    <div class="info-ayat" id="infoAyat"></div>
     <div class="row">
       <div><label>Diulang (x)</label><input id="ulang" type="number" min="1" value="3"></div>
       <div>
@@ -230,20 +160,14 @@
       </div>
     </div>
   </div>
-
   <label>Hal yang Ditemukan / Insight</label>
-  <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan (boleh kosong kalau pakai foto)..."></textarea>
-
+  <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan..."></textarea>
   <label>Foto Halaman Buku / Catatan (Opsional)</label>
   <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
   <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
-  <div class="foto-preview" id="fotoPreview">
-    <img id="previewImg" src="" alt="Preview">
-  </div>
-
+  <div class="foto-preview" id="fotoPreview"><img id="previewImg" src="" alt="Preview"></div>
   <label>Tanggal</label>
   <input type="date" id="tanggal">
-
   <button class="btn-main" id="btnSimpan" onclick="tambah()">+ Simpan Catatan</button>
 </div>
 
@@ -287,28 +211,20 @@
   const tanggalEl = document.getElementById('tanggal');
   tanggalEl.value = new Date().toISOString().split('T')[0];
 
-  // ===== SPLASH LOGIC =====
   function skipSplash() {
-    document.getElementById('splash').classList.add('hide');
+    const s = document.getElementById('splash');
+    if (s) s.classList.add('hide');
   }
-  window.addEventListener('load', () => {
-    setTimeout(skipSplash, 3200);
-  });
+  setTimeout(skipSplash, 3200);
 
   function isiQuoteSplash() {
     const data = JSON.parse(localStorage.getItem('jurnal_harian') || '[]');
-    const catatanDenganTemuan = data.filter(x => x.temuan && x.temuan.trim().length > 0);
-    const quoteEl = document.getElementById('quoteText');
-    if (catatanDenganTemuan.length > 0) {
-      const terbaru = catatanDenganTemuan[0];
-      quoteEl.textContent = `"${terbaru.temuan}"`;
-    } else {
-      quoteEl.textContent = `"Membaca adalah perjalanan, murojaah adalah penjaganya."`;
-    }
+    const catatan = data.filter(x => x.temuan && x.temuan.trim().length > 0);
+    const el = document.getElementById('quoteText');
+    if (catatan.length > 0) el.textContent = `"${catatan[0].temuan}"`;
   }
   isiQuoteSplash();
 
-  // ===== FUNGSI APLIKASI =====
   function isiDropdown() {
     const options = SURAH.map((s, i) => `<option value="${i}">${i + 1}. ${s[0]} (${s[1]} ayat)</option>`).join('');
     document.getElementById('surahSatu').innerHTML = options;
@@ -326,9 +242,7 @@
     } else {
       const awal = parseInt(document.getElementById('surahAwal').value) || 0;
       const akhir = parseInt(document.getElementById('surahAkhir').value) || 0;
-      const min = Math.min(awal, akhir);
-      const max = Math.max(awal, akhir);
-      for (let i = min; i <= max; i++) totalAyat += SURAH[i][1];
+      for (let i = Math.min(awal, akhir); i <= Math.max(awal, akhir); i++) totalAyat += SURAH[i][1];
     }
     const halaman = (totalAyat / TOTAL_AYAT_QURAN * TOTAL_HALAMAN_MUSHAF).toFixed(1);
     document.getElementById('infoAyat').textContent = `📖 Total: ${totalAyat} ayat ≈ ${halaman} halaman mushaf`;
@@ -337,42 +251,29 @@
 
   function setModeMuro(mode) {
     modeMuro = mode;
-    const mSatu = document.getElementById('muroSatu');
-    const mRentang = document.getElementById('muroRentang');
-    const bSatu = document.getElementById('modeSatu');
-    const bRentang = document.getElementById('modeRentang');
-    if (mode === 'satu') {
-      mSatu.classList.remove('hidden'); mRentang.classList.add('hidden');
-      bSatu.classList.add('active'); bRentang.classList.remove('active');
-    } else {
-      mRentang.classList.remove('hidden'); mSatu.classList.add('hidden');
-      bRentang.classList.add('active'); bSatu.classList.remove('active');
-    }
+    document.getElementById('muroSatu').classList.toggle('hidden', mode !== 'satu');
+    document.getElementById('muroRentang').classList.toggle('hidden', mode === 'satu');
+    document.getElementById('modeSatu').classList.toggle('active', mode === 'satu');
+    document.getElementById('modeRentang').classList.toggle('active', mode !== 'satu');
     hitungAyat();
   }
 
   function switchTab(jenis) {
     currentTab = jenis;
-    const tabBaca = document.getElementById('tabBaca');
-    const tabMuro = document.getElementById('tabMuro');
-    const formBaca = document.getElementById('formBaca');
-    const formMuro = document.getElementById('formMuro');
+    const baca = jenis === 'Baca Buku';
+    document.getElementById('tabBaca').classList.toggle('active', baca);
+    document.getElementById('tabMuro').classList.toggle('active', !baca);
+    document.getElementById('formBaca').classList.toggle('hidden', !baca);
+    document.getElementById('formMuro').classList.toggle('hidden', baca);
     const btn = document.getElementById('btnSimpan');
-    if (jenis === 'Baca Buku') {
-      tabBaca.classList.add('active'); tabMuro.classList.remove('active');
-      formBaca.classList.remove('hidden'); formMuro.classList.add('hidden');
-      btn.classList.remove('purple'); btn.textContent = '+ Simpan Catatan Baca';
-    } else {
-      tabMuro.classList.add('active'); tabBaca.classList.remove('active');
-      formMuro.classList.remove('hidden'); formBaca.classList.add('hidden');
-      btn.classList.add('purple'); btn.textContent = '+ Simpan Catatan Murojaah';
-      hitungAyat();
-    }
+    btn.classList.toggle('purple', !baca);
+    btn.textContent = baca ? '+ Simpan Catatan Baca' : '+ Simpan Catatan Murojaah';
+    if (!baca) hitungAyat();
     render();
   }
 
   function getData() { return JSON.parse(localStorage.getItem('jurnal_harian') || '[]'); }
-  function setData(data) { localStorage.setItem('jurnal_harian', JSON.stringify(data)); }
+  function setData(d) { localStorage.setItem('jurnal_harian', JSON.stringify(d)); }
 
   function pilihFoto(event) {
     const file = event.target.files[0];
@@ -400,15 +301,14 @@
   function tambah() {
     const jenis = currentTab;
     const temuan = document.getElementById('temuan').value.trim();
-    const tanggal = tanggalEl.value;
-    const item = { id: Date.now(), jenis, temuan, tanggal, done: false, foto: fotoData };
+    const item = { id: Date.now(), jenis, temuan, tanggal: tanggalEl.value, done: false, foto: fotoData };
 
     if (jenis === 'Baca Buku') {
       const judul = document.getElementById('judulBaca').value.trim();
       const awal = parseInt(document.getElementById('halAwal').value) || 0;
       const akhir = parseInt(document.getElementById('halAkhir').value) || 0;
-      if (!judul && !fotoData) { alert('Isi judul buku atau tambah foto dulu ya!'); return; }
-      if (akhir < awal) { alert('Halaman akhir harus lebih besar dari awal!'); return; }
+      if (!judul && !fotoData) return alert('Isi judul buku atau tambah foto dulu!');
+      if (akhir < awal) return alert('Halaman akhir harus lebih besar!');
       item.judul = judul || '(Tanpa judul)';
       item.halaman = akhir > awal ? (akhir - awal + 1) : 0;
       item.detailHal = awal && akhir ? `${awal}-${akhir}` : '-';
@@ -416,23 +316,18 @@
       document.getElementById('halAwal').value = '';
       document.getElementById('halAkhir').value = '';
     } else {
-      const ulang = document.getElementById('ulang').value;
-      const status = document.getElementById('status').value;
       const hasil = hitungAyat();
       if (modeMuro === 'satu') {
-        const idx = parseInt(document.getElementById('surahSatu').value) || 0;
-        item.judul = SURAH[idx][0];
+        item.judul = SURAH[parseInt(document.getElementById('surahSatu').value)][0];
       } else {
-        const awal = parseInt(document.getElementById('surahAwal').value) || 0;
-        const akhir = parseInt(document.getElementById('surahAkhir').value) || 0;
-        const min = Math.min(awal, akhir);
-        const max = Math.max(awal, akhir);
-        item.judul = `${SURAH[min][0]} — ${SURAH[max][0]}`;
+        const a = parseInt(document.getElementById('surahAwal').value);
+        const b = parseInt(document.getElementById('surahAkhir').value);
+        item.judul = `${SURAH[Math.min(a,b)][0]} — ${SURAH[Math.max(a,b)][0]}`;
       }
       item.ayat = hasil.totalAyat;
       item.halaman = hasil.halaman;
-      item.ulang = ulang;
-      item.status = status;
+      item.ulang = document.getElementById('ulang').value;
+      item.status = document.getElementById('status').value;
       document.getElementById('ulang').value = 3;
       document.getElementById('status').value = '✅ Lancar';
     }
@@ -470,3 +365,40 @@
     document.getElementById('statAyat').textContent = totalAyat;
     document.getElementById('statMuro').textContent = totalMuroHal.toFixed(1);
     document.getElementById('statSesi').textContent = data.length;
+  }
+
+  function render() {
+    const data = getData();
+    renderStats(data);
+    const filtered = data.filter(x => x.jenis === currentTab);
+    const listEl = document.getElementById('list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty">Belum ada catatan ${currentTab}. Yuk mulai! ✨</div>`;
+      return;
+    }
+    listEl.innerHTML = filtered.map(x => `
+      <div class="item ${x.jenis === 'Murojaah' ? 'muro' : ''} ${x.done ? 'done' : ''}">
+        <span class="tag">${x.jenis === 'Murojaah' ? '🕌 MUROJAAH' : '📖 BACA BUKU'} • ${x.tanggal}</span>
+        <h3>${x.judul}</h3>
+        ${x.jenis === 'Baca Buku'
+          ? (x.halaman ? `<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>` : '')
+          : `${x.ayat ? `<span class="badge">📖 ${x.ayat} ayat</span>` : ''}
+             ${x.halaman ? `<span class="badge">📄 ${x.halaman} hal mushaf</span>` : ''}
+             ${x.ulang ? `<span class="badge">🔁 ${x.ulang}x</span>` : ''}
+             ${x.status ? `<span class="badge">${x.status}</span>` : ''}`
+        }
+        ${x.temuan ? `<p>💡 ${x.temuan}</p>` : ''}
+        ${x.foto ? `<div class="foto-item"><img src="${x.foto}"></div>` : ''}
+        <div class="actions">
+          <button onclick="toggle(${x.id})">${x.done ? '↩️ Batal' : '✅ Selesai'}</button>
+          <button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  isiDropdown();
+  render();
+</script>
+</body>
+</html>
