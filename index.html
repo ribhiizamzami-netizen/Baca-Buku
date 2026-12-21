@@ -7,16 +7,11 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 40px;overflow-x:hidden}
-#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1e1b4b 0%,#0f172a 55%,#020617 100%);padding:24px;text-align:center;animation:splashOut .6s ease 2.4s forwards;cursor:pointer}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
-#splash:active{animation:splashOut .3s ease forwards}
-.logo{width:86px;height:86px;border-radius:24px;background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(56,189,248,.6);animation:pulse 1.8s infinite;margin-bottom:16px}
-@keyframes pulse{50%{transform:scale(1.07)}}
-.logo svg{width:52px;height:52px}
-.title{font-size:34px;font-weight:900;letter-spacing:6px;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:11px;letter-spacing:2px;color:#94a3b8;margin-top:4px;text-transform:uppercase}
-.quote{margin-top:20px;max-width:300px;font-size:13px;color:#cbd5e1;background:rgba(30,41,59,.6);border:1px solid rgba(148,163,184,.2);padding:12px;border-radius:14px}
-.hint{position:absolute;bottom:26px;font-size:11px;color:#64748b}
+#splash{position:fixed;inset:0;z-index:9999;background:#020617;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;text-align:center;cursor:pointer;transition:opacity .5s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#openingVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.splash-title{font-size:24px;font-weight:900;letter-spacing:5px;color:#fff;text-shadow:0 2px 10px #000;position:relative;z-index:1}
+.splash-hint{font-size:11px;color:#e2e8f0;margin-top:6px;text-shadow:0 1px 6px #000;position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-io{padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;font-weight:800;font-size:12px;cursor:pointer}
@@ -40,7 +35,6 @@ textarea{min-height:70px;resize:vertical}
 .btn-main.green{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .btn-main.purple{background:linear-gradient(135deg,#c084fc,#f472b6)}
 .btn-main.gold{background:linear-gradient(135deg,#facc15,#38bdf8)}
-.btn-main.red{background:linear-gradient(135deg,#f87171,#fb923c);color:#0b1120}
 .item{position:relative;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:13px;margin-bottom:10px}
 .item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#38bdf8,#6366f1);border-radius:16px 0 0 16px}
 .item.diary::before{background:linear-gradient(#4ade80,#38bdf8)}
@@ -74,8 +68,6 @@ textarea{min-height:70px;resize:vertical}
 .mbox button{width:100%;padding:11px;margin-top:8px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
 .mbox textarea{min-height:100px;font-size:11px;margin-top:6px}
 .minfo{font-size:12px;color:#94a3b8;margin-bottom:8px;line-height:1.5}
-
-/* ===== KINDLE LIBRARY ===== */
 .lib-actions{display:flex;gap:8px;margin-bottom:12px}
 .lib-actions button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
 .lib-drive{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
@@ -91,7 +83,6 @@ textarea{min-height:70px;resize:vertical}
 .progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:99px}
 .book-progress-text{font-size:10px;color:#7dd3fc;margin-top:3px}
 .lib-status{text-align:center;padding:18px;font-size:13px;color:#94a3b8}
-/* READER MODAL */
 #readerModal{position:fixed;inset:0;z-index:10001;background:#0b1120;display:flex;flex-direction:column}
 #readerModal.hidden{display:none!important}
 .reader-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2)}
@@ -107,14 +98,12 @@ textarea{min-height:70px;resize:vertical}
 </head>
 <body>
 
-<div id="splash">
-  <div class="logo">
-    <svg viewBox="0 0 100 100" fill="none"><path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
-  <div class="title">ZAMI</div>
-  <div class="sub">Perpustakaan • Diary • Murojaah • Mushaf</div>
-  <div class="quote"><span id="quoteText">"Membaca adalah perjalanan, murojaah adalah penjaganya."</span></div>
-  <div class="hint">Ketuk layar untuk lanjut</div>
+<div id="splash" onclick="this.remove()">
+  <video id="openingVideo" autoplay muted playsinline>
+    <source src="opening.mp4" type="video/mp4">
+  </video>
+  <div class="splash-title">ZAMI</div>
+  <div class="splash-hint">Ketuk layar untuk lanjut</div>
 </div>
 
 <div class="top">
@@ -123,13 +112,12 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <div class="tabs">
-  <div class="tab" id="tabLib" onclick="switchTab('Library')">📚 Library</div>
+  <div class="tab active" id="tabLib" onclick="switchTab('Library')">📚 Library</div>
   <div class="tab diary" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
   <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
   <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">📖 Mushaf</div>
 </div>
 
-<!-- LIBRARY -->
 <div id="viewLibrary">
   <div class="lib-actions">
     <button class="lib-drive" onclick="muatDrive()">☁️ Muat Drive</button>
@@ -162,7 +150,6 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<!-- DIARY -->
 <div id="viewDiary" class="hidden">
   <div class="stats">
     <div class="stat"><div class="num green" id="statDiary">0</div><div class="lbl">📝 Tulisan</div></div>
@@ -185,7 +172,6 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<!-- MUROJAAH -->
 <div id="viewMuro" class="hidden">
   <div class="stats">
     <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Ayat</div></div>
@@ -225,7 +211,6 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<!-- MUSHAF -->
 <div id="viewMushaf" class="hidden">
   <div class="card">
     <label>Pilih Surah</label>
@@ -242,7 +227,6 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<!-- RIWAYAT -->
 <div id="wrapCari">
   <div class="sec">🔍 Cari</div>
   <input id="cari" placeholder="Cari judul atau isi..." oninput="renderRiwayat()">
@@ -250,7 +234,6 @@ textarea{min-height:70px;resize:vertical}
 <div class="sec">📋 Riwayat</div>
 <div id="list"></div>
 
-<!-- MODAL BACKUP -->
 <div id="modalBackup" class="modal hidden">
   <div class="mbox">
     <h2>💾 Backup & Restore</h2>
@@ -266,7 +249,6 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
-<!-- READER MODAL -->
 <div id="readerModal" class="hidden">
   <div class="reader-top">
     <h3 id="readerTitle">Buku</h3>
@@ -286,7 +268,7 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6Uiq3nt8w8w82uXtIQP-NUnfjVaJko4mnm48kins0jXEU_reqY86pg7IKUxNNA50/exec";
+const SCRIPT_URL = "ISI_URL_EXEC_KAMU";
 
 const SURAH=[
 ["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
@@ -315,12 +297,15 @@ const SURAH=[
 ];
 
 let currentTab='Library', fotoData=null, modeMuro='satu';
-let currentReader={url:'',page:1,bookId:null,title:''};
+let currentReader={url:'',page:1,bookId:null,title:'',isLocal:false};
 let driveBooks=[];
 
 document.getElementById('tanggalBaca').value=new Date().toISOString().split('T')[0];
 document.getElementById('tanggalDiary').value=new Date().toISOString().split('T')[0];
 document.getElementById('tanggalMuro').value=new Date().toISOString().split('T')[0];
+
+function skipSplash(){const s=document.getElementById('splash');if(s)s.classList.add('hide');}
+setTimeout(skipSplash,8000);
 
 function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
 function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
@@ -352,7 +337,6 @@ function restoreData(mode){
  closeBackup();renderAll();alert('Restore berhasil! Total: '+hasil.length);
 }
 
-// ===== DRIVE LIBRARY =====
 async function muatDrive(){
  const statusEl=document.getElementById('driveStatus');
  const gridEl=document.getElementById('driveGrid');
@@ -366,10 +350,7 @@ async function muatDrive(){
   const res=await fetch(SCRIPT_URL);
   const files=await res.json();
   driveBooks=files;
-  if(!files.length){
-    statusEl.textContent='📭 Folder Drive kosong / belum ada PDF.';
-    return;
-  }
+  if(!files.length){statusEl.textContent='📭 Folder Drive kosong / belum ada PDF.';return;}
   statusEl.textContent='✅ '+files.length+' buku ditemukan di Drive';
   renderDriveGrid();
  }catch(e){
@@ -381,28 +362,25 @@ function renderDriveGrid(){
  const gridEl=document.getElementById('driveGrid');
  const prog=getProgress();
  gridEl.innerHTML=driveBooks.map(f=>{
-  const p=prog[f.id]||{page:1,total:null};
-  const pct=p.total?Math.min(100,Math.round(p.page/p.total*100)):null;
-  return `<div class="book-card" onclick="openReader('${f.id}','${f.url}','${f.judul.replace(/'/g,"\\'")}',${p.page})">
+  const p=prog[f.id]||{page:1};
+  return `<div class="book-card" onclick="openReader('${f.id}','${f.judul.replace(/'/g,"\\'")}',${p.page})">
     <div class="book-cover">${f.cover?`<img src="${f.cover}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='📕'">`:'📕'}</div>
     <div class="book-info">
       <h4>${f.judul}</h4>
       <div class="src">☁️ Google Drive</div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${pct||5}%"></div></div>
-      <div class="book-progress-text">Hal. ${p.page}${p.total?' / '+p.total:''}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(p.page/50)*100)||5}%"></div></div>
+      <div class="book-progress-text">Hal. ${p.page}</div>
     </div>
   </div>`;
  }).join('');
 }
 
-// ===== LOCAL UPLOAD =====
 function uploadPdf(ev){
  const file=ev.target.files[0];if(!file)return;
  const reader=new FileReader();
  reader.onload=async e=>{
-  const dataUrl=e.target.result;
   const id='local_'+Date.now();
-  await saveLocalBook(id,file.name.replace(/\.pdf$/i,''),dataUrl);
+  await saveLocalBook(id,file.name.replace(/\.pdf$/i,''),e.target.result);
   renderLocalBooks();
   alert('Buku tersimpan di HP ini! 📱');
  };
@@ -420,7 +398,6 @@ function openLocalDB(){
   req.onerror=e=>reject(e);
  });
 }
-
 async function saveLocalBook(id,judul,dataUrl){
  const db=await openLocalDB();
  return new Promise((resolve,reject)=>{
@@ -430,7 +407,6 @@ async function saveLocalBook(id,judul,dataUrl){
   tx.onerror=e=>reject(e);
  });
 }
-
 async function getAllLocalBooks(){
  const db=await openLocalDB();
  return new Promise((resolve,reject)=>{
@@ -440,7 +416,6 @@ async function getAllLocalBooks(){
   req.onerror=e=>reject(e);
  });
 }
-
 async function renderLocalBooks(){
  const books=await getAllLocalBooks();
  const sec=document.getElementById('localSection');
@@ -449,20 +424,18 @@ async function renderLocalBooks(){
  sec.classList.remove('hidden');
  const prog=getProgress();
  grid.innerHTML=books.map(b=>{
-  const p=prog[b.id]||{page:1,total:null};
-  const pct=p.total?Math.min(100,Math.round(p.page/p.total*100)):null;
+  const p=prog[b.id]||{page:1};
   return `<div class="book-card" onclick="openLocalReader('${b.id}','${b.judul.replace(/'/g,"\\'")}',${p.page})">
     <div class="book-cover">📱</div>
     <div class="book-info">
       <h4>${b.judul}</h4>
       <div class="src">📱 Di HP Ini</div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${pct||5}%"></div></div>
-      <div class="book-progress-text">Hal. ${p.page}${p.total?' / '+p.total:''}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(p.page/50)*100)||5}%"></div></div>
+      <div class="book-progress-text">Hal. ${p.page}</div>
     </div>
   </div>`;
  }).join('');
 }
-
 async function openLocalReader(id,judul,page){
  const books=await getAllLocalBooks();
  const book=books.find(b=>b.id===id);
@@ -470,13 +443,10 @@ async function openLocalReader(id,judul,page){
  currentReader={url:book.dataUrl,page:page||1,bookId:id,title:judul,isLocal:true};
  openReaderModal();
 }
-
-// ===== READER =====
-function openReader(bookId,url,title,page){
- currentReader={url,page:page||1,bookId,title,isLocal:false};
+function openReader(bookId,title,page){
+ currentReader={url:'',page:page||1,bookId,title,isLocal:false};
  openReaderModal();
 }
-
 function openReaderModal(){
  document.getElementById('readerTitle').textContent=currentReader.title;
  document.getElementById('jumpPage').value=currentReader.page;
@@ -484,53 +454,23 @@ function openReaderModal(){
  document.getElementById('readerModal').classList.remove('hidden');
  document.body.style.overflow='hidden';
 }
-
 function updateReaderIframe(){
  const iframe=document.getElementById('readerIframe');
- if(currentReader.isLocal){
-  // PDF lokal: pakai object/embed via blob? dataUrl works di iframe #page
-  iframe.src=currentReader.url+'#page='+currentReader.page;
- }else{
-  // Drive preview + #page
-  const id=currentReader.bookId;
-  iframe.src='https://drive.google.com/file/d/'+id+'/preview#page='+currentReader.page;
- }
+ if(currentReader.isLocal)iframe.src=currentReader.url+'#page='+currentReader.page;
+ else iframe.src='https://drive.google.com/file/d/'+currentReader.bookId+'/preview#page='+currentReader.page;
 }
-
 function closeReader(){
  document.getElementById('readerModal').classList.add('hidden');
  document.getElementById('readerIframe').src='';
  document.body.style.overflow='';
- // simpan progres
  const prog=getProgress();
- if(currentReader.bookId){
-  const p=prog[currentReader.bookId]||{page:currentReader.page,total:null};
-  p.page=currentReader.page;
-  prog[currentReader.bookId]=p;
-  setProgress(prog);
- }
+ if(currentReader.bookId){prog[currentReader.bookId]={page:currentReader.page};setProgress(prog);}
  renderDriveGrid();renderLocalBooks();
 }
+function nextPage(){currentReader.page++;document.getElementById('jumpPage').value=currentReader.page;updateReaderIframe();}
+function prevPage(){if(currentReader.page>1)currentReader.page--;document.getElementById('jumpPage').value=currentReader.page;updateReaderIframe();}
+function jumpToPage(){currentReader.page=parseInt(document.getElementById('jumpPage').value)||1;updateReaderIframe();}
 
-function nextPage(){
- currentReader.page++;
- document.getElementById('jumpPage').value=currentReader.page;
- updateReaderIframe();
-}
-
-function prevPage(){
- if(currentReader.page>1)currentReader.page--;
- document.getElementById('jumpPage').value=currentReader.page;
- updateReaderIframe();
-}
-
-function jumpToPage(){
- const v=parseInt(document.getElementById('jumpPage').value)||1;
- currentReader.page=v;
- updateReaderIframe();
-}
-
-// ===== TABS =====
 function switchTab(jenis){
  currentTab=jenis;
  const isL=jenis==='Library',isD=jenis==='Diary',isM=jenis==='Murojaah',isMu=jenis==='Mushaf';
@@ -545,7 +485,6 @@ function switchTab(jenis){
  renderRiwayat();
 }
 
-// ===== MUROJAAH LOGIC =====
 function isiDropdown(){
  const opt=SURAH.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s[0]+' ('+s[1]+' ayat)</option>').join('');
  document.getElementById('surahSatu').innerHTML=opt;
@@ -573,7 +512,6 @@ function setMode(m){
  hitungAyat();
 }
 
-// ===== FOTO =====
 function pilihFoto(ev){
  const file=ev.target.files[0];if(!file)return;
  const reader=new FileReader();
@@ -593,7 +531,6 @@ function pilihFoto(ev){
  reader.readAsDataURL(file);
 }
 
-// ===== TAMBAH DATA =====
 function tambahBaca(){
  const j=document.getElementById('judulBaca').value.trim();
  const a=parseInt(document.getElementById('halAwal').value)||0;
@@ -614,7 +551,6 @@ function tambahBaca(){
  document.getElementById('inputFoto').value='';
  renderAll();
 }
-
 function tambahDiary(){
  const j=document.getElementById('diaryJudul').value.trim();
  const i=document.getElementById('diaryIsi').value.trim();
@@ -628,7 +564,6 @@ function tambahDiary(){
  document.getElementById('diaryIsi').value='';
  renderAll();
 }
-
 function tambahMuro(){
  const hasil=hitungAyat();
  const t=document.getElementById('temuanMuro').value.trim();
@@ -648,11 +583,7 @@ function tambahMuro(){
  renderAll();
 }
 
-function hapus(id){
- if(!confirm('Hapus catatan ini?'))return;
- setData(getData().filter(x=>x.id!==id));
- renderAll();
-}
+function hapus(id){if(!confirm('Hapus catatan ini?'))return;setData(getData().filter(x=>x.id!==id));renderAll();}
 
 function hitungStreak(diary){
  if(diary.length===0)return 0;
@@ -667,7 +598,6 @@ function hitungStreak(diary){
 
 function renderStats(data){
  const diary=data.filter(x=>x.jenis==='Diary');
- const baca=data.filter(x=>x.jenis==='Baca Buku');
  const muro=data.filter(x=>x.jenis==='Murojaah');
  document.getElementById('statDiary').textContent=diary.length;
  document.getElementById('statHari').textContent=new Set(diary.map(x=>x.tanggal)).size;
@@ -682,7 +612,6 @@ function renderRiwayat(){
  renderStats(data);
  const listEl=document.getElementById('list');
  if(currentTab==='Mushaf'||currentTab==='Library'){
-  // library tidak pakai list riwayat utama, tapi tetap tampil catatan baca di bawah library
   listEl.innerHTML=data.filter(x=>x.jenis==='Baca Buku').map(x=>`
    <div class="item"><span class="tag">📖 BACA BUKU • ${x.tanggal}</span>
     <h3>${x.judul}</h3>
@@ -699,7 +628,7 @@ function renderRiwayat(){
  listEl.innerHTML=filtered.map(x=>{
   if(x.jenis==='Diary'){
    return `<div class="item diary"><span class="tag">📔 DIARY • ${x.tanggal} ${x.mood||''}</span><h3>${x.judul}</h3>
-    ${x.temuan?`<p>${x.temuan}</p>`:''}${x.foto?`<div class="fi"><img src="${x.foto}"></div>`:''}
+    ${x.temuan?`<p>${x.temuan}</p>`:''}
     <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
   }
   return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
@@ -712,7 +641,6 @@ function renderRiwayat(){
  }).join('');
 }
 
-// ===== MUSHAF =====
 function getMushafParams(){
  const s=parseInt(document.getElementById('mushafSurah').value)||0;
  const ay=document.getElementById('mushafAyah').value.trim()||'1';
@@ -727,21 +655,11 @@ function tampilTafsir(){
  const {surah,ayah}=getMushafParams();
  document.getElementById('embedBox').innerHTML='<iframe src="https://quranpedia.net/embed?surah='+surah+'&ayah='+ayah+'&type=tafsir&theme=dark" style="height:600px" frameborder="0" loading="lazy"></iframe>';
 }
-function bukaQuranTab(){
- const {surah,ayah}=getMushafParams();
- window.open('https://quran.com/'+surah+'/'+ayah,'_blank');
-}
-function bukaTafsirTab(){
- const {surah,ayah}=getMushafParams();
- window.open('https://quranpedia.net/tafsir/'+surah+'/'+ayah,'_blank');
-}
+function bukaQuranTab(){const {surah,ayah}=getMushafParams();window.open('https://quran.com/'+surah+'/'+ayah,'_blank');}
+function bukaTafsirTab(){const {surah,ayah}=getMushafParams();window.open('https://quranpedia.net/tafsir/'+surah+'/'+ayah,'_blank');}
 
-// ===== INIT =====
-function renderAll(){
- renderStats(getData());
- renderRiwayat();
- renderLocalBooks();
-}
+function renderAll(){renderStats(getData());renderRiwayat();renderLocalBooks();}
+
 isiDropdown();
 switchTab('Library');
 renderAll();
