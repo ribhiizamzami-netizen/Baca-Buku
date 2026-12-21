@@ -3,121 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Diary, Baca, Murojaah & Mushaf</title>
+<title>Zami</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #0f172a 45%, #020617 100%); color: #e2e8f0; padding: 16px 14px 40px; overflow-x: hidden; }
-  #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #0f172a 50%, #020617 100%); transition: opacity .6s ease, visibility .6s ease; padding: 24px; text-align: center; cursor: pointer; }
-  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  .logo-wrap { position: relative; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
-  .logo-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: #38bdf8; border-right-color: #a855f7; animation: spin 2.6s linear infinite; }
-  .logo-ring2 { position: absolute; inset: 12px; border-radius: 50%; border: 2px solid transparent; border-bottom-color: #f472b6; border-left-color: #38bdf8; animation: spinReverse 2s linear infinite; }
-  .logo-core { width: 86px; height: 86px; border-radius: 24px; background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(56,189,248,.65), 0 0 80px rgba(168,85,247,.45); animation: pulseLogo 1.8s ease-in-out infinite; }
-  .logo-core svg { width: 52px; height: 52px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes spinReverse { to { transform: rotate(-360deg); } }
-  @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-  .splash-title { font-size: 34px; font-weight: 900; letter-spacing: 6px; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; animation: fadeUp .9s ease .3s both; }
-  .splash-sub { font-size: 12px; letter-spacing: 2px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; animation: fadeUp .9s ease .55s both; }
-  .splash-quote { margin-top: 22px; max-width: 320px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.2); padding: 12px 16px; border-radius: 14px; backdrop-filter: blur(8px); animation: fadeUp .9s ease .8s both; }
-  .splash-quote .lbl { font-size: 10px; color: #7dd3fc; letter-spacing: 1px; display: block; margin-bottom: 5px; }
-  .skip-hint { position: absolute; bottom: 26px; font-size: 11px; color: #64748b; animation: blink 1.6s infinite; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes blink { 50% { opacity: .35; } }
-  .glow { position: fixed; top: -80px; right: -60px; width: 220px; height: 220px; background: #38bdf8; filter: blur(100px); opacity: .25; border-radius: 50%; pointer-events: none; }
-  .glow2 { position: fixed; bottom: -80px; left: -60px; width: 220px; height: 220px; background: #a855f7; filter: blur(100px); opacity: .22; border-radius: 50%; pointer-events: none; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  h1 { font-size: 21px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .btn-io { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(56,189,248,.4); background: rgba(56,189,248,.12); color: #7dd3fc; font-weight: 800; font-size: 12px; cursor: pointer; }
-  .tabs { display: flex; gap: 4px; background: rgba(30,41,59,.65); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(148,163,184,.15); }
-  .tab { flex: 1; text-align: center; padding: 9px 2px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #94a3b8; cursor: pointer; transition: all .2s ease; }
-  .tab.active { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; box-shadow: 0 4px 18px rgba(56,189,248,.4); }
-  .tab.diary.active { background: linear-gradient(135deg, #4ade80, #38bdf8); }
-  .tab.muro.active { background: linear-gradient(135deg, #c084fc, #f472b6); }
-  .tab.mushaf.active { background: linear-gradient(135deg, #facc15, #38bdf8); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
-  .stats2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
-  .stat { background: rgba(30,41,59,.65); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); border-radius: 13px; padding: 9px 6px; text-align: center; }
-  .stat .num { font-size: 18px; font-weight: 800; color: #38bdf8; line-height: 1.1; }
-  .stat .num.green { color: #4ade80; } .stat .num.purple { color: #c084fc; } .stat .num.pink { color: #f472b6; }
-  .stat .lbl { font-size: 9.5px; color: #94a3b8; margin-top: 3px; }
-  .card { background: rgba(30,41,59,.7); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(14px); border-radius: 18px; padding: 15px; margin-bottom: 18px; }
-  label { display: block; font-size: 12px; color: #94a3b8; margin: 10px 0 5px; font-weight: 600; }
-  input, textarea, select { width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.85); color: #e2e8f0; font-size: 14px; outline: none; }
-  textarea { resize: vertical; min-height: 75px; }
-  .row { display: flex; gap: 10px; } .row > div { flex: 1; }
-  .btn-main { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; font-weight: 800; font-size: 15px; cursor: pointer; }
-  .btn-main.green { background: linear-gradient(135deg, #4ade80, #38bdf8); }
-  .btn-main.purple { background: linear-gradient(135deg, #c084fc, #f472b6); }
-  .btn-main.gold { background: linear-gradient(135deg, #facc15, #38bdf8); }
-  .item { position: relative; background: rgba(30,41,59,.75); border: 1px solid rgba(148,163,184,.16); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
-  .item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#38bdf8, #6366f1); border-radius: 16px 0 0 16px; }
-  .item.diary::before { background: linear-gradient(#4ade80, #38bdf8); }
-  .item.muro::before { background: linear-gradient(#c084fc, #f472b6); }
-  .item h3 { font-size: 15px; margin: 5px 0; }
-  .item p { font-size: 13px; color: #cbd5e1; margin: 4px 0; line-height: 1.5; white-space: pre-wrap; }
-  .item .tag { font-size: 11px; font-weight: 800; color: #38bdf8; }
-  .item.diary .tag { color: #4ade80; }
-  .item.muro .tag { color: #e879f9; }
-  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; margin: 2px 4px 2px 0; background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.35); }
-  .badge.blue { background: rgba(56,189,248,.18); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
-  .actions { display: flex; gap: 8px; margin-top: 10px; }
-  .actions button { flex: 1; padding: 9px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: rgba(51,65,85,.9); color: #e2e8f0; }
-  .actions .del { background: rgba(127,29,29,.75); color: #fecaca; }
-  .empty { text-align: center; color: #64748b; font-size: 13.5px; padding: 24px 10px; }
-  .hidden { display: none !important; }
-  .section-title { font-size: 12px; font-weight: 700; color: #94a3b8; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
-  .foto-preview { margin-top: 8px; border-radius: 12px; overflow: hidden; display: none; }
-  .foto-preview img, .foto-item img { width: 100%; display: block; }
-  .foto-item { margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,.2); }
-  .btn-foto { margin-top: 10px; padding: 11px; width: 100%; border-radius: 11px; border: 1px dashed rgba(56,189,248,.5); background: rgba(56,189,248,.08); color: #7dd3fc; font-weight: 700; font-size: 13.5px; cursor: pointer; }
-  .mode-pilih { display: flex; gap: 6px; margin-bottom: 6px; }
-  .mode-pilih button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.8); color: #94a3b8; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-  .mode-pilih button.active { background: linear-gradient(135deg, #c084fc, #f472b6); color: #0b1120; border-color: transparent; }
-  .info-ayat { margin-top: 8px; padding: 10px; border-radius: 10px; background: rgba(168,85,247,.12); border: 1px solid rgba(168,85,247,.3); font-size: 12.5px; color: #d8b4fe; text-align: center; font-weight: 600; }
-  .modal { position: fixed; inset: 0; background: rgba(2,6,23,.8); backdrop-filter: blur(6px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .modal.hidden { display: none !important; }
-  .modal-box { width: 100%; max-width: 380px; background: #0f172a; border: 1px solid rgba(148,163,184,.25); border-radius: 18px; padding: 16px; }
-  .modal-box h2 { font-size: 16px; margin-bottom: 10px; color: #7dd3fc; }
-  .modal-box button { width: 100%; padding: 11px; margin-top: 8px; border: none; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
-  .m-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; }
-  .m-green { background: linear-gradient(135deg, #4ade80, #38bdf8); color: #0b1120; }
-  .m-secondary { background: rgba(51,65,85,.9); color: #e2e8f0; }
-  .m-close { background: rgba(127,29,29,.7); color: #fecaca; }
-  .modal-box textarea { min-height: 110px; font-size: 11.5px; margin-top: 6px; }
-  .backup-info { font-size: 12px; color: #94a3b8; margin-bottom: 8px; line-height: 1.5; }
-  .embed-box { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.25); background: #000; min-height: 280px; }
-  .embed-box iframe { width: 100%; border: 0; display: block; }
-  .mushaf-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 40px}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1e1b4b 0%,#0f172a 55%,#020617 100%);padding:24px;text-align:center;cursor:pointer;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.logo{width:86px;height:86px;border-radius:24px;background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(56,189,248,.6);animation:pulse 1.8s infinite;margin-bottom:16px}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.logo svg{width:52px;height:52px}
+.title{font-size:34px;font-weight:900;letter-spacing:6px;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:11px;letter-spacing:2px;color:#94a3b8;margin-top:4px;text-transform:uppercase}
+.quote{margin-top:20px;max-width:300px;font-size:13px;color:#cbd5e1;background:rgba(30,41,59,.6);border:1px solid rgba(148,163,184,.2);padding:12px;border-radius:14px}
+.hint{position:absolute;bottom:26px;font-size:11px;color:#64748b}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-io{padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;font-weight:800;font-size:12px;cursor:pointer}
+.tabs{display:flex;gap:4px;background:rgba(30,41,59,.65);padding:5px;border-radius:14px;margin-bottom:12px}
+.tab{flex:1;text-align:center;padding:9px 2px;border-radius:10px;font-size:11.5px;font-weight:700;color:#94a3b8;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
+.tab.diary.active{background:linear-gradient(135deg,#4ade80,#38bdf8)}
+.tab.muro.active{background:linear-gradient(135deg,#c084fc,#f472b6)}
+.tab.mushaf.active{background:linear-gradient(135deg,#facc15,#38bdf8)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.stat{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:9px 6px;text-align:center}
+.num{font-size:18px;font-weight:800;color:#38bdf8}
+.num.green{color:#4ade80}.num.purple{color:#c084fc}.num.pink{color:#f472b6}
+.lbl{font-size:9.5px;color:#94a3b8;margin-top:3px}
+.card{background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:15px;margin-bottom:16px}
+label{display:block;font-size:12px;color:#94a3b8;margin:10px 0 5px;font-weight:600}
+input,textarea,select{width:100%;padding:11px;border-radius:11px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.85);color:#e2e8f0;font-size:14px;outline:none}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn-main{width:100%;padding:13px;margin-top:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120;font-weight:800;font-size:15px;cursor:pointer}
+.btn-main.green{background:linear-gradient(135deg,#4ade80,#38bdf8)}
+.btn-main.purple{background:linear-gradient(135deg,#c084fc,#f472b6)}
+.btn-main.gold{background:linear-gradient(135deg,#facc15,#38bdf8)}
+.item{position:relative;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:13px;margin-bottom:10px}
+.item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#38bdf8,#6366f1);border-radius:16px 0 0 16px}
+.item.diary::before{background:linear-gradient(#4ade80,#38bdf8)}
+.item.muro::before{background:linear-gradient(#c084fc,#f472b6)}
+.item h3{font-size:15px;margin:5px 0}
+.item p{font-size:13px;color:#cbd5e1;margin:4px 0;white-space:pre-wrap}
+.tag{font-size:11px;font-weight:800;color:#38bdf8}
+.item.diary .tag{color:#4ade80}.item.muro .tag{color:#e879f9}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin:2px 4px 2px 0;background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.35)}
+.badge.blue{background:rgba(56,189,248,.18);color:#7dd3fc}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;padding:9px;border:none;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;background:rgba(51,65,85,.9);color:#e2e8f0}
+.actions .del{background:rgba(127,29,29,.75);color:#fecaca}
+.empty{text-align:center;color:#64748b;font-size:13px;padding:20px}
+.hidden{display:none!important}
+.sec{font-size:12px;font-weight:700;color:#94a3b8;margin:14px 0 8px;text-transform:uppercase}
+.btn-foto{margin-top:8px;padding:11px;width:100%;border-radius:11px;border:1px dashed rgba(56,189,248,.5);background:rgba(56,189,248,.08);color:#7dd3fc;font-weight:700;font-size:13px;cursor:pointer}
+.fp{margin-top:8px;border-radius:12px;overflow:hidden;display:none}
+.fp img,.fi img{width:100%;display:block}
+.fi{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,.2)}
+.mode{display:flex;gap:6px;margin-bottom:6px}
+.mode button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.8);color:#94a3b8;font-weight:700;font-size:12px;cursor:pointer}
+.mode button.active{background:linear-gradient(135deg,#c084fc,#f472b6);color:#0b1120;border-color:transparent}
+.info{margin-top:8px;padding:10px;border-radius:10px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);font-size:12px;color:#d8b4fe;text-align:center;font-weight:600}
+.embed{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:#000;min-height:260px}
+.embed iframe{width:100%;border:0;display:block}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.8);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal.hidden{display:none!important}
+.mbox{width:100%;max-width:360px;background:#0f172a;border:1px solid rgba(148,163,184,.25);border-radius:18px;padding:16px}
+.mbox h2{font-size:16px;margin-bottom:10px;color:#7dd3fc}
+.mbox button{width:100%;padding:11px;margin-top:8px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
+.mbox textarea{min-height:100px;font-size:11px;margin-top:6px}
+.minfo{font-size:12px;color:#94a3b8;margin-bottom:8px;line-height:1.5}
 </style>
 </head>
 <body>
 
 <div id="splash" onclick="skipSplash()">
-  <div class="logo-wrap">
-    <div class="logo-ring"></div>
-    <div class="logo-ring2"></div>
-    <div class="logo-core">
-      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
+  <div class="logo">
+    <svg viewBox="0 0 100 100" fill="none"><path d="M25 25 H75 L25 75 H75" stroke="#0b1120" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
-  <div class="splash-title">ZAMI</div>
-  <div class="splash-sub">Diary • Baca • Murojaah • Mushaf</div>
-  <div class="splash-quote">
-    <span class="lbl">✨ KATA HARI INI</span>
-    <span id="quoteText">"Setiap hari adalah cerita yang layak dicatat."</span>
-  </div>
-  <div class="skip-hint">Ketuk layar untuk lanjut</div>
+  <div class="title">ZAMI</div>
+  <div class="sub">Diary • Baca • Murojaah • Mushaf</div>
+  <div class="quote"><span id="quoteText">"Setiap hari adalah cerita yang layak dicatat."</span></div>
+  <div class="hint">Ketuk layar untuk lanjut</div>
 </div>
 
-<div class="glow"></div>
-<div class="glow2"></div>
-
-<div class="topbar">
+<div class="top">
   <h1>📚 Zami</h1>
-  <button class="btn-io" onclick="bukaModalBackup()">💾 Backup</button>
+  <button class="btn-io" onclick="openBackup()">💾 Backup</button>
 </div>
 
 <div class="tabs">
@@ -130,7 +101,7 @@
 <div id="rekapDiary">
   <div class="stats">
     <div class="stat"><div class="num green" id="statDiary">0</div><div class="lbl">📝 Tulisan</div></div>
-    <div class="stat"><div class="num green" id="statHari">0</div><div class="lbl">📅 Hari Unik</div></div>
+    <div class="stat"><div class="num green" id="statHari">0</div><div class="lbl">📅 Hari</div></div>
     <div class="stat"><div class="num pink" id="statStreak">0</div><div class="lbl">🔥 Streak</div></div>
   </div>
 </div>
@@ -138,50 +109,46 @@
 <div id="rekapBaca" class="hidden">
   <div class="stats">
     <div class="stat"><div class="num" id="statBaca">0</div><div class="lbl">📖 Hal. Dibaca</div></div>
-    <div class="stat"><div class="num green" id="statSesiBaca">0</div><div class="lbl">🗂️ Sesi Baca</div></div>
-    <div class="stat"><div class="num pink" id="statBuku">0</div><div class="lbl">📚 Buku Unik</div></div>
+    <div class="stat"><div class="num green" id="statSesiBaca">0</div><div class="lbl">🗂️ Sesi</div></div>
+    <div class="stat"><div class="num pink" id="statBuku">0</div><div class="lbl">📚 Buku</div></div>
   </div>
 </div>
 
 <div id="rekapMuro" class="hidden">
-  <div class="stats2">
-    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Total Ayat</div></div>
+  <div class="stats">
+    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Ayat</div></div>
     <div class="stat"><div class="num pink" id="statMuroHal">0</div><div class="lbl">📄 Hal. Mushaf</div></div>
+    <div class="stat"><div class="num green" id="statSesiMuro">0</div><div class="lbl">🗂️ Sesi</div></div>
   </div>
 </div>
 
-<div class="card" id="mainCard">
+<div class="card">
   <div id="formDiary">
-    <label>Judul Tulisan</label>
-    <input id="diaryJudul" placeholder="Contoh: Hari yang menyenangkan">
+    <label>Judul</label>
+    <input id="diaryJudul" placeholder="Hari yang menyenangkan">
     <label>Isi Diary</label>
-    <textarea id="diaryIsi" placeholder="Tulis apa yang terjadi hari ini, perasaanmu, hal yang disyukuri..."></textarea>
+    <textarea id="diaryIsi" placeholder="Tulis cerita hari ini..."></textarea>
     <label>Mood</label>
     <select id="diaryMood">
-      <option value="😊 Senang">😊 Senang</option>
-      <option value="😌 Tenang">😌 Tenang</option>
-      <option value="😔 Sedih">😔 Sedih</option>
-      <option value="😤 Kesal">😤 Kesal</option>
-      <option value="🥱 Lelah">🥱 Lelah</option>
-      <option value="🤩 Semangat">🤩 Semangat</option>
-      <option value="😐 Biasa">😐 Biasa</option>
+      <option>😊 Senang</option><option>😌 Tenang</option><option>😔 Sedih</option>
+      <option>😤 Kesal</option><option>🥱 Lelah</option><option>🤩 Semangat</option><option>😐 Biasa</option>
     </select>
   </div>
 
   <div id="formBaca" class="hidden">
     <label>Judul Buku</label>
-    <input id="judulBaca" placeholder="Contoh: Atomic Habits">
+    <input id="judulBaca" placeholder="Atomic Habits">
     <div class="row">
-      <div><label>Halaman Awal</label><input id="halAwal" type="number" min="1" placeholder="10"></div>
-      <div><label>Halaman Akhir</label><input id="halAkhir" type="number" min="1" placeholder="25"></div>
+      <div><label>Hal. Awal</label><input id="halAwal" type="number" placeholder="10"></div>
+      <div><label>Hal. Akhir</label><input id="halAkhir" type="number" placeholder="25"></div>
     </div>
   </div>
 
   <div id="formMuro" class="hidden">
-    <label>Mode Pilih Surah</label>
-    <div class="mode-pilih">
-      <button id="modeSatu" class="active" onclick="setModeMuro('satu')">Satu Surah</button>
-      <button id="modeRentang" onclick="setModeMuro('rentang')">Rentang Surah</button>
+    <label>Mode Surah</label>
+    <div class="mode">
+      <button id="mSatu" class="active" onclick="setMode('satu')">Satu Surah</button>
+      <button id="mRentang" onclick="setMode('rentang')">Rentang</button>
     </div>
     <div id="muroSatu">
       <label>Pilih Surah</label>
@@ -189,19 +156,16 @@
     </div>
     <div id="muroRentang" class="hidden">
       <div class="row">
-        <div><label>Dari Surah</label><select id="surahAwal" onchange="hitungAyat()"></select></div>
-        <div><label>Sampai Surah</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
+        <div><label>Dari</label><select id="surahAwal" onchange="hitungAyat()"></select></div>
+        <div><label>Sampai</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
       </div>
     </div>
-    <div class="info-ayat" id="infoAyat"></div>
+    <div class="info" id="infoAyat"></div>
     <div class="row">
-      <div><label>Diulang (x)</label><input id="ulang" type="number" min="1" value="3"></div>
-      <div>
-        <label>Status Hafalan</label>
+      <div><label>Diulang (x)</label><input id="ulang" type="number" value="3"></div>
+      <div><label>Status</label>
         <select id="status">
-          <option value="✅ Lancar">✅ Lancar</option>
-          <option value="⚠️ Kurang Lancar">⚠️ Kurang Lancar</option>
-          <option value="🔁 Perlu Diulang">🔁 Perlu Diulang</option>
+          <option>✅ Lancar</option><option>⚠️ Kurang Lancar</option><option>🔁 Perlu Diulang</option>
         </select>
       </div>
     </div>
@@ -209,144 +173,351 @@
 
   <div id="formMushaf" class="hidden">
     <label>Pilih Surah</label>
-    <select id="mushafSurah" onchange="updateMushafInfo()"></select>
-    <label>Nomor Ayat (bisa rentang, misal 255 atau 1-5)</label>
-    <input id="mushafAyah" placeholder="Contoh: 255" value="1">
-    <div class="mushaf-btns">
-      <button class="btn-main" style="margin-top:0" onclick="tampilQuranCom()">📖 Baca Ayat + Audio (Quran.com)</button>
-      <button class="btn-main gold" style="margin-top:0" onclick="tampilTafsir()">📚 Lihat Tafsir (Quranpedia)</button>
-      <div class="row">
-        <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:0" onclick="bukaQuranComTab()">🌐 Tab Baru Quran.com</button></div>
-        <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:0" onclick="bukaTafsirTab()">🌐 Tab Baru Tafsir</button></div>
-      </div>
+    <select id="mushafSurah"></select>
+    <label>Nomor Ayat (misal 255 atau 1-5)</label>
+    <input id="mushafAyah" value="1">
+    <button class="btn-main" onclick="tampilQuranCom()">📖 Baca Ayat + Audio (Quran.com)</button>
+    <button class="btn-main gold" onclick="tampilTafsir()">📚 Lihat Tafsir (Quranpedia)</button>
+    <div class="row">
+      <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:6px" onclick="bukaQuranTab()">🌐 Tab Baru Quran.com</button></div>
+      <div><button class="btn-main" style="background:rgba(51,65,85,.9);color:#e2e8f0;margin-top:6px" onclick="bukaTafsirTab()">🌐 Tab Baru Tafsir</button></div>
     </div>
-    <div class="embed-box" id="embedBox">
-      <div class="empty">Pilih surah & ayat, lalu ketuk salah satu tombol di atas 👆</div>
-    </div>
+    <div class="embed" id="embedBox"><div class="empty">Pilih surah & ayat, lalu tekan tombol di atas 👆</div></div>
   </div>
 
   <div id="wrapTemuan">
     <label>Hal yang Ditemukan / Insight</label>
-    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik yang ditemukan..."></textarea>
+    <textarea id="temuan" placeholder="Tulis ilmu atau hal menarik..."></textarea>
   </div>
 
-  <div id="wrapFotoTanggal">
+  <div id="wrapFoto">
     <label>Foto (Opsional)</label>
     <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📷 Ambil / Pilih Foto</button>
     <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden" onchange="pilihFoto(event)">
-    <div class="foto-preview" id="fotoPreview"><img id="previewImg" src="" alt="Preview"></div>
-
+    <div class="fp" id="fotoPreview"><img id="previewImg" src=""></div>
     <label>Tanggal</label>
     <input type="date" id="tanggal">
-
     <button class="btn-main green" id="btnSimpan" onclick="tambah()">+ Simpan Diary</button>
   </div>
 </div>
 
-<div id="wrapCariDiary">
-  <div class="section-title">🔍 Cari Diary</div>
-  <input id="cari" placeholder="Cari judul atau isi diary..." oninput="render()" style="margin-bottom:8px">
+<div id="wrapCari">
+  <div class="sec">🔍 Cari Diary</div>
+  <input id="cari" placeholder="Cari judul atau isi..." oninput="render()">
 </div>
 
-<div class="section-title" id="judulRiwayat">📋 Riwayat</div>
+<div class="sec">📋 Riwayat</div>
 <div id="list"></div>
 
 <div id="modalBackup" class="modal hidden">
-  <div class="modal-box">
+  <div class="mbox">
     <h2>💾 Backup & Restore</h2>
-    <div class="backup-info">Data tersimpan di HP ini. Backup rutin biar aman kalau ganti HP / bersihkan browser.</div>
-    <button class="m-primary" onclick="backupDownload()">⬇️ Download Backup (.json)</button>
-    <button class="m-green" onclick="backupSalin()">📋 Salin JSON ke Clipboard</button>
+    <div class="minfo">Data tersimpan di HP ini. Backup rutin biar aman.</div>
+    <button style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120" onclick="backupDownload()">⬇️ Download Backup (.json)</button>
+    <button style="background:linear-gradient(135deg,#4ade80,#38bdf8);color:#0b1120" onclick="backupSalin()">📋 Salin JSON</button>
     <hr style="border-color:rgba(148,163,184,.2);margin:12px 0">
-    <div class="backup-info">Restore: tempel JSON di bawah, lalu pilih mode.</div>
+    <div class="minfo">Restore: tempel JSON di bawah.</div>
     <textarea id="restoreText" placeholder="Tempel JSON backup di sini..."></textarea>
-    <button class="m-primary" onclick="restoreData('gabung')">🔀 Restore (Gabung)</button>
-    <button class="m-secondary" onclick="restoreData('ganti')">⚠️ Restore (Ganti Semua)</button>
-    <button class="m-close" onclick="tutupModalBackup()">Tutup</button>
+    <button style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120" onclick="restoreData('gabung')">🔀 Restore (Gabung)</button>
+    <button style="background:rgba(51,65,85,.9);color:#e2e8f0" onclick="restoreData('ganti')">⚠️ Restore (Ganti Semua)</button>
+    <button style="background:rgba(127,29,29,.7);color:#fecaca" onclick="closeBackup()">Tutup</button>
   </div>
 </div>
 
 <script>
-  const SURAH = [
-    ["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
-    ["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],
-    ["Hud",123],["Yusuf",111],["Ar-Ra'd",43],["Ibrahim",52],["Al-Hijr",99],
-    ["An-Nahl",128],["Al-Isra",111],["Al-Kahf",110],["Maryam",98],["Ta-Ha",135],
-    ["Al-Anbiya",112],["Al-Hajj",78],["Al-Mu'minun",118],["An-Nur",64],["Al-Furqan",77],
-    ["Asy-Syu'ara",227],["An-Naml",93],["Al-Qasas",88],["Al-'Ankabut",69],["Ar-Rum",60],
-    ["Luqman",34],["As-Sajdah",30],["Al-Ahzab",73],["Saba",54],["Fatir",45],
-    ["Ya-Sin",83],["As-Saffat",182],["Sad",88],["Az-Zumar",75],["Ghafir",85],
-    ["Fussilat",54],["Asy-Syura",53],["Az-Zukhruf",89],["Ad-Dukhan",59],["Al-Jasiyah",37],
-    ["Al-Ahqaf",35],["Muhammad",38],["Al-Fath",29],["Al-Hujurat",18],["Qaf",45],
-    ["Az-Zariyat",60],["At-Tur",49],["An-Najm",62],["Al-Qamar",55],["Ar-Rahman",78],
-    ["Al-Waqi'ah",96],["Al-Hadid",29],["Al-Mujadilah",22],["Al-Hasyr",24],["Al-Mumtahanah",13],
-    ["As-Saff",14],["Al-Jumu'ah",11],["Al-Munafiqun",11],["At-Tagabun",18],["At-Talaq",12],
-    ["At-Tahrim",12],["Al-Mulk",30],["Al-Qalam",52],["Al-Haqqah",52],["Al-Ma'arij",44],
-    ["Nuh",28],["Al-Jinn",28],["Al-Muzzammil",20],["Al-Muddassir",56],["Al-Qiyamah",40],
-    ["Al-Insan",31],["Al-Mursalat",50],["An-Naba",40],["An-Nazi'at",46],["'Abasa",42],
-    ["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],
-    ["At-Tariq",17],["Al-A'la",19],["Al-Gasyiyah",26],["Al-Fajr",30],["Al-Balad",20],
-    ["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],
-    ["Al-'Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-'Adiyat",11],
-    ["Al-Qari'ah",11],["At-Takasur",8],["Al-'Asr",3],["Al-Humazah",9],["Al-Fil",5],
-    ["Quraisy",4],["Al-Ma'un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],
-    ["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
-  ];
+const SURAH = [
+["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
+["Al-An'am",165],["Al-A'raf",206],["Al-Anfal",75],["At-Taubah",129],["Yunus",109],
+["Hud",123],["Yusuf",111],["Ar-Ra'd",43],["Ibrahim",52],["Al-Hijr",99],
+["An-Nahl",128],["Al-Isra",111],["Al-Kahf",110],["Maryam",98],["Ta-Ha",135],
+["Al-Anbiya",112],["Al-Hajj",78],["Al-Mu'minun",118],["An-Nur",64],["Al-Furqan",77],
+["Asy-Syu'ara",227],["An-Naml",93],["Al-Qasas",88],["Al-'Ankabut",69],["Ar-Rum",60],
+["Luqman",34],["As-Sajdah",30],["Al-Ahzab",73],["Saba",54],["Fatir",45],
+["Ya-Sin",83],["As-Saffat",182],["Sad",88],["Az-Zumar",75],["Ghafir",85],
+["Fussilat",54],["Asy-Syura",53],["Az-Zukhruf",89],["Ad-Dukhan",59],["Al-Jasiyah",37],
+["Al-Ahqaf",35],["Muhammad",38],["Al-Fath",29],["Al-Hujurat",18],["Qaf",45],
+["Az-Zariyat",60],["At-Tur",49],["An-Najm",62],["Al-Qamar",55],["Ar-Rahman",78],
+["Al-Waqi'ah",96],["Al-Hadid",29],["Al-Mujadilah",22],["Al-Hasyr",24],["Al-Mumtahanah",13],
+["As-Saff",14],["Al-Jumu'ah",11],["Al-Munafiqun",11],["At-Tagabun",18],["At-Talaq",12],
+["At-Tahrim",12],["Al-Mulk",30],["Al-Qalam",52],["Al-Haqqah",52],["Al-Ma'arij",44],
+["Nuh",28],["Al-Jinn",28],["Al-Muzzammil",20],["Al-Muddassir",56],["Al-Qiyamah",40],
+["Al-Insan",31],["Al-Mursalat",50],["An-Naba",40],["An-Nazi'at",46],["'Abasa",42],
+["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],
+["At-Tariq",17],["Al-A'la",19],["Al-Gasyiyah",26],["Al-Fajr",30],["Al-Balad",20],
+["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],
+["Al-'Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-'Adiyat",11],
+["Al-Qari'ah",11],["At-Takasur",8],["Al-'Asr",3],["Al-Humazah",9],["Al-Fil",5],
+["Quraisy",4],["Al-Ma'un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],
+["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
+];
+let currentTab='Diary', fotoData=null, modeMuro='satu';
+document.getElementById('tanggal').value=new Date().toISOString().split('T')[0];
 
-  const TOTAL_AYAT_QURAN = 6236;
-  const TOTAL_HALAMAN_MUSHAF = 604;
+function skipSplash(){document.getElementById('splash').classList.add('hide');}
+setTimeout(skipSplash,3200);
 
-  let currentTab = 'Diary';
-  let fotoData = null;
-  let modeMuro = 'satu';
+function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
+function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
 
-  const tanggalEl = document.getElementById('tanggal');
-  tanggalEl.value = new Date().toISOString().split('T')[0];
+function openBackup(){document.getElementById('modalBackup').classList.remove('hidden');}
+function closeBackup(){document.getElementById('modalBackup').classList.add('hidden');}
+function backupDownload(){
+  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='zami-backup-'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();URL.revokeObjectURL(url);
+}
+function backupSalin(){
+  const json=JSON.stringify(getData());
+  if(navigator.clipboard){navigator.clipboard.writeText(json).then(()=>alert('JSON disalin!'));}
+  else{document.getElementById('restoreText').value=json;alert('JSON ditempel di kotak restore');}
+}
+function restoreData(mode){
+  const raw=document.getElementById('restoreText').value.trim();
+  if(!raw)return alert('Tempel JSON dulu!');
+  let arr;
+  try{arr=JSON.parse(raw);if(!Array.isArray(arr))throw 0;}catch{return alert('JSON tidak valid!');}
+  const cur=getData();let hasil;
+  if(mode==='ganti'){if(!confirm('GANTI semua data?'))return;hasil=arr;}
+  else{const ids=new Set(cur.map(x=>x.id));hasil=[...cur,...arr.filter(x=>!ids.has(x.id))];}
+  setData(hasil);document.getElementById('restoreText').value='';
+  closeBackup();render();alert('Restore berhasil! Total: '+hasil.length);
+}
 
-  function skipSplash() { const s = document.getElementById('splash'); if (s) s.classList.add('hide'); }
-  setTimeout(skipSplash, 3200);
+function isiQuote(){
+  const data=getData(),el=document.getElementById('quoteText');
+  const diary=data.filter(x=>x.jenis==='Diary'&&x.temuan);
+  if(diary.length>0)el.textContent='"'+diary[0].temuan+'"';
+  else if(data.length>0)el.textContent='"'+data[0].judul+'"';
+}
 
-  function getData() { return JSON.parse(localStorage.getItem('zami_data') || '[]'); }
-  function setData(d) { localStorage.setItem('zami_data', JSON.stringify(d)); }
+function isiDropdown(){
+  const opt=SURAH.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s[0]+' ('+s[1]+' ayat)</option>').join('');
+  document.getElementById('surahSatu').innerHTML=opt;
+  document.getElementById('surahAwal').innerHTML=opt;
+  document.getElementById('surahAkhir').innerHTML=opt;
+  document.getElementById('surahAkhir').value=3;
+  document.getElementById('mushafSurah').innerHTML=opt;
+  hitungAyat();
+}
 
-  function bukaModalBackup() { document.getElementById('modalBackup').classList.remove('hidden'); }
-  function tutupModalBackup() { document.getElementById('modalBackup').classList.add('hidden'); }
+function hitungAyat(){
+  let total=0;
+  if(modeMuro==='satu'){total=SURAH[parseInt(document.getElementById('surahSatu').value)||0][1];}
+  else{const a=parseInt(document.getElementById('surahAwal').value)||0,b=parseInt(document.getElementById('surahAkhir').value)||0;
+    for(let i=Math.min(a,b);i<=Math.max(a,b);i++)total+=SURAH[i][1];}
+  const hal=(total/6236*604).toFixed(1);
+  document.getElementById('infoAyat').textContent='📖 '+total+' ayat ≈ '+hal+' hal mushaf';
+  return {totalAyat:total,halaman:parseFloat(hal)};
+}
 
-  function backupDownload() {
-    const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `zami-backup-${new Date().toISOString().split('T')[0]}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+function setMode(m){
+  modeMuro=m;
+  document.getElementById('muroSatu').classList.toggle('hidden',m!=='satu');
+  document.getElementById('muroRentang').classList.toggle('hidden',m==='satu');
+  document.getElementById('mSatu').classList.toggle('active',m==='satu');
+  document.getElementById('mRentang').classList.toggle('active',m!=='satu');
+  hitungAyat();
+}
 
-  function backupSalin() {
-    const json = JSON.stringify(getData());
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(json).then(() => alert('JSON sudah disalin ke clipboard!'));
-    } else {
-      document.getElementById('restoreText').value = json;
-      alert('Clipboard tidak tersedia, JSON ditempel ke kotak restore.');
+function switchTab(jenis){
+  currentTab=jenis;
+  const isD=jenis==='Diary', isB=jenis==='Baca Buku', isM=jenis==='Murojaah', isMu=jenis==='Mushaf';
+  document.getElementById('tabDiary').classList.toggle('active',isD);
+  document.getElementById('tabBaca').classList.toggle('active',isB);
+  document.getElementById('tabMuro').classList.toggle('active',isM);
+  document.getElementById('tabMushaf').classList.toggle('active',isMu);
+  document.getElementById('rekapDiary').classList.toggle('hidden',!isD);
+  document.getElementById('rekapBaca').classList.toggle('hidden',!isB);
+  document.getElementById('rekapMuro').classList.toggle('hidden',!isM);
+  document.getElementById('formDiary').classList.toggle('hidden',!isD);
+  document.getElementById('formBaca').classList.toggle('hidden',!isB);
+  document.getElementById('formMuro').classList.toggle('hidden',!isM);
+  document.getElementById('formMushaf').classList.toggle('hidden',!isMu);
+  document.getElementById('wrapTemuan').classList.toggle('hidden',isD||isMu);
+  document.getElementById('wrapFoto').classList.toggle('hidden',isMu);
+  document.getElementById('wrapCari').classList.toggle('hidden',!isD);
+  const btn=document.getElementById('btnSimpan');
+  btn.classList.remove('green','purple');
+  if(isD){btn.classList.add('green');btn.textContent='+ Simpan Diary';}
+  else if(isB){btn.textContent='+ Simpan Catatan Baca';}
+  else{btn.classList.add('purple');btn.textContent='+ Simpan Catatan Murojaah';hitungAyat();}
+  render();
+}
+
+function pilihFoto(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');const MAX=700;
+      let w=img.width,h=img.height;
+      if(w>h&&w>MAX){h=h*MAX/w;w=MAX;}else if(h>MAX){w=w*MAX/h;h=MAX;}
+      c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+      fotoData=c.toDataURL('image/jpeg',0.7);
+      document.getElementById('previewImg').src=fotoData;
+      document.getElementById('fotoPreview').style.display='block';
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function tambah(){
+  const tanggal=document.getElementById('tanggal').value;
+  if(currentTab==='Diary'){
+    const j=document.getElementById('diaryJudul').value.trim();
+    const i=document.getElementById('diaryIsi').value.trim();
+    const m=document.getElementById('diaryMood').value;
+    if(!j&&!i&&!fotoData)return alert('Isi judul atau isi diary!');
+    const data=getData();
+    data.unshift({id:Date.now(),jenis:'Diary',judul:j||'(Tanpa judul)',temuan:i,mood:m,tanggal,foto:fotoData});
+    setData(data);
+    document.getElementById('diaryJudul').value='';
+    document.getElementById('diaryIsi').value='';
+  }else if(currentTab==='Baca Buku'){
+    const j=document.getElementById('judulBaca').value.trim();
+    const a=parseInt(document.getElementById('halAwal').value)||0;
+    const b=parseInt(document.getElementById('halAkhir').value)||0;
+    const t=document.getElementById('temuan').value.trim();
+    if(!j&&!fotoData)return alert('Isi judul buku atau foto!');
+    if(b<a)return alert('Halaman akhir harus lebih besar!');
+    const data=getData();
+    data.unshift({id:Date.now(),jenis:'Baca Buku',judul:j||'(Tanpa judul)',halaman:b>a?(b-a+1):0,detailHal:a&&b?a+'-'+b:'-',temuan:t,tanggal,foto:fotoData});
+    setData(data);
+    document.getElementById('judulBaca').value='';
+    document.getElementById('halAwal').value='';
+    document.getElementById('halAkhir').value='';
+    document.getElementById('temuan').value='';
+  }else{
+    const hasil=hitungAyat();
+    const t=document.getElementById('temuan').value.trim();
+    let judul;
+    if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}
+    else{
+      const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);
+      judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];
     }
+    const data=getData();
+    data.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,
+      ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,tanggal,foto:fotoData});
+    setData(data);
+    document.getElementById('ulang').value=3;
+    document.getElementById('temuan').value='';
   }
+  fotoData=null;
+  document.getElementById('fotoPreview').style.display='none';
+  document.getElementById('inputFoto').value='';
+  document.getElementById('tanggal').value=new Date().toISOString().split('T')[0];
+  render();isiQuote();
+}
 
-  function restoreData(mode) {
-    const raw = document.getElementById('restoreText').value.trim();
-    if (!raw) return alert('Tempel JSON backup dulu!');
-    let arr;
-    try {
-      arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) throw new Error('not array');
-    } catch (e) {
-      return alert('JSON tidak valid!');
+function hapus(id){
+  if(!confirm('Hapus catatan ini?'))return;
+  setData(getData().filter(x=>x.id!==id));
+  render();
+}
+
+function hitungStreak(diary){
+  if(diary.length===0)return 0;
+  const hari=[...new Set(diary.map(x=>x.tanggal))].sort().reverse();
+  let streak=0,cur=new Date().toISOString().split('T')[0];
+  for(const h of hari){
+    if(h===cur){streak++;const d=new Date(cur);d.setDate(d.getDate()-1);cur=d.toISOString().split('T')[0];}
+    else if(h<cur)break;
+  }
+  return streak;
+}
+
+function renderRekap(data){
+  const diary=data.filter(x=>x.jenis==='Diary');
+  const baca=data.filter(x=>x.jenis==='Baca Buku');
+  const muro=data.filter(x=>x.jenis==='Murojaah');
+  document.getElementById('statDiary').textContent=diary.length;
+  document.getElementById('statHari').textContent=new Set(diary.map(x=>x.tanggal)).size;
+  document.getElementById('statStreak').textContent=hitungStreak(diary);
+  document.getElementById('statBaca').textContent=baca.reduce((s,x)=>s+(x.halaman||0),0);
+  document.getElementById('statSesiBaca').textContent=baca.length;
+  document.getElementById('statBuku').textContent=new Set(baca.map(x=>x.judul)).size;
+  document.getElementById('statAyat').textContent=muro.reduce((s,x)=>s+(x.ayat||0),0);
+  document.getElementById('statMuroHal').textContent=muro.reduce((s,x)=>s+(x.halaman||0),0).toFixed(1);
+  document.getElementById('statSesiMuro').textContent=muro.length;
+}
+
+function render(){
+  const data=getData();
+  renderRekap(data);
+  if(currentTab==='Mushaf'){
+    document.getElementById('list').innerHTML='';
+    return;
+  }
+  const listEl=document.getElementById('list');
+  let filtered=data.filter(x=>x.jenis===currentTab);
+  if(currentTab==='Diary'){
+    const kata=(document.getElementById('cari').value||'').toLowerCase();
+    if(kata)filtered=filtered.filter(x=>x.judul.toLowerCase().includes(kata)||(x.temuan||'').toLowerCase().includes(kata));
+  }
+  if(filtered.length===0){
+    listEl.innerHTML='<div class="empty">Belum ada catatan '+currentTab+'. Yuk mulai! ✨</div>';
+    return;
+  }
+  listEl.innerHTML=filtered.map(x=>{
+    if(x.jenis==='Diary'){
+      return '<div class="item diary"><span class="tag">📔 DIARY • '+x.tanggal+' '+x.mood+'</span><h3>'+x.judul+'</h3>'+
+        (x.temuan?'<p>'+x.temuan+'</p>':'')+
+        (x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+
+        '<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
     }
-    const current = getData();
-    let hasil;
-    if (mode === 'ganti') {
-      if (!confirm('GANTI semua data sekarang dengan backup? Tidak bisa dibatalkan.')) return;
-      hasil = arr;
-    } else {
-      const ids = new Set(current.map(x => x.id));
-      hasil = [...current, ...arr.filter(x => !ids.has(x.id))
+    if(x.jenis==='Baca Buku'){
+      return '<div class="item"><span class="tag">📖 BACA BUKU • '+x.tanggal+'</span><h3>'+x.judul+'</h3>'+
+        (x.halaman?'<span class="badge blue">📄 '+x.detailHal+' ('+x.halaman+' hal)</span>':'')+
+        (x.temuan?'<p>💡 '+x.temuan+'</p>':'')+
+        (x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+
+        '<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
+    }
+    return '<div class="item muro"><span class="tag">🕌 MUROJAAH • '+x.tanggal+'</span><h3>'+x.judul+'</h3>'+
+      (x.ayat?'<span class="badge">📖 '+x.ayat+' ayat</span>':'')+
+      (x.halaman?'<span class="badge">📄 '+x.halaman+' hal mushaf</span>':'')+
+      (x.ulang?'<span class="badge">🔁 '+x.ulang+'x</span>':'')+
+      (x.status?'<span class="badge">'+x.status+'</span>':'')+
+      (x.temuan?'<p>💡 '+x.temuan+'</p>':'')+
+      (x.foto?'<div class="fi"><img src="'+x.foto+'"></div>':'')+
+      '<div class="actions"><button class="del" onclick="hapus('+x.id+')">🗑️ Hapus</button></div></div>';
+  }).join('');
+}
+
+function getMushafParams(){
+  const s=parseInt(document.getElementById('mushafSurah').value)||0;
+  const ay=document.getElementById('mushafAyah').value.trim()||'1';
+  return {surah:s+1,ayah:ay};
+}
+
+function tampilQuranCom(){
+  const {surah,ayah}=getMushafParams();
+  const v=encodeURIComponent(surah+':'+ayah);
+  document.getElementById('embedBox').innerHTML='<iframe src="https://quran.com/embed/v1?verses='+v+'&mushaf=kfgqpc_v2" style="height:520px" allow="clipboard-write" frameborder="0"></iframe>';
+}
+
+function tampilTafsir(){
+  const {surah,ayah}=getMushafParams();
+  document.getElementById('embedBox').innerHTML='<iframe src="https://quranpedia.net/embed?surah='+surah+'&ayah='+ayah+'&type=tafsir&theme=dark" style="height:600px" frameborder="0" loading="lazy"></iframe>';
+}
+
+function bukaQuranTab(){
+  const {surah,ayah}=getMushafParams();
+  window.open('https://quran.com/'+surah+'/'+ayah,'_blank');
+}
+
+function bukaTafsirTab(){
+  const {surah,ayah}=getMushafParams();
+  window.open('https://quranpedia.net/tafsir/'+surah+'/'+ayah,'_blank');
+}
+
+isiDropdown();
+isiQuote();
+render();
+</script>
+</body>
+</html>
