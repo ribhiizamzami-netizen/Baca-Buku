@@ -86,9 +86,7 @@
   .m-close { background: rgba(127,29,29,.7); color: #fecaca; }
   .modal-box textarea { min-height: 110px; font-size: 11.5px; margin-top: 6px; }
   .backup-info { font-size: 12px; color: #94a3b8; margin-bottom: 8px; line-height: 1.5; }
-
-  /* MUSHAF */
-  .embed-box { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.25); background: #000; min-height: 300px; }
+  .embed-box { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.25); background: #000; min-height: 280px; }
   .embed-box iframe { width: 100%; border: 0; display: block; }
   .mushaf-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 </style>
@@ -129,7 +127,6 @@
   <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">📖 Mushaf</div>
 </div>
 
-<!-- REKAP -->
 <div id="rekapDiary">
   <div class="stats">
     <div class="stat"><div class="num green" id="statDiary">0</div><div class="lbl">📝 Tulisan</div></div>
@@ -153,7 +150,6 @@
   </div>
 </div>
 
-<!-- FORM -->
 <div class="card" id="mainCard">
   <div id="formDiary">
     <label>Judul Tulisan</label>
@@ -255,7 +251,6 @@
 <div class="section-title" id="judulRiwayat">📋 Riwayat</div>
 <div id="list"></div>
 
-<!-- MODAL BACKUP -->
 <div id="modalBackup" class="modal hidden">
   <div class="modal-box">
     <h2>💾 Backup & Restore</h2>
@@ -314,27 +309,44 @@
   function getData() { return JSON.parse(localStorage.getItem('zami_data') || '[]'); }
   function setData(d) { localStorage.setItem('zami_data', JSON.stringify(d)); }
 
-  // ===== BACKUP =====
   function bukaModalBackup() { document.getElementById('modalBackup').classList.remove('hidden'); }
   function tutupModalBackup() { document.getElementById('modalBackup').classList.add('hidden'); }
+
   function backupDownload() {
     const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = `zami-backup-${new Date().toISOString().split('T')[0]}.json`;
-    a.click(); URL.revokeObjectURL(url);
+    a.href = url;
+    a.download = `zami-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
+
   function backupSalin() {
     const json = JSON.stringify(getData());
-    if (navigator.clipboard) navigator.clipboard.writeText(json).then(() => alert('JSON disalin!'));
-    else { document.getElementById('restoreText').value = json; alert('Clipboard tak tersedia, JSON ditempel di kotak restore.'); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(json).then(() => alert('JSON sudah disalin ke clipboard!'));
+    } else {
+      document.getElementById('restoreText').value = json;
+      alert('Clipboard tidak tersedia, JSON ditempel ke kotak restore.');
+    }
   }
+
   function restoreData(mode) {
     const raw = document.getElementById('restoreText').value.trim();
     if (!raw) return alert('Tempel JSON backup dulu!');
     let arr;
-    try { arr = JSON.parse(raw); if (!Array.isArray(arr)) throw 0; } catch { return alert('JSON tidak valid!'); }
+    try {
+      arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) throw new Error('not array');
+    } catch (e) {
+      return alert('JSON tidak valid!');
+    }
     const current = getData();
     let hasil;
-    if (mode === 'ganti') { if (!confirm('GANTI semua data dengan backup?')) return; hasil = arr; }
-    else { const ids = new Set(current.map(x => x.id
+    if (mode === 'ganti') {
+      if (!confirm('GANTI semua data sekarang dengan backup? Tidak bisa dibatalkan.')) return;
+      hasil = arr;
+    } else {
+      const ids = new Set(current.map(x => x.id));
+      hasil = [...current, ...arr.filter(x => !ids.has(x.id))
