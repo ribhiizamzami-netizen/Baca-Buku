@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -56,8 +56,6 @@
   .empty { text-align: center; color: #64748b; font-size: 13.5px; padding: 24px 10px; }
   .hidden { display: none !important; }
   .section-title { font-size: 13px; font-weight: 700; color: #94a3b8; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
-
-  /* FOTO */
   .foto-preview { margin-top: 8px; border-radius: 12px; overflow: hidden; display: none; }
   .foto-preview img { width: 100%; display: block; }
   .foto-item { margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(148,163,184,.2); }
@@ -156,7 +154,6 @@
   function getData() { return JSON.parse(localStorage.getItem('jurnal_harian') || '[]'); }
   function setData(data) { localStorage.setItem('jurnal_harian', JSON.stringify(data)); }
 
-  // Kompres foto biar hemat memori
   function pilihFoto(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -218,7 +215,6 @@
     data.unshift(item);
     setData(data);
 
-    // Reset form foto
     document.getElementById('temuan').value = '';
     fotoData = null;
     document.getElementById('fotoPreview').style.display = 'none';
@@ -284,3 +280,4 @@
 </script>
 </body>
 </html>
+ 
