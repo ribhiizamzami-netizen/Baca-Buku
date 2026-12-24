@@ -17,7 +17,7 @@ body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f
 h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-io{padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;font-weight:800;font-size:12px;cursor:pointer}
 .tabs{display:flex;gap:3px;background:rgba(30,41,59,.65);padding:5px;border-radius:14px;margin-bottom:12px;overflow-x:auto}
-.tab{flex:1;min-width:60px;text-align:center;padding:8px 2px;border-radius:10px;font-size:10.5px;font-weight:700;color:#94a3b8;cursor:pointer}
+.tab{flex:1;min-width:58px;text-align:center;padding:8px 2px;border-radius:10px;font-size:10px;font-weight:700;color:#94a3b8;cursor:pointer}
 .tab.active{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
 .tab.diary.active{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .tab.muro.active{background:linear-gradient(135deg,#c084fc,#f472b6)}
@@ -25,7 +25,7 @@ h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855
 .tab.uang.active{background:linear-gradient(135deg,#22c55e,#facc15)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .stat{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:9px 6px;text-align:center}
-.num{font-size:17px;font-weight:800;color:#38bdf8}
+.num{font-size:16px;font-weight:800;color:#38bdf8}
 .num.green{color:#4ade80}.num.purple{color:#c084fc}.num.pink{color:#f472b6}.num.red{color:#f87171}.num.gold{color:#facc15}
 .lbl{font-size:9.5px;color:#94a3b8;margin-top:3px}
 .card{background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:15px;margin-bottom:16px}
@@ -245,7 +245,7 @@ textarea{min-height:70px;resize:vertical}
   <div class="saldo-box">
     <div class="lbl">💰 Saldo Sekarang</div>
     <div class="val" id="saldoSekarang">Rp 0</div>
-    <div class="sub" id="saldoSub">Pemasukan − Pengeluaran</div>
+    <div class="sub">Pemasukan − Pengeluaran</div>
   </div>
   <div class="stats">
     <div class="stat"><div class="num green" id="statMasuk">Rp 0</div><div class="lbl">📥 Pemasukan</div></div>
@@ -253,9 +253,9 @@ textarea{min-height:70px;resize:vertical}
     <div class="stat"><div class="num gold" id="statSisa">Rp 0</div><div class="lbl">💵 Sisa</div></div>
   </div>
   <div class="card">
-    <label>Pilih Bulan untuk Rekap</label>
+    <label>Rekap Bulanan</label>
     <input type="month" id="bulanRekap" onchange="renderUang()">
-    <div class="info" id="infoBulan">Total bulan ini</div>
+    <div class="info" id="infoBulan"></div>
   </div>
   <div class="card">
     <div class="sec" style="margin-top:0">➕ Tambah Transaksi</div>
@@ -382,7 +382,6 @@ function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
 function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
 function getProgress(){return JSON.parse(localStorage.getItem('zami_progress')||'{}');}
 function setProgress(p){localStorage.setItem('zami_progress',JSON.stringify(p));}
-
 function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
 
 function openBackup(){document.getElementById('modalBackup').classList.remove('hidden');}
@@ -509,11 +508,22 @@ async function renderLocalBooks(){
   </div>`;
  }).join('');
 }
+function dataUrlToBlob(dataUrl){
+ const arr=dataUrl.split(',');
+ const mime=arr[0].match(/:(.*?);/)[1];
+ const bstr=atob(arr[1]);
+ let n=bstr.length;
+ const u8=new Uint8Array(n);
+ while(n--)u8[n]=bstr.charCodeAt(n);
+ return new Blob([u8],{type:mime});
+}
 async function openLocalReader(id,judul,page){
  const books=await getAllLocalBooks();
  const book=books.find(b=>b.id===id);
  if(!book)return alert('Buku tidak ditemukan');
- currentReader={url:book.dataUrl,page:page||1,bookId:id,title:judul,isLocal:true};
+ const blob=dataUrlToBlob(book.dataUrl);
+ const blobUrl=URL.createObjectURL(blob);
+ currentReader={url:blobUrl,page:page||1,bookId:id,title:judul,isLocal:true};
  openReaderModal();
 }
 function openReader(bookId,title,page){
@@ -536,6 +546,9 @@ function closeReader(){
  document.getElementById('readerModal').classList.add('hidden');
  document.getElementById('readerIframe').src='';
  document.body.style.overflow='';
+ if(currentReader.isLocal&&currentReader.url&&currentReader.url.startsWith('blob:')){
+  URL.revokeObjectURL(currentReader.url);
+ }
  const prog=getProgress();
  if(currentReader.bookId){prog[currentReader.bookId]={page:currentReader.page};setProgress(prog);}
  renderDriveGrid();renderLocalBooks();
@@ -707,16 +720,23 @@ function renderUang(){
  const totalMasuk=uang.filter(x=>x.jenis==='Pemasukan').reduce((s,x)=>s+(x.uang||0),0);
  const totalKeluar=uang.filter(x=>x.jenis==='Pengeluaran').reduce((s,x)=>s+(x.uang||0),0);
  const saldo=totalMasuk-totalKeluar;
- document.getElementById('saldoSekarang').textContent=formatRp(saldo);
- document.getElementById('statMasuk').textContent=formatRp(totalMasuk);
- document.getElementById('statKeluar').textContent=formatRp(totalKeluar);
- document.getElementById('statSisa').textContent=formatRp(saldo);
 
- const bulan=document.getElementById('bulanRekap').value;
- if(bulan){
-  const bMasuk=uang.filter(x=>x.tanggal.startsWith(bulan)&&x.jenis==='Pemasukan').reduce((s,x)=>s+(x.uang||0),0);
-  const bKeluar=uang.filter(x=>x.tanggal.startsWith(bulan)&&x.jenis==='Pengeluaran').reduce((s,x)=>s+(x.uang||0),0);
-  document.getElementById('infoBulan').innerHTML='📅 Bulan '+bulan+' → Masuk: <b style="color:#4ade80">'+formatRp(bMasuk)+'</b> | Keluar: <b style="color:#f87171">'+formatRp(bKeluar)+'</b> | Sisa: <b style="color:#facc15">'+formatRp(bMasuk-bKeluar)+'</b>';
+ const saldoEl=document.getElementById('saldoSekarang');
+ if(saldoEl)saldoEl.textContent=formatRp(saldo);
+ const masukEl=document.getElementById('statMasuk');
+ if(masukEl)masukEl.textContent=formatRp(totalMasuk);
+ const keluarEl=document.getElementById('statKeluar');
+ if(keluarEl)keluarEl.textContent=formatRp(totalKeluar);
+ const sisaEl=document.getElementById('statSisa');
+ if(sisaEl)sisaEl.textContent=formatRp(saldo);
+
+ const bulanEl=document.getElementById('bulanRekap');
+ if(bulanEl&&bulanEl.value){
+  const b=bulanEl.value;
+  const bMasuk=uang.filter(x=>(x.tanggal||'').startsWith(b)&&x.jenis==='Pemasukan').reduce((s,x)=>s+(x.uang||0),0);
+  const bKeluar=uang.filter(x=>(x.tanggal||'').startsWith(b)&&x.jenis==='Pengeluaran').reduce((s,x)=>s+(x.uang||0),0);
+  const infoEl=document.getElementById('infoBulan');
+  if(infoEl)infoEl.innerHTML='📅 Bulan '+b+' → Masuk: <b style="color:#4ade80">'+formatRp(bMasuk)+'</b> | Keluar: <b style="color:#f87171">'+formatRp(bKeluar)+'</b> | Sisa: <b style="color:#facc15">'+formatRp(bMasuk-bKeluar)+'</b>';
  }
 }
 
@@ -725,16 +745,36 @@ function renderRiwayat(){
  renderStats(data);
  renderUang();
  const listEl=document.getElementById('list');
+ if(!listEl)return;
+
  if(currentTab==='Mushaf'||currentTab==='Library'){
-  listEl.innerHTML=data.filter(x=>x.jenis==='Baca Buku').map(x=>`
+  const baca=data.filter(x=>x.jenis==='Baca Buku');
+  listEl.innerHTML=baca.length?baca.map(x=>`
    <div class="item"><span class="tag">📖 BACA BUKU • ${x.tanggal}</span>
     <h3>${x.judul}</h3>
     ${x.halaman?`<span class="badge blue">📄 ${x.detailHal} (${x.halaman} hal)</span>`:''}
     ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
     ${x.foto?`<div class="fi"><img src="${x.foto}"></div>`:''}
-    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`).join('');
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada catatan baca.</div>';
   return;
  }
+
+ if(currentTab==='Uang'){
+  const kata=(document.getElementById('cari').value||'').toLowerCase();
+  let filtered=data.filter(x=>x.jenis==='Pemasukan'||x.jenis==='Pengeluaran');
+  if(kata)filtered=filtered.filter(x=>x.judul.toLowerCase().includes(kata)||(x.kategori||'').toLowerCase().includes(kata));
+  listEl.innerHTML=filtered.length?filtered.map(x=>{
+   const masuk=x.jenis==='Pemasukan';
+   return `<div class="item ${masuk?'masuk':'keluar'}">
+    <span class="tag">${masuk?'📥 PEMASUKAN':'📤 PENGELUARAN'} • ${x.tanggal}</span>
+    <h3>${x.judul}</h3>
+    <span class="badge ${masuk?'green':'red'}">${masuk?'+':'-'} ${formatRp(x.uang)}</span>
+    <span class="badge">${x.kategori||'📦 Lainnya'}</span>
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+  }).join(''):'<div class="empty">Belum ada transaksi.</div>';
+  return;
+ }
+
  let filtered=data.filter(x=>x.jenis===currentTab);
  const kata=(document.getElementById('cari').value||'').toLowerCase();
  if(kata)filtered=filtered.filter(x=>x.judul.toLowerCase().includes(kata)||(x.temuan||'').toLowerCase().includes(kata));
@@ -745,25 +785,13 @@ function renderRiwayat(){
     ${x.temuan?`<p>${x.temuan}</p>`:''}
     <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
   }
-  if(x.jenis==='Murojaah'){
-   return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
-    ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
-    ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
-    ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
-    ${x.status?`<span class="badge">${x.status}</span>`:''}
-    ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
-    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
-  }
-  if(x.jenis==='Pemasukan'||x.jenis==='Pengeluaran'){
-   const cls=x.jenis==='Pemasukan'?'masuk':'keluar';
-   const sign=x.jenis==='Pemasukan'?'+':'-';
-   return `<div class="item ${cls}"><span class="tag">${x.jenis==='Pemasukan'?'📥 PEMASUKAN':'📤 PENGELUARAN'} • ${x.tanggal}</span>
-    <h3>${x.judul}</h3>
-    <span class="badge ${x.jenis==='Pemasukan'?'green':'red'}">${sign} ${formatRp(x.uang)}</span>
-    <span class="badge">${x.kategori||'📦 Lainnya'}</span>
-    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
-  }
-  return '';
+  return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
+   ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
+   ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
+   ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
+   ${x.status?`<span class="badge">${x.status}</span>`:''}
+   ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
+   <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
  }).join('');
 }
 
