@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zami — Perpustakaan & Jurnal</title>
+<title>Zami — Perpustakaan, Jurnal & Keuangan</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f172a 45%,#020617 100%);color:#e2e8f0;padding:14px 12px 40px;overflow-x:hidden}
@@ -16,16 +16,17 @@ body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#1e1b4b 0%,#0f
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-io{padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;font-weight:800;font-size:12px;cursor:pointer}
-.tabs{display:flex;gap:4px;background:rgba(30,41,59,.65);padding:5px;border-radius:14px;margin-bottom:12px}
-.tab{flex:1;text-align:center;padding:9px 2px;border-radius:10px;font-size:11.5px;font-weight:700;color:#94a3b8;cursor:pointer}
+.tabs{display:flex;gap:3px;background:rgba(30,41,59,.65);padding:5px;border-radius:14px;margin-bottom:12px;overflow-x:auto}
+.tab{flex:1;min-width:60px;text-align:center;padding:8px 2px;border-radius:10px;font-size:10.5px;font-weight:700;color:#94a3b8;cursor:pointer}
 .tab.active{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
 .tab.diary.active{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .tab.muro.active{background:linear-gradient(135deg,#c084fc,#f472b6)}
 .tab.mushaf.active{background:linear-gradient(135deg,#facc15,#38bdf8)}
+.tab.uang.active{background:linear-gradient(135deg,#22c55e,#facc15)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .stat{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:9px 6px;text-align:center}
-.num{font-size:18px;font-weight:800;color:#38bdf8}
-.num.green{color:#4ade80}.num.purple{color:#c084fc}.num.pink{color:#f472b6}
+.num{font-size:17px;font-weight:800;color:#38bdf8}
+.num.green{color:#4ade80}.num.purple{color:#c084fc}.num.pink{color:#f472b6}.num.red{color:#f87171}.num.gold{color:#facc15}
 .lbl{font-size:9.5px;color:#94a3b8;margin-top:3px}
 .card{background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:15px;margin-bottom:16px}
 label{display:block;font-size:12px;color:#94a3b8;margin:10px 0 5px;font-weight:600}
@@ -36,16 +37,22 @@ textarea{min-height:70px;resize:vertical}
 .btn-main.green{background:linear-gradient(135deg,#4ade80,#38bdf8)}
 .btn-main.purple{background:linear-gradient(135deg,#c084fc,#f472b6)}
 .btn-main.gold{background:linear-gradient(135deg,#facc15,#38bdf8)}
+.btn-main.red{background:linear-gradient(135deg,#f87171,#fb923c);color:#0b1120}
 .item{position:relative;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:13px;margin-bottom:10px}
 .item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#38bdf8,#6366f1);border-radius:16px 0 0 16px}
 .item.diary::before{background:linear-gradient(#4ade80,#38bdf8)}
 .item.muro::before{background:linear-gradient(#c084fc,#f472b6)}
+.item.masuk::before{background:linear-gradient(#4ade80,#22c55e)}
+.item.keluar::before{background:linear-gradient(#f87171,#fb923c)}
 .item h3{font-size:15px;margin:5px 0}
 .item p{font-size:13px;color:#cbd5e1;margin:4px 0;white-space:pre-wrap}
 .tag{font-size:11px;font-weight:800;color:#38bdf8}
 .item.diary .tag{color:#4ade80}.item.muro .tag{color:#e879f9}
+.item.masuk .tag{color:#4ade80}.item.keluar .tag{color:#fb923c}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin:2px 4px 2px 0;background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.35)}
 .badge.blue{background:rgba(56,189,248,.18);color:#7dd3fc}
+.badge.green{background:rgba(74,222,128,.18);color:#86efac}
+.badge.red{background:rgba(248,113,113,.18);color:#fca5a5}
 .actions{display:flex;gap:8px;margin-top:10px}
 .actions button{flex:1;padding:9px;border:none;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;background:rgba(51,65,85,.9);color:#e2e8f0}
 .actions .del{background:rgba(127,29,29,.75);color:#fecaca}
@@ -59,6 +66,7 @@ textarea{min-height:70px;resize:vertical}
 .mode{display:flex;gap:6px;margin-bottom:6px}
 .mode button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.8);color:#94a3b8;font-weight:700;font-size:12px;cursor:pointer}
 .mode button.active{background:linear-gradient(135deg,#c084fc,#f472b6);color:#0b1120;border-color:transparent}
+.mode.uang button.active{background:linear-gradient(135deg,#4ade80,#22c55e);color:#0b1120}
 .info{margin-top:8px;padding:10px;border-radius:10px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);font-size:12px;color:#d8b4fe;text-align:center;font-weight:600}
 .embed{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:#000;min-height:260px}
 .embed iframe{width:100%;border:0;display:block}
@@ -74,11 +82,10 @@ textarea{min-height:70px;resize:vertical}
 .lib-drive{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#0b1120}
 .lib-upload{background:linear-gradient(135deg,#facc15,#4ade80);color:#0b1120}
 .book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.book-card{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden;transition:.2s;cursor:pointer}
-.book-card:active{transform:scale(.97)}
+.book-card{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.2);border-radius:14px;overflow:hidden;cursor:pointer}
 .book-cover{width:100%;height:150px;object-fit:cover;background:linear-gradient(135deg,#1e293b,#334155);display:flex;align-items:center;justify-content:center;font-size:40px}
 .book-info{padding:10px}
-.book-info h4{font-size:12.5px;font-weight:700;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book-info h4{font-size:12.5px;font-weight:700;line-height:1.3;margin-bottom:4px}
 .book-info .src{font-size:10px;color:#94a3b8}
 .progress-bar{height:4px;background:rgba(148,163,184,.2);border-radius:99px;margin-top:6px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:99px}
@@ -95,6 +102,10 @@ textarea{min-height:70px;resize:vertical}
 .reader-nav button{flex:1;padding:10px;border:none;border-radius:9px;background:rgba(51,65,85,.9);color:#e2e8f0;font-weight:700;font-size:13px;cursor:pointer}
 .reader-nav .jump{display:flex;align-items:center;gap:6px}
 .reader-nav input{width:70px;text-align:center;padding:8px;font-size:13px}
+.saldo-box{background:linear-gradient(135deg,rgba(34,197,94,.2),rgba(56,189,248,.15));border:1px solid rgba(34,197,94,.4);border-radius:18px;padding:16px;text-align:center;margin-bottom:14px}
+.saldo-box .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#86efac;margin-bottom:6px}
+.saldo-box .val{font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(34,197,94,.5)}
+.saldo-box .sub{font-size:11px;color:#94a3b8;margin-top:4px}
 </style>
 </head>
 <body>
@@ -118,6 +129,7 @@ textarea{min-height:70px;resize:vertical}
   <div class="tab diary" id="tabDiary" onclick="switchTab('Diary')">📔 Diary</div>
   <div class="tab muro" id="tabMuro" onclick="switchTab('Murojaah')">🕌 Murojaah</div>
   <div class="tab mushaf" id="tabMushaf" onclick="switchTab('Mushaf')">📖 Mushaf</div>
+  <div class="tab uang" id="tabUang" onclick="switchTab('Uang')">💰 Uang</div>
 </div>
 
 <div id="viewLibrary">
@@ -229,6 +241,45 @@ textarea{min-height:70px;resize:vertical}
   </div>
 </div>
 
+<div id="viewUang" class="hidden">
+  <div class="saldo-box">
+    <div class="lbl">💰 Saldo Sekarang</div>
+    <div class="val" id="saldoSekarang">Rp 0</div>
+    <div class="sub" id="saldoSub">Pemasukan − Pengeluaran</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num green" id="statMasuk">Rp 0</div><div class="lbl">📥 Pemasukan</div></div>
+    <div class="stat"><div class="num red" id="statKeluar">Rp 0</div><div class="lbl">📤 Pengeluaran</div></div>
+    <div class="stat"><div class="num gold" id="statSisa">Rp 0</div><div class="lbl">💵 Sisa</div></div>
+  </div>
+  <div class="card">
+    <label>Pilih Bulan untuk Rekap</label>
+    <input type="month" id="bulanRekap" onchange="renderUang()">
+    <div class="info" id="infoBulan">Total bulan ini</div>
+  </div>
+  <div class="card">
+    <div class="sec" style="margin-top:0">➕ Tambah Transaksi</div>
+    <label>Jenis</label>
+    <div class="mode uang">
+      <button id="uMasuk" class="active" onclick="setJenisUang('masuk')">📥 Pemasukan</button>
+      <button id="uKeluar" onclick="setJenisUang('keluar')">📤 Pengeluaran</button>
+    </div>
+    <label>Keterangan</label>
+    <input id="uangKet" placeholder="Gaji, makan siang, bensin...">
+    <label>Nominal (Rp)</label>
+    <input id="uangJumlah" type="number" min="1" placeholder="50000">
+    <label>Kategori</label>
+    <select id="uangKategori">
+      <option>💼 Gaji</option><option>🎁 Bonus</option><option>💸 Jualan</option><option>🏦 Tabungan</option>
+      <option>🍜 Makan</option><option>🚗 Transport</option><option>🛒 Belanja</option><option>🏠 Rumah</option>
+      <option>📚 Pendidikan</option><option>🎮 Hiburan</option><option>🕌 Sedekah</option><option>📦 Lainnya</option>
+    </select>
+    <label>Tanggal</label>
+    <input type="date" id="uangTanggal">
+    <button class="btn-main green" onclick="tambahUang()">+ Simpan Transaksi</button>
+  </div>
+</div>
+
 <div id="wrapCari">
   <div class="sec">🔍 Cari</div>
   <input id="cari" placeholder="Cari judul atau isi..." oninput="renderRiwayat()">
@@ -270,7 +321,7 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6Uiq3nt8w8w82uXtIQP-NUnfjVaJko4mnm48kins0jXEU_reqY86pg7IKUxNNA50/exec";
+const SCRIPT_URL = "ISI_URL_EXEC_KAMU";
 
 const SURAH=[
 ["Al-Fatihah",7],["Al-Baqarah",286],["Ali 'Imran",200],["An-Nisa",176],["Al-Ma'idah",120],
@@ -298,23 +349,23 @@ const SURAH=[
 ["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
 ];
 
-let currentTab='Library', fotoData=null, modeMuro='satu';
+let currentTab='Library', fotoData=null, modeMuro='satu', jenisUang='masuk';
 let currentReader={url:'',page:1,bookId:null,title:'',isLocal:false};
 let driveBooks=[];
 
 document.getElementById('tanggalBaca').value=new Date().toISOString().split('T')[0];
 document.getElementById('tanggalDiary').value=new Date().toISOString().split('T')[0];
 document.getElementById('tanggalMuro').value=new Date().toISOString().split('T')[0];
+document.getElementById('uangTanggal').value=new Date().toISOString().split('T')[0];
+document.getElementById('bulanRekap').value=new Date().toISOString().slice(0,7);
 
-// ===== SPLASH + VIDEO + SUARA =====
 function skipSplash(){const s=document.getElementById('splash');if(s)s.classList.add('hide');}
 setTimeout(skipSplash,8000);
 
 const vid=document.getElementById('openingVideo');
 if(vid){
   vid.muted=true;
-  const tryPlay=()=>{vid.play().catch(()=>{});};
-  tryPlay();
+  vid.play().catch(()=>{});
   vid.addEventListener('ended',skipSplash);
   document.getElementById('splash').addEventListener('click',(e)=>{
     if(e.target.id!=='btnSuara')skipSplash();
@@ -331,6 +382,8 @@ function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
 function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
 function getProgress(){return JSON.parse(localStorage.getItem('zami_progress')||'{}');}
 function setProgress(p){localStorage.setItem('zami_progress',JSON.stringify(p));}
+
+function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
 
 function openBackup(){document.getElementById('modalBackup').classList.remove('hidden');}
 function closeBackup(){document.getElementById('modalBackup').classList.add('hidden');}
@@ -418,16 +471,14 @@ function openLocalDB(){
   req.onerror=e=>reject(e);
  });
 }
-function closeReader(){
- document.getElementById('readerModal').classList.add('hidden');
- document.getElementById('readerIframe').src='';
- document.body.style.overflow='';
- if(currentReader.isLocal&&currentReader.url&&currentReader.url.startsWith('blob:')){
-  URL.revokeObjectURL(currentReader.url);
- }
- const prog=getProgress();
- if(currentReader.bookId){prog[currentReader.bookId]={page:currentReader.page};setProgress(prog);}
- renderDriveGrid();renderLocalBooks();
+async function saveLocalBook(id,judul,dataUrl){
+ const db=await openLocalDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('books','readwrite');
+  tx.objectStore('books').put({id,judul,dataUrl});
+  tx.oncomplete=()=>resolve();
+  tx.onerror=e=>reject(e);
+ });
 }
 async function getAllLocalBooks(){
  const db=await openLocalDB();
@@ -478,11 +529,8 @@ function openReaderModal(){
 }
 function updateReaderIframe(){
  const iframe=document.getElementById('readerIframe');
- if(currentReader.isLocal){
-  iframe.src=currentReader.url+'#page='+currentReader.page;
- }else{
-  iframe.src='https://drive.google.com/file/d/'+currentReader.bookId+'/preview#page='+currentReader.page;
- }
+ if(currentReader.isLocal)iframe.src=currentReader.url+'#page='+currentReader.page;
+ else iframe.src='https://drive.google.com/file/d/'+currentReader.bookId+'/preview#page='+currentReader.page;
 }
 function closeReader(){
  document.getElementById('readerModal').classList.add('hidden');
@@ -498,15 +546,17 @@ function jumpToPage(){currentReader.page=parseInt(document.getElementById('jumpP
 
 function switchTab(jenis){
  currentTab=jenis;
- const isL=jenis==='Library',isD=jenis==='Diary',isM=jenis==='Murojaah',isMu=jenis==='Mushaf';
+ const isL=jenis==='Library',isD=jenis==='Diary',isM=jenis==='Murojaah',isMu=jenis==='Mushaf',isU=jenis==='Uang';
  document.getElementById('tabLib').classList.toggle('active',isL);
  document.getElementById('tabDiary').classList.toggle('active',isD);
  document.getElementById('tabMuro').classList.toggle('active',isM);
  document.getElementById('tabMushaf').classList.toggle('active',isMu);
+ document.getElementById('tabUang').classList.toggle('active',isU);
  document.getElementById('viewLibrary').classList.toggle('hidden',!isL);
  document.getElementById('viewDiary').classList.toggle('hidden',!isD);
  document.getElementById('viewMuro').classList.toggle('hidden',!isM);
  document.getElementById('viewMushaf').classList.toggle('hidden',!isMu);
+ document.getElementById('viewUang').classList.toggle('hidden',!isU);
  renderRiwayat();
 }
 
@@ -535,6 +585,11 @@ function setMode(m){
  document.getElementById('mSatu').classList.toggle('active',m==='satu');
  document.getElementById('mRentang').classList.toggle('active',m!=='satu');
  hitungAyat();
+}
+function setJenisUang(j){
+ jenisUang=j;
+ document.getElementById('uMasuk').classList.toggle('active',j==='masuk');
+ document.getElementById('uKeluar').classList.toggle('active',j==='keluar');
 }
 
 function pilihFoto(ev){
@@ -607,6 +662,20 @@ function tambahMuro(){
  document.getElementById('ulang').value=3;
  renderAll();
 }
+function tambahUang(){
+ const ket=document.getElementById('uangKet').value.trim();
+ const jml=parseInt(document.getElementById('uangJumlah').value)||0;
+ const kat=document.getElementById('uangKategori').value;
+ const tgl=document.getElementById('uangTanggal').value;
+ if(!ket)return alert('Isi keterangan!');
+ if(jml<=0)return alert('Nominal harus lebih dari 0!');
+ const data=getData();
+ data.unshift({id:Date.now(),jenis:jenisUang==='masuk'?'Pemasukan':'Pengeluaran',judul:ket,uang:jml,kategori:kat,tanggal:tgl});
+ setData(data);
+ document.getElementById('uangKet').value='';
+ document.getElementById('uangJumlah').value='';
+ renderAll();
+}
 
 function hapus(id){if(!confirm('Hapus catatan ini?'))return;setData(getData().filter(x=>x.id!==id));renderAll();}
 
@@ -632,9 +701,29 @@ function renderStats(data){
  document.getElementById('statSesiMuro').textContent=muro.length;
 }
 
+function renderUang(){
+ const data=getData();
+ const uang=data.filter(x=>x.jenis==='Pemasukan'||x.jenis==='Pengeluaran');
+ const totalMasuk=uang.filter(x=>x.jenis==='Pemasukan').reduce((s,x)=>s+(x.uang||0),0);
+ const totalKeluar=uang.filter(x=>x.jenis==='Pengeluaran').reduce((s,x)=>s+(x.uang||0),0);
+ const saldo=totalMasuk-totalKeluar;
+ document.getElementById('saldoSekarang').textContent=formatRp(saldo);
+ document.getElementById('statMasuk').textContent=formatRp(totalMasuk);
+ document.getElementById('statKeluar').textContent=formatRp(totalKeluar);
+ document.getElementById('statSisa').textContent=formatRp(saldo);
+
+ const bulan=document.getElementById('bulanRekap').value;
+ if(bulan){
+  const bMasuk=uang.filter(x=>x.tanggal.startsWith(bulan)&&x.jenis==='Pemasukan').reduce((s,x)=>s+(x.uang||0),0);
+  const bKeluar=uang.filter(x=>x.tanggal.startsWith(bulan)&&x.jenis==='Pengeluaran').reduce((s,x)=>s+(x.uang||0),0);
+  document.getElementById('infoBulan').innerHTML='📅 Bulan '+bulan+' → Masuk: <b style="color:#4ade80">'+formatRp(bMasuk)+'</b> | Keluar: <b style="color:#f87171">'+formatRp(bKeluar)+'</b> | Sisa: <b style="color:#facc15">'+formatRp(bMasuk-bKeluar)+'</b>';
+ }
+}
+
 function renderRiwayat(){
  const data=getData();
  renderStats(data);
+ renderUang();
  const listEl=document.getElementById('list');
  if(currentTab==='Mushaf'||currentTab==='Library'){
   listEl.innerHTML=data.filter(x=>x.jenis==='Baca Buku').map(x=>`
@@ -656,13 +745,25 @@ function renderRiwayat(){
     ${x.temuan?`<p>${x.temuan}</p>`:''}
     <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
   }
-  return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
-   ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
-   ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
-   ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
-   ${x.status?`<span class="badge">${x.status}</span>`:''}
-   ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
-   <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+  if(x.jenis==='Murojaah'){
+   return `<div class="item muro"><span class="tag">🕌 MUROJAAH • ${x.tanggal}</span><h3>${x.judul}</h3>
+    ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
+    ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
+    ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
+    ${x.status?`<span class="badge">${x.status}</span>`:''}
+    ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+  }
+  if(x.jenis==='Pemasukan'||x.jenis==='Pengeluaran'){
+   const cls=x.jenis==='Pemasukan'?'masuk':'keluar';
+   const sign=x.jenis==='Pemasukan'?'+':'-';
+   return `<div class="item ${cls}"><span class="tag">${x.jenis==='Pemasukan'?'📥 PEMASUKAN':'📤 PENGELUARAN'} • ${x.tanggal}</span>
+    <h3>${x.judul}</h3>
+    <span class="badge ${x.jenis==='Pemasukan'?'green':'red'}">${sign} ${formatRp(x.uang)}</span>
+    <span class="badge">${x.kategori||'📦 Lainnya'}</span>
+    <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div></div>`;
+  }
+  return '';
  }).join('');
 }
 
