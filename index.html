@@ -181,16 +181,27 @@ textarea{min-height:70px;resize:vertical}
 </div>
 
 <div id="viewMuro" class="hidden">
+  <div class="total-box">
+    <div class="lbl">🕌 Total Ayat Bulan Ini</div>
+    <div class="val" id="muroAyatBulan">0</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:4px" id="muroHalBulan">≈ 0 halaman mushaf</div>
+  </div>
   <div class="stats">
-    <div class="stat"><div class="num purple" id="statAyat">0</div><div class="lbl">🕌 Ayat</div></div>
-    <div class="stat"><div class="num pink" id="statMuroHal">0</div><div class="lbl">📄 Hal. Mushaf</div></div>
-    <div class="stat"><div class="num green" id="statSesiMuro">0</div><div class="lbl">🗂️ Sesi</div></div>
+    <div class="stat"><div class="num purple" id="muroSesiBulan">0</div><div class="lbl">🗂️ Sesi Bulan Ini</div></div>
+    <div class="stat"><div class="num pink" id="muroHalTotal">0</div><div class="lbl">📄 Hal. Mushaf (Bulan)</div></div>
+    <div class="stat"><div class="num green" id="muroAyatTotal">0</div><div class="lbl">📖 Ayat (Bulan)</div></div>
+  </div>
+  <div class="card">
+    <label>Rekap Bulan Murojaah</label>
+    <input type="month" id="bulanMuro" onchange="renderMuroBulan()">
   </div>
   <div class="card">
     <label>Mode Surah</label>
     <div class="mode">
       <button id="mSatu" class="active" onclick="setMode('satu')">Satu Surah</button>
       <button id="mRentang" onclick="setMode('rentang')">Rentang</button>
+      <button id="mJuz" onclick="setMode('juz')">Per Juz</button>
+      <button id="mRentangJuz" onclick="setMode('rentangJuz')">Rentang Juz</button>
     </div>
     <div id="muroSatu">
       <label>Pilih Surah</label>
@@ -200,6 +211,16 @@ textarea{min-height:70px;resize:vertical}
       <div class="row">
         <div><label>Dari</label><select id="surahAwal" onchange="hitungAyat()"></select></div>
         <div><label>Sampai</label><select id="surahAkhir" onchange="hitungAyat()"></select></div>
+      </div>
+    </div>
+    <div id="muroJuz" class="hidden">
+      <label>Pilih Juz</label>
+      <select id="juzSatu" onchange="hitungAyat()"></select>
+    </div>
+    <div id="muroRentangJuz" class="hidden">
+      <div class="row">
+        <div><label>Dari Juz</label><select id="juzAwal" onchange="hitungAyat()"></select></div>
+        <div><label>Sampai Juz</label><select id="juzAkhir" onchange="hitungAyat()"></select></div>
       </div>
     </div>
     <div class="info" id="infoAyat"></div>
@@ -217,6 +238,8 @@ textarea{min-height:70px;resize:vertical}
     <input type="date" id="tanggalMuro">
     <button class="btn-main purple" onclick="tambahMuro()">+ Simpan Murojaah</button>
   </div>
+  <div class="sec">📋 Riwayat Murojaah Bulan Ini</div>
+  <div id="tabelMuroBulan"></div>
 </div>
 
 <div id="viewMushaf" class="hidden">
@@ -361,6 +384,9 @@ const SURAH=[
 ["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]
 ];
 
+const JUZ_AYAT=[148,111,124,131,124,110,149,142,159,127,151,170,154,227,185,269,190,204,215,190,180,184,199,215,195,206,177,151,171,147];
+const HAL_PER_JUZ=20;
+
 let currentTab='Library', fotoData=null, modeMuro='satu';
 let currentReader={url:'',page:1,bookId:null,title:'',isLocal:false};
 let driveBooks=[];
@@ -370,6 +396,7 @@ document.getElementById('tanggalDiary').value=new Date().toISOString().split('T'
 document.getElementById('tanggalMuro').value=new Date().toISOString().split('T')[0];
 document.getElementById('uangTanggal').value=new Date().toISOString().split('T')[0];
 document.getElementById('bulanRekap').value=new Date().toISOString().slice(0,7);
+document.getElementById('bulanMuro').value=new Date().toISOString().slice(0,7);
 
 function skipSplash(){const s=document.getElementById('splash');if(s)s.classList.add('hide');}
 setTimeout(skipSplash,8000);
@@ -622,6 +649,7 @@ function switchTab(jenis){
  document.getElementById('viewMushaf').classList.toggle('hidden',!isMu);
  document.getElementById('viewUang').classList.toggle('hidden',!isU);
  renderRiwayat();
+ if(currentTab==='Murojaah') renderMuroBulan();
 }
 
 function isiDropdown(){
@@ -631,23 +659,50 @@ function isiDropdown(){
  document.getElementById('surahAkhir').innerHTML=opt;
  document.getElementById('surahAkhir').value=3;
  document.getElementById('mushafSurah').innerHTML=opt;
+ const juzOpt=JUZ_AYAT.map((a,i)=>'<option value="'+i+'">Juz '+(i+1)+' ('+a+' ayat)</option>').join('');
+ document.getElementById('juzSatu').innerHTML=juzOpt;
+ document.getElementById('juzAwal').innerHTML=juzOpt;
+ document.getElementById('juzAkhir').innerHTML=juzOpt;
+ document.getElementById('juzAkhir').value=3;
  hitungAyat();
 }
+
 function hitungAyat(){
- let total=0;
- if(modeMuro==='satu'){total=SURAH[parseInt(document.getElementById('surahSatu').value)||0][1];}
- else{const a=parseInt(document.getElementById('surahAwal').value)||0,b=parseInt(document.getElementById('surahAkhir').value)||0;
-  for(let i=Math.min(a,b);i<=Math.max(a,b);i++)total+=SURAH[i][1];}
- const hal=(total/6236*604).toFixed(1);
- document.getElementById('infoAyat').textContent='📖 '+total+' ayat ≈ '+hal+' hal mushaf';
- return{totalAyat:total,halaman:parseFloat(hal)};
+ let totalAyat=0, totalHal=0;
+ if(modeMuro==='satu'){
+  totalAyat=SURAH[parseInt(document.getElementById('surahSatu').value)||0][1];
+  totalHal=parseFloat((totalAyat/6236*604).toFixed(1));
+ } else if(modeMuro==='rentang'){
+  const a=parseInt(document.getElementById('surahAwal').value)||0,b=parseInt(document.getElementById('surahAkhir').value)||0;
+  for(let i=Math.min(a,b);i<=Math.max(a,b);i++)totalAyat+=SURAH[i][1];
+  totalHal=parseFloat((totalAyat/6236*604).toFixed(1));
+ } else if(modeMuro==='juz'){
+  const j=parseInt(document.getElementById('juzSatu').value)||0;
+  totalAyat=JUZ_AYAT[j];
+  totalHal=HAL_PER_JUZ;
+ } else {
+  const a=parseInt(document.getElementById('juzAwal').value)||0,b=parseInt(document.getElementById('juzAkhir').value)||0;
+  const min=Math.min(a,b), max=Math.max(a,b);
+  for(let i=min;i<=max;i++)totalAyat+=JUZ_AYAT[i];
+  totalHal=(max-min+1)*HAL_PER_JUZ;
+ }
+ document.getElementById('infoAyat').textContent='📖 '+totalAyat+' ayat ≈ '+totalHal+' hal mushaf';
+ return{totalAyat,halaman:totalHal};
 }
+
 function setMode(m){
  modeMuro=m;
+ ['muroSatu','muroRentang','muroJuz','muroRentangJuz'].forEach(id=>{
+  const el=document.getElementById(id); if(el)el.classList.toggle('hidden',true);
+ });
  document.getElementById('muroSatu').classList.toggle('hidden',m!=='satu');
- document.getElementById('muroRentang').classList.toggle('hidden',m==='satu');
+ document.getElementById('muroRentang').classList.toggle('hidden',m!=='rentang');
+ document.getElementById('muroJuz').classList.toggle('hidden',m!=='juz');
+ document.getElementById('muroRentangJuz').classList.toggle('hidden',m!=='rentangJuz');
  document.getElementById('mSatu').classList.toggle('active',m==='satu');
- document.getElementById('mRentang').classList.toggle('active',m!=='satu');
+ document.getElementById('mRentang').classList.toggle('active',m==='rentang');
+ document.getElementById('mJuz').classList.toggle('active',m==='juz');
+ document.getElementById('mRentangJuz').classList.toggle('active',m==='rentangJuz');
  hitungAyat();
 }
 
@@ -708,18 +763,26 @@ function tambahMuro(){
  const t=document.getElementById('temuanMuro').value.trim();
  let judul;
  if(modeMuro==='satu'){judul=SURAH[parseInt(document.getElementById('surahSatu').value)][0];}
- else{
+ else if(modeMuro==='rentang'){
   const a=parseInt(document.getElementById('surahAwal').value),b=parseInt(document.getElementById('surahAkhir').value);
   judul=SURAH[Math.min(a,b)][0]+' — '+SURAH[Math.max(a,b)][0];
+ } else if(modeMuro==='juz'){
+  const j=parseInt(document.getElementById('juzSatu').value)||0;
+  judul='Juz '+(j+1);
+ } else {
+  const a=parseInt(document.getElementById('juzAwal').value)||0,b=parseInt(document.getElementById('juzAkhir').value)||0;
+  judul='Juz '+(Math.min(a,b)+1)+' — Juz '+(Math.max(a,b)+1);
  }
+ const ulangVal=parseInt(document.getElementById('ulang').value)||3;
  const data=getData();
  data.unshift({id:Date.now(),jenis:'Murojaah',judul,ayat:hasil.totalAyat,halaman:hasil.halaman,
-  ulang:document.getElementById('ulang').value,status:document.getElementById('status').value,temuan:t,
+  ulang:String(ulangVal),status:document.getElementById('status').value,temuan:t,
   tanggal:document.getElementById('tanggalMuro').value});
  setData(data);
  document.getElementById('temuanMuro').value='';
  document.getElementById('ulang').value=3;
  renderAll();
+ if(currentTab==='Murojaah') renderMuroBulan();
 }
 
 function hapus(id){if(!confirm('Hapus catatan ini?'))return;setData(getData().filter(x=>x.id!==id));renderAll();}
@@ -744,6 +807,41 @@ function renderStats(data){
  document.getElementById('statAyat').textContent=muro.reduce((s,x)=>s+(x.ayat||0),0);
  document.getElementById('statMuroHal').textContent=muro.reduce((s,x)=>s+(x.halaman||0),0).toFixed(1);
  document.getElementById('statSesiMuro').textContent=muro.length;
+}
+
+function renderMuroBulan(){
+ const data=getData();
+ const muro=data.filter(x=>x.jenis==='Murojaah');
+ const bulanEl=document.getElementById('bulanMuro');
+ if(bulanEl && !bulanEl.value) bulanEl.value=new Date().toISOString().slice(0,7);
+ const bulan=(bulanEl&&bulanEl.value)||new Date().toISOString().slice(0,7);
+
+ const thisMonth=muro.filter(x=>(x.tanggal||'').startsWith(bulan));
+ const totalAyat=thisMonth.reduce((s,x)=>s+(x.ayat||0),0);
+ const totalHal=thisMonth.reduce((s,x)=>s+(x.halaman||0),0);
+
+ const setEl=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val;};
+ setEl('muroAyatBulan',totalAyat);
+ setEl('muroHalBulan','≈ '+totalHal.toFixed(1)+' halaman mushaf');
+ setEl('muroSesiBulan',thisMonth.length);
+ setEl('muroHalTotal',totalHal.toFixed(1));
+ setEl('muroAyatTotal',totalAyat);
+
+ const tabel=document.getElementById('tabelMuroBulan');
+ if(!tabel)return;
+ if(thisMonth.length===0){tabel.innerHTML='<div class="empty">Belum ada murojaah bulan ini.</div>';return;}
+ const sorted=[...thisMonth].sort((a,b)=>(a.tanggal||'').localeCompare(b.tanggal||''));
+ tabel.innerHTML=sorted.map(x=>`
+  <div class="item muro">
+   <span class="tag">🕌 ${x.tanggal}</span>
+   <h3>${x.judul}</h3>
+   ${x.ayat?`<span class="badge">📖 ${x.ayat} ayat</span>`:''}
+   ${x.halaman?`<span class="badge">📄 ${x.halaman} hal mushaf</span>`:''}
+   ${x.ulang?`<span class="badge">🔁 ${x.ulang}x</span>`:''}
+   ${x.status?`<span class="badge">${x.status}</span>`:''}
+   ${x.temuan?`<p>💡 ${x.temuan}</p>`:''}
+   <div class="actions"><button class="del" onclick="hapus(${x.id})">🗑️ Hapus</button></div>
+  </div>`).join('');
 }
 
 function simpanBudget(){
