@@ -251,10 +251,20 @@ textarea{min-height:70px;resize:vertical}
     <div class="stat"><div class="num purple" id="statTransaksi">0</div><div class="lbl">🧾 Transaksi</div></div>
   </div>
   <div class="card">
-    <label>Budget Bulanan (Rp)</label>
+    <label>Budget Bulanan Total (Rp)</label>
     <input id="budgetBulanan" type="number" value="1200000" onchange="simpanBudget()">
     <label>Rekap Bulan</label>
     <input type="month" id="bulanRekap" onchange="renderUang()">
+  </div>
+  <div class="card">
+    <div class="sec" style="margin-top:0">🎯 Target per Kategori</div>
+    <label>🏠 Living Needs (Rp)</label>
+    <input id="targetLiving" type="number" value="600000" onchange="simpanTarget()">
+    <label>🎮 Playing Wants (Rp)</label>
+    <input id="targetPlaying" type="number" value="300000" onchange="simpanTarget()">
+    <label>🤲 Giving Sedekah (Rp)</label>
+    <input id="targetGiving" type="number" value="300000" onchange="simpanTarget()">
+    <div id="progressKategori" style="margin-top:12px"></div>
   </div>
   <div class="card">
     <div class="sec" style="margin-top:0">➕ Tambah Pengeluaran</div>
@@ -266,7 +276,7 @@ textarea{min-height:70px;resize:vertical}
     <input id="uangJumlah" type="number" min="1" placeholder="50000">
     <label>Akun</label>
     <select id="uangAkun">
-      <option>Bank BSI</option><option>Bank SeaBank</option><option>Cash</option><option>Shopeepay</option>
+      <option>Bank BNI</option><option>Bank SeaBank</option><option>Cash</option><option>Shopeepay</option>
     </select>
     <label>Kategori</label>
     <select id="uangKategori">
@@ -741,6 +751,12 @@ function simpanBudget(){
  localStorage.setItem('zami_budget',String(val));
  renderUang();
 }
+function simpanTarget(){
+ localStorage.setItem('targetLiving', document.getElementById('targetLiving').value||0);
+ localStorage.setItem('targetPlaying', document.getElementById('targetPlaying').value||0);
+ localStorage.setItem('targetGiving', document.getElementById('targetGiving').value||0);
+ renderUang();
+}
 
 function renderUang(){
  const budget=parseInt(localStorage.getItem('zami_budget')||'1200000');
@@ -766,6 +782,36 @@ function renderUang(){
  const pctAlok=budget?Math.min(100,Math.round(totalExpenses/budget*100)):0;
  document.getElementById('pctAlokasi').textContent=pctAlok+'%';
  document.getElementById('pctSisa').textContent=(100-pctAlok)+'%';
+
+ const tLiving=parseInt(localStorage.getItem('targetLiving')||'600000');
+ const tPlaying=parseInt(localStorage.getItem('targetPlaying')||'300000');
+ const tGiving=parseInt(localStorage.getItem('targetGiving')||'300000');
+ const elL=document.getElementById('targetLiving'); if(elL)elL.value=tLiving;
+ const elP=document.getElementById('targetPlaying'); if(elP)elP.value=tPlaying;
+ const elG=document.getElementById('targetGiving'); if(elG)elG.value=tGiving;
+
+ const sumBy=(kat)=>thisMonth.filter(x=>x.kategori===kat).reduce((s,x)=>s+(x.uang||0),0);
+ const useLiving=sumBy('Living Needs');
+ const usePlaying=sumBy('Playing Wants');
+ const useGiving=sumBy('Giving Sedekah');
+
+ const progressHtml=(label,use,target,color)=>{
+  const pct=target?Math.min(100,Math.round(use/target*100)):0;
+  const sisaT=target-use;
+  return `<div style="margin-bottom:10px">
+   <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+    <span>${label}</span>
+    <span style="color:${sisaT<0?'#f87171':'#86efac'}">${formatRp(use)} / ${formatRp(target)}</span>
+   </div>
+   <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+   <div style="font-size:10px;color:#94a3b8;margin-top:2px">${pct}% terpakai ${sisaT<0?'⚠️ Over '+formatRp(-sisaT):'• Sisa '+formatRp(sisaT)}</div>
+  </div>`;
+ };
+ const pkEl=document.getElementById('progressKategori');
+ if(pkEl)pkEl.innerHTML=
+  progressHtml('🏠 Living Needs',useLiving,tLiving,'linear-gradient(90deg,#38bdf8,#6366f1)')+
+  progressHtml('🎮 Playing Wants',usePlaying,tPlaying,'linear-gradient(90deg,#c084fc,#f472b6)')+
+  progressHtml('🤲 Giving Sedekah',useGiving,tGiving,'linear-gradient(90deg,#facc15,#4ade80)');
 
  const tabelEl=document.getElementById('tabelUang');
  if(thisMonth.length===0){
