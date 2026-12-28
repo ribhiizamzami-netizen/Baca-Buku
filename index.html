@@ -237,7 +237,7 @@ textarea{min-height:70px;resize:vertical}
 
 <div id="viewUang" class="hidden">
   <div class="total-box">
-    <div class="lbl">💸 Total Uang Habis</div>
+    <div class="lbl">💸 Total Uang Habis (Bulan Ini)</div>
     <div class="val" id="totalHabis">Rp 0</div>
   </div>
   <div class="stats">
@@ -252,16 +252,16 @@ textarea{min-height:70px;resize:vertical}
   </div>
   <div class="card">
     <label>Budget Bulanan Total (Rp)</label>
-    <input id="budgetBulanan" type="number" value="1200000" onchange="simpanBudget()">
+    <input id="budgetBulanan" type="number" value="4500000" onchange="simpanBudget()">
     <label>Rekap Bulan</label>
     <input type="month" id="bulanRekap" onchange="renderUang()">
   </div>
   <div class="card">
     <div class="sec" style="margin-top:0">🎯 Target per Kategori</div>
     <label>🏠 Living Needs (Rp)</label>
-    <input id="targetLiving" type="number" value="600000" onchange="simpanTarget()">
+    <input id="targetLiving" type="number" value="1062500" onchange="simpanTarget()">
     <label>🎮 Playing Wants (Rp)</label>
-    <input id="targetPlaying" type="number" value="300000" onchange="simpanTarget()">
+    <input id="targetPlaying" type="number" value="280000" onchange="simpanTarget()">
     <label>🤲 Giving Sedekah (Rp)</label>
     <input id="targetGiving" type="number" value="300000" onchange="simpanTarget()">
     <div id="progressKategori" style="margin-top:12px"></div>
@@ -276,7 +276,7 @@ textarea{min-height:70px;resize:vertical}
     <input id="uangJumlah" type="number" min="1" placeholder="50000">
     <label>Akun</label>
     <select id="uangAkun">
-      <option>Bank BSI</option><option>Bank SeaBank</option><option>Cash</option><option>Shopeepay</option>
+      <option>Bank BNI</option><option>Bank SeaBank</option><option>Cash</option><option>Shopeepay</option>
     </select>
     <label>Kategori</label>
     <select id="uangKategori">
@@ -759,7 +759,7 @@ function simpanTarget(){
 }
 
 function renderUang(){
- const budget=parseInt(localStorage.getItem('zami_budget')||'1200000');
+ const budget=parseInt(localStorage.getItem('zami_budget')||'4500000');
  const budgetEl=document.getElementById('budgetBulanan');
  if(budgetEl)budgetEl.value=budget;
 
@@ -770,10 +770,9 @@ function renderUang(){
 
  const thisMonth=uang.filter(x=>(x.tanggal||'').startsWith(bulan));
  const totalExpenses=thisMonth.reduce((s,x)=>s+(x.uang||0),0);
- const totalHabis=uang.reduce((s,x)=>s+(x.uang||0),0);
  const sisa=budget-totalExpenses;
 
- document.getElementById('totalHabis').textContent=formatRp(totalHabis);
+ document.getElementById('totalHabis').textContent=formatRp(totalExpenses);
  document.getElementById('statBudget').textContent=formatRp(budget);
  document.getElementById('statExpenses').textContent=formatRp(totalExpenses);
  document.getElementById('statSisa').textContent=formatRp(sisa);
@@ -783,8 +782,8 @@ function renderUang(){
  document.getElementById('pctAlokasi').textContent=pctAlok+'%';
  document.getElementById('pctSisa').textContent=(100-pctAlok)+'%';
 
- const tLiving=parseInt(localStorage.getItem('targetLiving')||'600000');
- const tPlaying=parseInt(localStorage.getItem('targetPlaying')||'300000');
+ const tLiving=parseInt(localStorage.getItem('targetLiving')||'1062500');
+ const tPlaying=parseInt(localStorage.getItem('targetPlaying')||'280000');
  const tGiving=parseInt(localStorage.getItem('targetGiving')||'300000');
  const elL=document.getElementById('targetLiving'); if(elL)elL.value=tLiving;
  const elP=document.getElementById('targetPlaying'); if(elP)elP.value=tPlaying;
