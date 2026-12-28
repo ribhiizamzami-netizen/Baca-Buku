@@ -378,19 +378,28 @@ function aktifSuara(e){
   document.getElementById('btnSuara').textContent='🔊 Suara Aktif';
 }
 
+const SUPABASE_URL="https://uymlhqptsyinpekomakl.supabase.co";
+const SUPABASE_KEY="sb_publishable_sqzbP3-RZzsQeX5AYCpozg_fTtyPNOy";
 function getData(){return JSON.parse(localStorage.getItem('zami_data')||'[]');}
-function setData(d){localStorage.setItem('zami_data',JSON.stringify(d));}
-function getProgress(){return JSON.parse(localStorage.getItem('zami_progress')||'{}');}
-function setProgress(p){localStorage.setItem('zami_progress',JSON.stringify(p));}
-function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
-
-function openBackup(){document.getElementById('modalBackup').classList.remove('hidden');}
-function closeBackup(){document.getElementById('modalBackup').classList.add('hidden');}
-function backupDownload(){
- const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');
- a.href=url;a.download='zami-backup-'+new Date().toISOString().split('T')[0]+'.json';
- a.click();URL.revokeObjectURL(url);
+async function setData(arr){
+  localStorage.setItem('zami_data',JSON.stringify(arr));
+  try{
+    await fetch(SUPABASE_URL+"/rest/v1/zami_data",{
+      method:"POST",
+      headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify(arr.map(x=>({item_id:x.id,jenis:x.jenis,judul:x.judul,temuan:x.temuan,mood:x.mood,tanggal:x.tanggal,halaman:x.halaman,detail_hal:x.detailHal,ayat:x.ayat,ulang:x.ulang,status:x.status,uang:x.uang,akun:x.akun,kategori:x.kategori,foto:x.foto})))
+    });
+  }catch(e){console.log("sync gagal",e);}
+}
+async function syncFromSupabase(){
+  try{
+    const res=await fetch(SUPABASE_URL+"/rest/v1/zami_data?select=*&order=item_id.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+    const rows=await res.json();
+    if(!Array.isArray(rows)||rows.length===0)return;
+    const mapped=rows.map(r=>({id:r.item_id,jenis:r.jenis,judul:r.judul,temuan:r.temuan,mood:r.mood,tanggal:r.tanggal,halaman:r.halaman,detailHal:r.detail_hal,ayat:r.ayat,ulang:r.ulang,status:r.status,uang:r.uang,akun:r.akun,kategori:r.kategori,foto:r.foto}));
+    localStorage.setItem("zami_data",JSON.stringify(mapped));
+    renderAll();
+  }catch(e){console.log("gagal ambil",e);}
 }
 function backupSalin(){
  const json=JSON.stringify(getData());
@@ -822,7 +831,7 @@ function bukaTafsirTab(){const {surah,ayah}=getMushafParams();window.open('https
 function renderAll(){renderStats(getData());renderRiwayat();renderLocalBooks();}
 
 isiDropdown();
-switchTab('Library');
+switchTab('Library');syncFromSupabase();
 renderAll();
 </script>
 </body>
